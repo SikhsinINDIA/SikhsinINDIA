@@ -769,6 +769,15 @@
   /* keep the header's "Join Community" picture clear of the floating
      "Sikhs in World" and "Search" buttons at the top right */
   @media (min-width: 768px) { .navbar .container { padding-right: 150px; } }
+  /* header: keep the text on blue (the orange end of the old gradient hid
+     the orange tagline), with an orange edge on the right */
+  .hero {
+    background: linear-gradient(90deg, var(--navy) 0%, #004494 75%, #0a4a9a 100%) !important;
+    border-right: 8px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+  }
+  .hero h1 { font-size: clamp(1.25rem, 2.3vw, 2.1rem); }
+  .hero h1 span:not(.hero-kw) { color: #FFB04D; }
   .today-section { background: var(--cream); padding: 18px 0 6px; }
   .today-grid {
     display: grid;
