@@ -108,6 +108,25 @@ function historyHtml(today, events) {
   return cardHtml(d, records[key] || null, true, obs);
 }
 
+/* ── Daily Sikh Inspiration band (index-new.html) ── */
+function dailyInspiration(html, today, events) {
+  const di = require('../js/daily-inspiration.js');
+  const t = { ...today, weekday: new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'long' }).format(new Date()) };
+  const key = `${t.year}-${pad(t.month + 1)}-${pad(t.day)}`;
+  let hk = null;
+  try { hk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hukamnama.json'), 'utf8')); } catch (e) { /* card falls back to a link */ }
+  const rec = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'sikh-history.json'), 'utf8'))
+    .find((r) => r.date === `${pad(t.month + 1)}-${pad(t.day)}`) || null;
+  const obs = (events || []).filter((e) => e.parts.year === t.year && e.parts.month === t.month && e.parts.day === t.day)
+    .map((e) => ({ category: e.category, description: e.description }));
+  html = replaceBetween(html, 'dsi-hukamnama', di.hukamnamaHtml(hk));
+  html = replaceBetween(html, 'dsi-history', di.historyHtml(t, rec, obs));
+  return html
+    .replace(/(<section class="dsi-section" id="dailyInspiration" data-date=")[^"]*/, (m, a) => a + (events ? key : ''))
+    .replace(/(<span class="dsi-date" id="dsiDate">)[^<]*/, (m, a) => a + di.longDate(t))
+    .replace(/(<text id="dsiScrollDate"[^>]*>)[^<]*/, (m, a) => a + di.scrollDate(t));
+}
+
 async function main() {
   const today = indiaParts(new Date());
   let html = fs.readFileSync(INDEX, 'utf8');
@@ -122,6 +141,11 @@ async function main() {
   if (events) html = replaceBetween(html, 'events', eventsHtml(today, events));
 
   fs.writeFileSync(INDEX, html, 'utf8');
+
+  // The test page for the new homepage layout (Daily Sikh Inspiration band), if present.
+  const NEW = path.join(ROOT, 'index-new.html');
+  if (fs.existsSync(NEW)) fs.writeFileSync(NEW, dailyInspiration(fs.readFileSync(NEW, 'utf8'), today, events), 'utf8');
+
   console.log(`Wrote today's events bar and Sikh History card into index.html (${today.year}-${pad(today.month + 1)}-${pad(today.day)})`);
 }
 

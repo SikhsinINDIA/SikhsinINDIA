@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- Google tag (gtag.js): loaded after the page has finished loading, so
+       its 160 KB script doesn't compete with the page itself. Calls made
+       before then wait in dataLayer and are sent once it arrives. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-LHNTFNW14H');
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LHNTFNW14H';
+        document.head.appendChild(s);
+      }, 0);
+    });
+  </script>
+
+  <!-- Meta description -->
+  <meta name="description"
+    content="Explore Sikh history, the Ten Sikh Gurus, Gurudwaras across India, Nitnem, Gurbani, Sikh festivals and heritage. Discover, learn and connect with Sikhs in India.">
+
+  <!-- Corrected Canonical Tag pointing to the main domain -->
+  <link rel="canonical" href="https://sikhsinindia.com/">
+  <link rel="alternate" hreflang="en" href="https://sikhsinindia.com/">
+  <link rel="alternate" hreflang="x-default" href="https://sikhsinindia.com/">
+
+  <!-- Meta keywords -->
+  <meta name="keywords"
+    content="Sikh history, Sikh Gurus, Gurudwaras in India, Sikh heritage, Sikhism, Nitnem, Gurbani, Sikhs in India, Guru Nanak Dev Ji, Guru Gobind Singh Ji, Guru Granth Sahib Ji">
+
+  <!-- Author -->
+  <meta name="author" content="Sikhs in India">
+
+  <!-- Robots -->
+  <meta name="robots" content="noindex, follow">
+  <!-- TEST PAGE for the new homepage layout. Not linked from the site. -->
+
+  <!-- Open Graph meta tags for social media -->
+  <meta property="og:title" content="Sikh History, Gurus, Gurudwaras &amp; Gurbani | Sikhs in India">
+  <meta property="og:description" content="Explore Sikh history, the Ten Sikh Gurus, Gurudwaras across India, Nitnem, Gurbani, Sikh festivals and heritage. Discover, learn and connect with Sikhs in India.">
+  <meta property="og:image" content="https://sikhsinindia.com/sikhsinindia.png">
+  <meta property="og:url" content="https://sikhsinindia.com/">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sikh History, Gurus, Gurudwaras &amp; Gurbani | Sikhs in India">
+  <meta name="twitter:description" content="Explore Sikh history, the Ten Sikh Gurus, Gurudwaras across India, Nitnem, Gurbani, Sikh festivals and heritage. Discover, learn and connect with Sikhs in India.">
+  <meta name="twitter:image" content="https://sikhsinindia.com/sikhsinindia.jpg">
+  <meta property="og:site_name" content="Sikhs in India">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image:alt" content="Sikh History, Gurus, Gurudwaras &amp; Gurbani">
+
+  <meta charset="UTF-8" />
+  <meta name="facebook-domain-verification" content="8ds0dk906omqhbmsdnc00lpl6i1m62" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sikh History, Gurus, Gurudwaras &amp; Gurbani | Sikhs in India</title>
+
+<link href="./css/bootstrap-home.css" rel="stylesheet">
+<link rel="preload" href="./fonts/noto-sans-gurmukhi-gurmukhi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com">
+
+<style>
+  :root {
+    --navy: #002B6D;
+    --orange: #F7941D;
+    --cream: #faf6ee;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    font-size: 14px;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* ── NAVBAR / HEADER ── */
+  .navbar {
+    background: var(--navy);
+    padding: 5px 0;
+  }
+  .hero {
+    background: linear-gradient(90deg, var(--navy) 0%, #004494 50%, var(--orange) 85%, var(--orange) 100%);
+    color: white;
+    padding: 14px 20px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero h1 {
+    font-size: 2.1rem;
+    font-weight: 900;
+    margin: 0 0 4px;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero h1 .hero-kw { color: inherit; font-size: 0.62em; font-weight: 700; letter-spacing: 0.6px; opacity: 0.92; }
+  .hero p {
+    font-size: 1.0rem;
+    margin: 0;
+    opacity: 0.9;
+  }
+  .logo-img {
+    height: 110px;
+    width: auto;
+    background: #fff;
+    padding: 4px;
+    border-radius: 6px;
+    border: 2px solid var(--orange);
+    display: block;
+  }
+  .join-community-img {
+    height: 110px;
+    width: auto;
+    background: #fff;
+    padding: 4px;
+    border-radius: 6px;
+    border: 2px solid var(--orange);
+    display: block;
+    transition: transform 0.2s, filter 0.2s;
+  }
+  .join-community-img:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  /* ── NAV LINKS ROW ── */
+  .nav-links-bar {
+    background: #001e50;
+    padding: 2px 0;
+  }
+  .nav-links-bar .nav-link {
+    color: rgba(255,255,255,.85) !important;
+    font-size: 12.5px;
+    padding: 4px 12px !important;
+    white-space: nowrap;
+  }
+  .nav-links-bar .nav-link:hover { color: var(--orange) !important; }
+
+  /* ── CONTINUOUS SEAMLESS MARQUEE ── */
+  .marquee-bar {
+    background: #001538;
+    color: #ffffff;
+    border-top: 2px solid var(--orange);
+    border-bottom: 2px solid var(--orange);
+    font-size: 13px;
+    padding: 6px 0;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    /* Reserve the loaded height: the event pills are taller than the
+       "Loading..." text, and the bar growing pushed everything below down. */
+    min-height: 37px;
+    display: flex;
+    align-items: center;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  /* One copy of the events, entering from the right edge (the 100% left
+     padding is the bar's width) and leaving on the left, then repeating.
+     A second copy for a gapless loop made the list appear twice to
+     search engines and screen readers. */
+  .marquee-wrapper {
+    display: flex;
+    width: max-content;
+    padding-left: 100%;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    animation: marquee-scroll 40s linear infinite;
+    -webkit-animation: marquee-scroll 40s linear infinite;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .marquee-bar:hover .marquee-wrapper {
+      animation-play-state: paused;
+      -webkit-animation-play-state: paused;
+    }
+  }
+
+  @keyframes marquee-scroll {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+  }
+
+  @-webkit-keyframes marquee-scroll {
+    0%   { -webkit-transform: translate3d(0, 0, 0); }
+    100% { -webkit-transform: translate3d(-100%, 0, 0); }
+  }
+
+  .marquee-block {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .marquee-header {
+    background: var(--orange);
+    color: var(--navy);
+    font-weight: 900;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-right: 15px;
+    margin-left: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+  }
+
+  .marquee-item {
+    margin-right: 25px;
+    display: inline-block;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12.5px;
+  }
+
+  .marquee-item span.item-date {
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  .marquee-item span.item-cat {
+    color: #72b3ff;
+    font-weight: 700;
+  }
+
+  /* ── EVENT TODAY BADGE ── */
+  .badge-today {
+    background: #FFD700;
+    color: #000000;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 6px;
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── CRISP FAST-BLINKING EVENT STYLE ── */
+  .marquee-item.blinking-event {
+    display: inline-block;
+    will-change: opacity;
+    animation: fast-blink 0.4s linear infinite alternate;
+    border: 1px solid #FFD700;
+    background: #b30000;
+    color: #ffffff !important;
+    font-weight: 800;
+  }
+
+  .marquee-item.blinking-event span.item-date,
+  .marquee-item.blinking-event span.item-cat {
+    color: #FFD700 !important;
+    font-weight: 900;
+  }
+
+  /* Opacity only: the browser runs this on the GPU. Animating the
+     background colour too made it restyle the page on every frame, which
+     slowed the whole homepage down on phones. */
+  @keyframes fast-blink {
+    from { opacity: 1; }
+    to   { opacity: 0.35; }
+  }
+
+  /* ── FEATURE GRID ── */
+  .features-section { padding: 12px 0 8px; }
+
+  .feature-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 10px 8px 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,43,109,.10);
+    border-top: 5px solid var(--orange);
+    border-left: 5px solid var(--orange);
+    transition: transform .2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none !important;
+    color: inherit;
+    height: 100%;
+  }
+
+  .feature-card:hover { transform: translateY(-3px); }
+
+  .feature-card .img-wrap {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+
+  .feature-card .img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .feature-card .text-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1;
+  }
+
+  .feature-card h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 3px;
+    line-height: 1.25;
+  }
+
+  .feature-card p {
+    font-size: 11px;
+    color: #666;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  /* ── COMMUNITY ── */
+  .community-section { padding: 10px 0 8px; }
+  .community-card {
+    background: var(--white);
+    padding: 12px 14px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,43,109,.10);
+    height: 100%;
+    border-left: 5px solid var(--navy);
+    border-top: 5px solid var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+
+  .community-pill {
+    display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+    background: var(--navy); color: var(--white) !important; text-decoration: none;
+    border-radius: 999px; padding: 6px 16px 6px 6px; min-height: 44px;
+    font-size: 14px; font-weight: 600; white-space: nowrap;
+    transition: background .15s;
+  }
+  .community-pill:hover, .community-pill:focus-visible { background: #004494; }
+  .community-pill-icon {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--orange); color: var(--navy);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .community-pill-icon svg { width: 18px; height: 18px; }
+
+  .community-card p {
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: white; padding: 12px 0 8px; }
+  footer h5 { font-size: 13px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+  footer .brand-footer { font-size: 15px; font-weight: 800; color: var(--white); letter-spacing: 1px; }
+  footer .brand-footer span { color: var(--orange); }
+  footer p { font-size: 11px; margin-bottom: 3px; color: rgba(255,255,255,.8); }
+  footer a { color: rgba(255,255,255,.8); text-decoration: none; font-size: 11px; }
+  footer a:hover { color: var(--orange); }
+  footer hr { border-color: rgba(255,255,255,.2); margin: 8px 0; }
+  footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 8px; }
+  footer .footer-links a { font-size: 12px; padding: 6px 0; }
+  footer .copyright { font-size: 11px; color: rgba(255,255,255,.6); text-align: center; }
+
+  .social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .social a {
+    color: #F7941D;
+    font-size: 24px;
+  }
+
+  /* ── MOBILE OPTIMIZATIONS ── */
+  @media (max-width: 768px) {
+    .navbar .container {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+    .hero {
+      padding: 8px 6px;
+      min-width: 0;
+      /* Keep orange to a thin strip at the far right so the text stays readable */
+      background: linear-gradient(90deg, var(--navy) 0%, #004494 80%, var(--orange) 100%);
+    }
+    .hero h1 {
+      /* Size to the space left between the two logos (~150px) so each
+         headline fits on one line; capped at the previous size */
+      font-size: min(0.95rem, calc((100vw - 150px) / 23.5));
+      white-space: nowrap;
+      letter-spacing: 0;
+    }
+    .hero h1 span {
+      font-size: inherit;
+    }
+    .hero p {
+      font-size: 0.75rem;
+    }
+    .logo-img {
+      height: 56px;
+    }
+    .join-community-img {
+      height: 56px;
+    }
+    .nav-links-bar ul { 
+      justify-content: center; 
+    }
+    .nav-links-bar .nav-link {
+      font-size: 11.5px;
+      padding: 3px 8px !important;
+    }
+    .marquee-bar {
+      padding: 4px 0;
+    }
+    .marquee-header {
+      font-size: 11px;
+      padding: 1px 6px;
+      margin-right: 10px;
+      margin-left: 10px;
+    }
+    .marquee-item {
+      font-size: 11.5px;
+      margin-right: 18px;
+    }
+    .feature-card {
+      padding: 8px 4px 10px;
+    }
+    .feature-card .img-wrap { 
+      height: 55px; 
+    }
+    .feature-card h3 {
+      font-size: 11px;
+    }
+    .feature-card p {
+      font-size: 10px;
+    }
+    .community-pill { font-size: 13px; padding-right: 12px; }
+    .community-card p {
+      font-size: 11px;
+    }
+    footer { 
+      text-align: center; 
+    }
+  }
+
+  /* ── TODAY IN SIKH HISTORY ── */
+  .tsh-section {
+    background: var(--cream);
+    padding: 18px 0 6px;
+  }
+  .tsh-card {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 1px solid rgba(247,148,29,0.35);
+    border-top: 4px solid var(--orange);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,43,109,0.10);
+  }
+  .tsh-head {
+    background: var(--navy);
+    padding: 12px 20px;
+    text-align: center;
+  }
+  .tsh-kicker {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .tsh-date {
+    color: #ffffff;
+    font-size: 13px;
+    margin-top: 5px;
+    opacity: 0.92;
+  }
+  .tsh-dot { color: var(--orange); }
+  .tsh-nk  { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.65; }
+
+  .tsh-body { padding: 16px 20px 12px; text-align: center; }
+  .tsh-chip {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 20px;
+  }
+  .tsh-chip-gurpurab   { background: rgba(247,148,29,0.16); color: #a75f05; }
+  .tsh-chip-historical { background: rgba(0,43,109,0.10);  color: var(--navy); }
+
+  /* Chip + "On this day in ..." on one line, not stacked. */
+  .tsh-lead-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .tsh-lead {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 700;
+  }
+  .tsh-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.25;
+    margin: 0 0 6px;
+  }
+  .tsh-detail {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.55;
+    margin: 0 auto;
+    max-width: 640px;
+  }
+  .tsh-caveat {
+    font-size: 11px;
+    color: #777;
+    font-style: italic;
+    margin: 6px auto 0;
+    max-width: 600px;
+    line-height: 1.45;
+  }
+  .tsh-none { font-size: 14px; color: #666; margin: 6px 0; }
+  /* this year's observance from the Sikh calendar (same data as the events bar) */
+  .tsh-obs {
+    margin: 0 auto 12px; padding: 8px 12px; max-width: 520px;
+    background: rgba(247,148,29,0.08); border-left: 3px solid var(--orange);
+    border-radius: 6px; text-align: left;
+  }
+  .tsh-obs-head {
+    font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #a75f05; font-weight: 700; margin-bottom: 4px;
+  }
+  .tsh-obs-list { list-style: none; margin: 0; padding: 0; }
+  .tsh-obs-list li { font-size: 13.5px; color: var(--navy); line-height: 1.45; }
+  .tsh-obs-list b { color: #a75f05; font-weight: 700; }
+
+  /* the day's remaining recorded events, listed under the headline */
+  .tsh-more {
+    margin: 10px auto 0;
+    max-width: 640px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 43, 109, .12);
+    text-align: left;
+  }
+  .tsh-more-head {
+    font-size: 10.5px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .tsh-more-list { list-style: none; margin: 0; padding: 0; }
+  .tsh-more-list li {
+    font-size: 12px;
+    color: #333;
+    line-height: 1.45;
+    padding: 3px 0 3px 56px;
+    position: relative;
+  }
+  .tsh-more-year {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 48px;
+    font-weight: 800;
+    font-size: 11.5px;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .tsh-more-note {
+    display: block;
+    font-size: 10.5px;
+    font-style: italic;
+    color: #777;
+    margin-top: 1px;
+  }
+  .tsh-more-rest {
+    font-size: 11px;
+    color: #777;
+    font-style: italic;
+    margin-top: 5px;
+    padding-left: 56px;
+  }
+
+  .tsh-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 16px;
+    border-top: 1px solid rgba(247,148,29,0.25);
+    margin-top: 4px;
+  }
+  .tsh-btn {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: rgba(247,148,29,0.14);
+    border: 1px solid rgba(247,148,29,0.5);
+    border-radius: 6px;
+    padding: 7px 12px;
+    min-height: 32px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .tsh-btn:hover  { background: rgba(247,148,29,0.28); }
+  .tsh-btn:active { transform: scale(0.97); }
+  .tsh-btn-today  { background: var(--orange); color: #ffffff; border-color: var(--orange); }
+  .tsh-btn-today:hover { background: #e8830a; }
+  .tsh-today-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .tsh-explore {
+    text-align: center;
+    padding: 0 16px 10px;
+  }
+  .tsh-explore-link {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--navy);
+    border-bottom: 2px solid var(--orange);
+    padding: 2px 2px;
+  }
+  .tsh-explore-link:hover { color: var(--orange); }
+
+  @media (max-width: 576px) {
+    .tsh-explore-link { font-size: 10.5px; padding: 8px 2px; min-height: 44px; }
+    .tsh-section { padding: 12px 10px 4px; }
+    .tsh-head    { padding: 10px 14px; }
+    .tsh-kicker  { font-size: 10px; letter-spacing: 2px; }
+    .tsh-date    { font-size: 12px; }
+    .tsh-body    { padding: 14px 14px 10px; }
+    .tsh-title   { font-size: 18px; }
+    .tsh-detail  { font-size: 13px; }
+    .tsh-more-list li  { font-size: 12px; padding-left: 54px; }
+    .tsh-more-year     { width: 46px; font-size: 11px; }
+    .tsh-more-rest     { padding-left: 54px; font-size: 11px; }
+    .tsh-nav     { padding: 10px 10px 12px; gap: 6px; }
+    .tsh-btn     { font-size: 10px; padding: 9px 10px; min-height: 44px; }
+  }
+
+  /* ── TODAY: HUKAMNAMA + SIKH HISTORY, SIDE BY SIDE ── */
+
+  /* ── DAILY SIKH INSPIRATION ── */
+  .dsi-section { background: var(--cream); padding: 16px 0 6px; }
+  .dsi-heading {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 700;
+    color: var(--navy); margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  }
+  .dsi-date { font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; color: #a75f05; letter-spacing: .3px; }
+  .dsi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dsi-card {
+    background: #fff; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    border-top: 4px solid var(--orange); box-shadow: 0 2px 10px rgba(0,43,109,.10);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .dsi-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,43,109,.16); }
+  .dsi-art { display: block; height: 150px; line-height: 0; }
+  .dsi-art svg { width: 100%; height: 100%; display: block; }
+  .dsi-body { padding: 12px 16px 14px; display: flex; flex-direction: column; flex: 1; }
+  .dsi-body > div { display: flex; flex-direction: column; flex: 1; }
+  .dsi-title { font-size: 19px; font-weight: 800; margin: 0 0 4px; }
+  .dsi-title a { color: var(--navy); text-decoration: none; }
+  .dsi-title a:hover { color: var(--orange); }
+  .dsi-meta { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #a75f05; margin: 0 0 6px; }
+  .dsi-gurmukhi {
+    font-family: 'Noto Sans Gurmukhi', Arial, sans-serif; font-size: 17px; font-weight: 600; color: var(--navy);
+    line-height: 1.5; margin: 0 0 4px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .dsi-text {
+    font-size: 13.5px; color: #333; line-height: 1.5; margin: 0 0 8px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .dsi-headline { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.35; margin: 0 0 6px; }
+  .dsi-chip {
+    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    background: rgba(247,148,29,.16); color: #a75f05; border-radius: 999px; padding: 2px 9px; vertical-align: 2px;
+  }
+  .dsi-link {
+    margin-top: auto; align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--navy);
+    text-decoration: none; border-bottom: 2px solid var(--orange); padding: 6px 0 2px; min-height: 32px;
+  }
+  .dsi-link:hover { color: var(--orange); }
+  /* phones: each card becomes a compact row, so all three fit on one screen */
+  @media (max-width: 700px) {
+    .dsi-heading { font-size: 20px; }
+    .dsi-grid { grid-template-columns: 1fr; gap: 10px; }
+    .dsi-card { flex-direction: row; border-top: 0; border-left: 4px solid var(--orange); }
+    .dsi-art { width: 92px; height: 92px; flex: 0 0 92px; margin: 10px 0 10px 10px; border-radius: 8px; overflow: hidden; }
+    .dsi-body { padding: 10px 12px; }
+    .dsi-title { font-size: 16px; }
+    .dsi-meta { font-size: 10.5px; margin-bottom: 3px; }
+    .dsi-gurmukhi { font-size: 15px; -webkit-line-clamp: 1; }
+    .dsi-text { font-size: 12.5px; -webkit-line-clamp: 2; margin-bottom: 4px; }
+    .dsi-headline { font-size: 14px; margin-bottom: 3px; }
+    .dsi-link { font-size: 12px; }
+  }
+  /* phones: the menu becomes one row that scrolls sideways, so the
+     daily cards start near the top of the screen */
+  @media (max-width: 700px) {
+    .nav-links-bar .nav { flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .nav-links-bar .nav::-webkit-scrollbar { display: none; }
+    .nav-links-bar .nav-item { flex: 0 0 auto; }
+    .nav-links-bar .nav-link { padding: 10px 10px !important; white-space: nowrap; }
+  }
+  /* keep the header's "Join Community" picture clear of the floating
+     "Sikhs in World" and "Search" buttons at the top right */
+  @media (min-width: 768px) { .navbar .container { padding-right: 150px; } }
+  .today-section { background: var(--cream); padding: 18px 0 6px; }
+  .today-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 20px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  /* Match the Hukamnama card's height: whichever card is naturally
+     shorter stretches to fill it, with its body flexing (like
+     .hnm-body) so the nav/explore footer still sits at the bottom
+     instead of leaving a gap in the middle.
+     The mount divs are made flex containers so the card inside can
+     use flex:1 to fill them - relying on height:100% through a
+     grid-stretched block box doesn't reliably resolve here. */
+  .today-grid > div { display: flex; }
+  .today-grid .tsh-card,
+  .today-grid .hnm-card {
+    max-width: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .today-grid .tsh-body { flex: 1; }
+  @media (max-width: 900px) {
+    .today-grid { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+  /* ── TODAY'S HUKAMNAMA ── */
+  .hnm-card {
+    max-width: none;
+    height: 100%;
+    background: var(--white);
+    border: 1px solid rgba(0,43,109,0.18);
+    border-top: 4px solid var(--orange);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,43,109,0.10);
+    display: flex;
+    flex-direction: column;
+  }
+  .hnm-head {
+    background: var(--navy);
+    padding: 12px 20px;
+    text-align: center;
+  }
+  h2.hnm-kicker, h2.tsh-kicker { margin: 0; line-height: inherit; }
+  .hnm-kicker {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .hnm-date {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .hnm-body { padding: 16px 22px 14px; text-align: center; flex: 1; display: flex; flex-direction: column; }
+  .hnm-attrib {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  /* Each verse of the Hukamnama (Gurbani + translation). Several are
+     shown, not just the first line, separated by a thin gold rule -
+     this is what actually fills the card instead of empty space. */
+  .hnm-verse { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(247,148,29,0.18); }
+  .hnm-verse:last-of-type { border-bottom: none; margin-bottom: 4px; padding-bottom: 0; }
+  /* Noto Sans Gurmukhi (SIL Open Font License), served from this site instead
+     of Google Fonts: no extra connections, and the Gurmukhi file is preloaded
+     above. One variable-weight file covers 400-700; spaces and Latin
+     characters in the verse fall back to Arial, so no second file is needed. */
+  @font-face {
+    font-family: 'Noto Sans Gurmukhi';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url(./fonts/noto-sans-gurmukhi-gurmukhi.woff2) format('woff2');
+    unicode-range: U+0951-0952, U+0964-0965, U+0A01-0A76, U+200C-200D, U+20B9, U+25CC, U+262C, U+A830-A839;
+  }
+  .hnm-gurmukhi {
+    font-family: 'Noto Sans Gurmukhi', Arial, sans-serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.65;
+    margin: 0 0 8px;
+  }
+  .hnm-translation {
+    font-size: 14.5px;
+    color: #555;
+    font-style: italic;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .hnm-ang {
+    display: inline-block;
+    align-self: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: rgba(0,43,109,0.08);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+  .hnm-cta {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    background: var(--orange);
+    border-radius: 6px;
+    padding: 10px 18px;
+    margin: auto auto 0;
+    transition: background 0.15s;
+  }
+  .hnm-cta:hover { background: #e8830a; }
+  .hnm-none { font-size: 14px; color: #666; margin: 6px 0; }
+
+  /* Audio Hukamnama / Katha from SGPC (js/hukamnama.js) */
+  .hnm-audio {
+    background: rgba(247,148,29,0.08);
+    border: 1px solid rgba(247,148,29,0.35);
+    border-radius: 8px;
+    padding: 10px 12px 8px;
+    margin-bottom: 14px;
+  }
+  .hnm-audio-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .hnm-audio-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .hnm-audio-tabs { display: inline-flex; border-radius: 20px; background: rgba(0,43,109,0.08); padding: 3px; }
+  .hnm-audio-tab {
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 16px;
+    padding: 6px 12px;
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .hnm-audio-tab.active { background: var(--navy); color: #fff; }
+  .hnm-audio-tab:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+  .hnm-audio-player { width: 100%; height: 40px; display: block; }
+  .hnm-audio-credit { font-size: 10.5px; color: #888; margin-top: 4px; }
+
+  @media (max-width: 576px) {
+    .hnm-head   { padding: 10px 14px; }
+    .hnm-kicker { font-size: 10px; letter-spacing: 2px; }
+    .hnm-body   { padding: 14px 14px 12px; }
+    .hnm-gurmukhi { font-size: 19px; }
+    .hnm-translation { font-size: 13px; }
+  }
+
+    /* ── SOCIAL SHARE BAR (added by batch script; self-contained colours) ── */
+    .gsb-share-container {
+      text-align: center;
+      margin: 24px 0 10px;
+      padding: 16px;
+      background: #fff;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #F7941D;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+    .gsb-share-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0d1b3e;
+      margin-bottom: 12px;
+    }
+    .gsb-share-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .gsb-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      color: #fff;
+      font-family: 'Lato', Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .gsb-share-btn:hover { transform: translateY(-2px); filter: brightness(1.1); color: #fff; }
+    .gsb-btn-whatsapp { background-color: #25D366; }
+    .gsb-btn-facebook { background-color: #1877F2; }
+    .gsb-btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+    .gsb-share-btn svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
+/* ── RESERVED SPACE FOR THE "TODAY" CARDS ──
+     Both cards are filled in by JavaScript after the page loads. Reserving
+     roughly their usual height stops everything below from jumping down
+     (layout shift) when they appear. Slightly under the typical height, so
+     a long Hukamnama only grows a little and short days leave no big gap. */
+  #todayHukamnama, #todaySikhHistory { min-height: 560px; }
+  @media (max-width: 900px) {
+    #todayHukamnama { min-height: 540px; }
+    #todaySikhHistory { min-height: 380px; }
+  }
+  @media (max-width: 576px) {
+    #todayHukamnama { min-height: 580px; }
+    #todaySikhHistory { min-height: 480px; }
+  }
+  /* Images keep their CSS size; the width/height attributes only set the shape. */
+  img { height: auto; }
+  .logo-img, .join-community-img { width: auto; }
+
+
+  /* ── MOBILE READABILITY & TAP TARGETS ──
+     Phones: no text below ~12px, and anything tappable at least 44px tall
+     (Google / WCAG guidance). Placed last so it overrides the rules above. */
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 15px;
+      white-space: normal;
+      line-height: 1.25;
+    }
+    .hero p { font-size: 12px; }
+    .hero h1 .hero-kw { font-size: 12px; }
+    .nav-links-bar .nav-link {
+      font-size: 13px;
+      padding: 10px 10px !important;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .marquee-header, .marquee-item, .item-cat, .item-date, .badge-today { font-size: 12.5px; }
+    .hnm-kicker, .tsh-kicker, .tsh-today-label, .tsh-nk, .tsh-chip { font-size: 12px; }
+    .hnm-ang, .hnm-attrib, .hnm-audio-credit, .tsh-lead, .tsh-more-head,
+    .tsh-more-year, .tsh-more-rest, .tsh-explore-link { font-size: 12.5px; }
+    .tsh-btn { font-size: 12px; }
+    .hnm-audio-tab { font-size: 12.5px; min-height: 44px; }
+    .hnm-cta { min-height: 44px; display: inline-flex; align-items: center; }
+    .gsb-share-btn { font-size: 13px; min-height: 44px; padding: 10px 16px; }
+    .community-card .community-link a:not(.community-pill) { display: inline-block; padding: 10px 0; }
+    .community-card .community-link a p { font-size: 13px; }
+    .feature-card .text-wrap h3 { font-size: 13px; line-height: 1.2; }
+    .feature-card .text-wrap p { font-size: 12px; line-height: 1.3; }
+    footer h4 { font-size: 14px; }
+    footer a, footer p, p.copyright, p.mt-1 { font-size: 13px; }
+    footer .social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+    }
+    p.copyright a { display: inline-block; padding: 12px 4px; }
+  }
+  </style>
+  <!-- seo:jsonld -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sikhsinindia.com/#organization","name":"Sikhs in India","alternateName":"SikhsInIndia.com","url":"https://sikhsinindia.com/","logo":{"@type":"ImageObject","@id":"https://sikhsinindia.com/#logo","url":"https://sikhsinindia.com/sikhsinindia.png","contentUrl":"https://sikhsinindia.com/sikhsinindia.png","width":1244,"height":1122,"caption":"Sikhs in India"},"image":{"@id":"https://sikhsinindia.com/#logo"},"email":"sikhsinindia@gmail.com","description":"Sikhs in India preserves and shares Sikh heritage: the Gurus, Gurbani, Gurudwaras across India, festivals, Nitnem and community services.","sameAs":["https://www.youtube.com/@SikhsInIndia","https://www.instagram.com/sikhs_in_india","https://www.facebook.com/SikhsinWorld","https://www.linkedin.com/groups/18803017/"]},{"@type":"WebSite","@id":"https://sikhsinindia.com/#website","name":"Sikhs in India","url":"https://sikhsinindia.com/","inLanguage":["en","hi","pa"],"publisher":{"@id":"https://sikhsinindia.com/#organization"}},{"@type":"WebPage","@id":"https://sikhsinindia.com/#webpage","url":"https://sikhsinindia.com/","name":"Sikh History, Gurus, Gurudwaras & Gurbani","inLanguage":"en","isPartOf":{"@id":"https://sikhsinindia.com/#website"},"publisher":{"@id":"https://sikhsinindia.com/#organization"},"description":"Explore Sikh history, the Ten Sikh Gurus, Gurudwaras across India, Nitnem, Gurbani, Sikh festivals and heritage. Discover, learn and connect with Sikhs in India.","primaryImageOfPage":{"@type":"ImageObject","url":"https://sikhsinindia.com/sikhsinindia.png"}}]}</script>
+  <!-- /seo:jsonld -->
+  <!-- seo:icons -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- /seo:icons -->
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<nav class="navbar">
+  <div class="container">
+    <div class="d-flex align-items-center w-100">
+      <img width="244" height="220" class="logo-img" src="./pictures/00-index/web/sikhsinindia.webp" alt="Sikhs In India Logo">
+      <div class="hero">
+        <h1><span class="hero-kw">Sikh History, Gurus, Gurudwaras &amp; Gurbani</span><br>Preserving Heritage • Inspiring Future<br><span>Discovering &amp; Living the Spirit of Sikhism</span></h1>
+        <p>Your trusted source for Sikh History, Heritage, Culture &amp; Community</p>
+      </div>
+      <a href="./00-index/01-add-record.html" title="Become a Member" class="join-community-link">
+        <img width="229" height="220" loading="lazy" class="join-community-img" src="./pictures/00-index/web/join-community.webp" alt="Join Community">
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── NAV LINKS ── -->
+<div class="nav-links-bar">
+  <div class="container">
+    <ul class="nav d-flex flex-row flex-wrap">
+      <li class="nav-item"><a class="nav-link" href="./01-about-sikhism/01-about-sikhism.html">About Sikhism</a></li>
+      <li class="nav-item"><a class="nav-link" href="./02-sikh-heritage/02-00-sikh-heritage/02-sikh-heritage.html">Sikh Heritage</a></li>
+      <li class="nav-item"><a class="nav-link" href="./04-gurudwaras/04-gurudwaras-in-india.html">Gurudwaras</a></li>
+      <li class="nav-item"><a class="nav-link" href="./04-gurudwaras/04-gurudwaras-near-me.html">Gurudwara Near Me</a></li>
+      <li class="nav-item"><a class="nav-link" href="./03-nitnem/03-07-shabad-search.html">Shabad Kirtan</a></li>
+      <li class="nav-item"><a class="nav-link" href="./03-nitnem/03-08-sri-guru-granth-sahib.html">Guru Granth Sahib</a></li>
+      <li class="nav-item"><a class="nav-link" href="./03-nitnem/03-nitnem-path.html">Nitnem</a></li>
+      <li class="nav-item"><a class="nav-link" href="./06-sevadars/06-sikh-sevadars.html">Sikh Sevadars</a></li>
+      <li class="nav-item"><a class="nav-link" href="./05-sikh-welfare/05-sikh-welfare.html">Sikh Welfare Org</a></li>
+      <li class="nav-item"><a class="nav-link" href="./07-sikh-section-for-kids/07-sikh-section-for-kids.html">Kids Section</a></li>
+      <li class="nav-item"><a class="nav-link" href="./08-sikh-matrimonials/08-sikh-matrimonials.html">Matrimonials</a></li>
+      <li class="nav-item"><a class="nav-link" href="https://sikhsinworld.com/">&#127757; Sikhs in World</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── CONTINUOUS SEAMLESS MARQUEE ── -->
+<div class="marquee-bar">
+  <div class="marquee-wrapper" id="marqueeWrapper"><!-- events:start --><div class="marquee-block"><span class="marquee-header">November Events</span><span class="marquee-item blinking-event"><span class="badge-today">Event Today</span><span class="item-date">November 30, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Prakash Purab</span> &nbsp;-&nbsp; Sahibzada Baba Joravar Singh Ji</span><span class="marquee-item"><span class="item-date">November 1, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Celebration</span> &nbsp;-&nbsp; SikhsinIndia.com Newsletter – November 2026</span><span class="marquee-item"><span class="item-date">November 3, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Gurgaddi Diwas</span> &nbsp;-&nbsp; Guru HarKrishan Sahib Ji</span><span class="marquee-item"><span class="item-date">November 3, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Joti Jot Diwas</span> &nbsp;-&nbsp; Guru Har Rai Sahib Ji</span><span class="marquee-item"><span class="item-date">November 3, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Prakash Purab</span> &nbsp;-&nbsp; Mata Sahib Dev (Mother of Khalsa)</span><span class="marquee-item"><span class="item-date">November 8, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Celebration</span> &nbsp;-&nbsp; Bandi Chhor (Diwali)</span><span class="marquee-item"><span class="item-date">November 11, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Gurgaddi Diwas</span> &nbsp;-&nbsp; Sri Guru Granth Sahib Ji (Nanded)</span><span class="marquee-item"><span class="item-date">November 14, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Joti Jot Diwas</span> &nbsp;-&nbsp; Sri Guru Gobind Singh Ji</span><span class="marquee-item"><span class="item-date">November 15, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Shaheedi Diwas</span> &nbsp;-&nbsp; Baba Deep Singh Ji</span><span class="marquee-item"><span class="item-date">November 24, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Prakash Purab</span> &nbsp;-&nbsp; Guru Nanak Dev Ji</span><span class="marquee-item"><span class="item-date">November 28, 2026</span> &nbsp;-&nbsp; <span class="item-cat">Historical</span> &nbsp;-&nbsp; Merging of Bhai Mardana Ji</span></div><!-- events:end --></div>
+</div>
+
+
+<!-- ── DAILY SIKH INSPIRATION ── -->
+<section class="dsi-section" id="dailyInspiration" data-date="2026-11-30" aria-labelledby="dsi-heading">
+  <div class="container">
+    <h2 id="dsi-heading" class="dsi-heading">Daily Sikh Inspiration <span class="dsi-date" id="dsiDate">Monday, 30 November 2026</span></h2>
+    <div class="dsi-grid">
+      <article class="dsi-card">
+        <a class="dsi-art" href="hukamnama.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="dsiG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#002B6D"/><stop offset="1" stop-color="#0a4a9a"/></linearGradient>
+  <radialGradient id="dsiGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#F7941D" stop-opacity=".35"/><stop offset="1" stop-color="#F7941D" stop-opacity="0"/></radialGradient></defs>
+  <rect width="360" height="150" fill="url(#dsiG1)"/><ellipse cx="180" cy="80" rx="150" ry="70" fill="url(#dsiGlow)"/>
+  <path d="M86 118h188l-10 14H96z" fill="#F7941D"/><path d="M96 132h168" stroke="#c96f06" stroke-width="2"/>
+  <path d="M180 38c-28-12-62-12-92-2v78c30-9 64-8 92 4z" fill="#fffaf0"/>
+  <path d="M180 38c28-12 62-12 92-2v78c-30-9-64-8-92 4z" fill="#fff3df"/>
+  <path d="M180 38v80" stroke="#d9c49a" stroke-width="2"/>
+  <g stroke="#b9a47a" stroke-width="2.2" stroke-linecap="round">
+    <path d="M100 52c22-6 44-6 68 0M100 64c22-6 44-6 68 0M100 76c22-6 44-6 68 0M100 88c22-6 44-6 68 0M100 100c22-6 44-6 68 0"/>
+    <path d="M192 52c24-6 46-6 68 0M192 64c24-6 46-6 68 0M192 76c24-6 46-6 68 0M192 88c24-6 46-6 68 0M192 100c24-6 46-6 68 0"/>
+  </g></svg></a>
+        <div class="dsi-body">
+          <h3 class="dsi-title"><a href="hukamnama.html">Today&rsquo;s Hukamnama</a></h3>
+          <div id="dsiHukamnama"><!-- dsi-hukamnama:start --><p class="dsi-meta">Ang 796 &middot; Guru Amar Daas Ji &middot; Raag Bilaaval</p><p class="dsi-gurmukhi" lang="pa">ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਖਾਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਸੋਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਕਾਪੜੁ ਅੰਗਿ ਚੜਾਇਆ ॥</p><p class="dsi-text">Cursed, cursed is the food; cursed, cursed is the sleep; cursed, cursed are the clothes worn on the body.</p><a class="dsi-link" href="hukamnama.html">Read in full &rarr;</a><!-- dsi-hukamnama:end --></div>
+        </div>
+      </article>
+      <article class="dsi-card">
+        <a class="dsi-art" href="sikh-history.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="dsiG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7941D"/><stop offset="1" stop-color="#e07a00"/></linearGradient></defs>
+  <rect width="360" height="150" fill="url(#dsiG2)"/>
+  <g opacity=".18" fill="#fff"><circle cx="40" cy="30" r="34"/><circle cx="330" cy="130" r="46"/></g>
+  <rect x="92" y="30" width="176" height="92" rx="4" fill="#fffaf0"/>
+  <rect x="80" y="24" width="16" height="104" rx="8" fill="#002B6D"/><rect x="264" y="24" width="16" height="104" rx="8" fill="#002B6D"/>
+  <rect x="84" y="20" width="8" height="112" rx="4" fill="#0a4a9a"/><rect x="268" y="20" width="8" height="112" rx="4" fill="#0a4a9a"/>
+  <text x="180" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#a75f05">ON THIS DAY</text>
+  <text id="dsiScrollDate" x="180" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#002B6D">30 NOV</text>
+  <path d="M130 108h100" stroke="#F7941D" stroke-width="2"/></svg></a>
+        <div class="dsi-body">
+          <h3 class="dsi-title"><a href="sikh-history.html">Today in Sikh History</a></h3>
+          <div id="dsiHistory"><!-- dsi-history:start --><p class="dsi-meta">In the Sikh calendar today</p><p class="dsi-headline"><span class="dsi-chip">Prakash Purab</span> Sahibzada Baba Joravar Singh Ji</p><p class="dsi-text"><b>On this day in 1760:</b> The Sikhs attacked and looted Lahore</p><a class="dsi-link" href="sikh-history/november-30.html">Read 30 Nov in full &rarr;</a><!-- dsi-history:end --></div>
+        </div>
+      </article>
+      <article class="dsi-card">
+        <a class="dsi-art" href="03-nitnem/03-07-shabad-search.html#liveHeading" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="dsiG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2f6b"/><stop offset="1" stop-color="#001a45"/></linearGradient></defs>
+  <rect width="360" height="150" fill="url(#dsiG3)"/>
+  <g fill="#E8B04B">
+    <path d="M152 104c0-30 28-38 28-56 0 18 28 26 28 56z"/><path d="M178 48h4v-14h-4z"/><circle cx="180" cy="31" r="4"/>
+    <path d="M120 104c0-16 14-20 14-30 0 10 14 14 14 30z"/><path d="M212 104c0-16 14-20 14-30 0 10 14 14 14 30z"/>
+    <rect x="116" y="104" width="128" height="16" rx="2"/>
+  </g>
+  <g stroke="#E8B04B" stroke-opacity=".35" stroke-width="2"><path d="M112 130h136M128 138h104M146 145h68"/></g>
+  <g fill="none" stroke="#F7941D" stroke-width="3" stroke-linecap="round">
+    <path d="M92 66c-8 10-8 26 0 36" opacity=".9"/><path d="M78 56c-14 16-14 40 0 56" opacity=".6"/><path d="M64 46c-20 22-20 54 0 76" opacity=".35"/>
+    <path d="M268 66c8 10 8 26 0 36" opacity=".9"/><path d="M282 56c14 16 14 40 0 56" opacity=".6"/><path d="M296 46c20 22 20 54 0 76" opacity=".35"/>
+  </g>
+  <rect x="14" y="14" width="64" height="24" rx="12" fill="#d62828"/><circle cx="30" cy="26" r="5" fill="#fff"/>
+  <text x="56" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">LIVE</text></svg></a>
+        <div class="dsi-body">
+          <h3 class="dsi-title"><a href="03-nitnem/03-07-shabad-search.html#liveHeading">Live Kirtan</a></h3>
+          <p class="dsi-meta">Sri Harmandir Sahib, Amritsar</p>
+          <p class="dsi-headline">Live Gurbani Kirtan</p>
+          <p class="dsi-text">Official live broadcast by SGPC, from early morning (about 3 AM IST) until night.</p>
+          <a class="dsi-link" href="03-nitnem/03-07-shabad-search.html#liveHeading">Watch live &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-section" aria-labelledby="explore-heading">
+  <div class="container">
+    <h2 id="explore-heading" class="visually-hidden">Explore Sikhs in India</h2>
+    <div class="row g-2">
+      <div class="col-4 col-md-4">
+        <a href="./01-about-sikhism/01-about-sikhism.html" class="feature-card">
+          <div class="img-wrap"><img width="249" height="140" loading="lazy" src="./pictures/00-index/web/01-ek-onkar.webp" alt="About Sikhism"></div>
+          <div class="text-wrap">
+            <h3>About Sikhism</h3>
+            <p>Sikh Gurus and their Teachings</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-4 col-md-4">
+        <a href="./02-sikh-heritage/02-00-sikh-heritage/02-sikh-heritage.html" class="feature-card">
+          <div class="img-wrap"><img width="125" height="140" loading="lazy" src="./pictures/00-index/web/02-sikh-heritage.webp" alt="Sikh Heritage"></div>
+          <div class="text-wrap">
+            <h3>Sikh Heritage & Traditions</h3>
+            <p>Core Values & Philosophy</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-4 col-md-4">
+        <a href="./04-gurudwaras/04-gurudwaras-in-india.html" class="feature-card">
+          <div class="img-wrap"><img width="177" height="140" loading="lazy" src="./pictures/00-index/web/03-gurudwaras.webp" alt="Gurudwaras"></div>
+          <div class="text-wrap">
+            <h3>Gurudwaras of India</h3>
+            <p>Gateway to the Guru</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-4 col-md-4">
+        <a href="./03-nitnem/03-nitnem-path.html" class="feature-card">
+          <div class="img-wrap"><img width="264" height="140" loading="lazy" src="./pictures/00-index/web/04-nitnem.webp" alt="Nitnem"></div>
+          <div class="text-wrap">
+            <h3>Nitnem</h3>
+            <p>Daily Sikh Prayers</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-4 col-md-4">
+        <a href="./06-sevadars/06-sikh-sevadars.html" class="feature-card">
+          <div class="img-wrap"><img width="165" height="140" loading="lazy" src="./pictures/00-index/web/05-sikh-sevadar.webp" alt="Sikh Sevadars"></div>
+          <div class="text-wrap">
+            <h3>Sikh Sevadars</h3>
+            <p>Bhai Ji / Granthi Ji / Pathi Ji / Kirtani Ji</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-4 col-md-4">
+        <a href="./05-sikh-welfare/05-sikh-welfare.html" class="feature-card">
+          <div class="img-wrap"><img width="118" height="140" loading="lazy" src="./pictures/00-index/web/06-khanda.webp" alt="Welfare Organizations"></div>
+          <div class="text-wrap">
+            <h3>Sikh Welfare Organizations</h3>
+            <p>Nishkam Sikh Sewa Societies</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-4 col-md-4">
+        <a href="./07-sikh-section-for-kids/07-sikh-section-for-kids.html" class="feature-card">
+          <div class="img-wrap"><img width="140" height="140" loading="lazy" src="./pictures/00-index/web/07-sikh-section-for-kids.webp" alt="Sikh Education"></div>
+          <div class="text-wrap">
+            <h3>Sikh Education for Kids</h3>
+            <p>Interactive Learning & Engagement</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-4 col-md-4">
+        <a href="./08-sikh-matrimonials/08-sikh-matrimonials.html" class="feature-card">
+          <div class="img-wrap"><img width="136" height="140" loading="lazy" src="./pictures/00-index/web/08-sikh-matrimonials.webp" alt="Sikh Matrimonials"></div>
+          <div class="text-wrap">
+            <h3>Sikh Matrimonials</h3>
+            <p>Find your Sikh Soulmate</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-4 col-md-4">
+        <a href="./09-purpose-of-life/09-purpose-of-life.html" class="feature-card">
+          <div class="img-wrap"><img width="103" height="126" loading="lazy" src="./pictures/00-index/web/09-purpose-of-life.webp" alt="Purpose of Life"></div>
+          <div class="text-wrap">
+            <h3>Find your Purpose of Life</h3>
+            <p>Live a Fulfilling Life</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMMUNITY ── -->
+<section class="community-section" aria-labelledby="community-heading">
+  <div class="container">
+    <h2 id="community-heading" class="visually-hidden">Join the Sikhs in India Community</h2>
+    <div class="row g-2">
+      <div class="col-12 col-md-4">
+        <div class="community-card">
+          <div class="community-link" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-bottom:.5rem;font-weight:500;line-height:1.2;">
+            <a href="./00-index/01-add-record.html" class="community-pill"><span class="community-pill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 11h6M19 8v6"/></svg></span>Become a member</a>
+            <a href="./00-index/01-add-record.html" style="text-decoration:none;color:inherit;">
+              <p>Join the Sikhs In India community and stay connected with the global Sangat</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="community-card">
+          <div class="community-link" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-bottom:.5rem;font-weight:500;line-height:1.2;">
+            <a href="./100-misc/10-feedback.html" class="community-pill"><span class="community-pill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg></span>Share feedback</a>
+            <a href="./100-misc/10-feedback.html" style="text-decoration:none;color:inherit;">
+              <p>Help us improve the website and share your suggestions with the team</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="community-card">
+          <div class="community-link" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-bottom:.5rem;font-weight:500;line-height:1.2;">
+            <a href="./100-misc/09-contact-us.html" class="community-pill"><span class="community-pill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>Contact us</a>
+            <a href="./100-misc/09-contact-us.html" style="text-decoration:none;color:inherit;">
+              <p>Questions or suggestions? We'd love to hear from you. Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+
+    <!-- ── SOCIAL SHARE BAR ── -->
+    <div class="gsb-share-container">
+      <div class="gsb-share-title">Share This Page</div>
+      <div class="gsb-share-buttons">
+        <button id="gsbWhatsappShare" class="gsb-share-btn gsb-btn-whatsapp" type="button">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          WhatsApp
+        </button>
+        <button id="gsbFacebookShare" class="gsb-share-btn gsb-btn-facebook" type="button">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </button>
+        <button id="gsbInstagramShare" class="gsb-share-btn gsb-btn-instagram" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </button>
+      </div>
+    </div>
+<footer>
+  <div class="container">
+    <div class="row g-2 align-items-start justify-content-center">
+      <div class="col-12 col-md-4">
+        <div class="brand-footer"><span>SIKHS</span> IN INDIA</div>
+        <p class="mt-1">Discover • Learn • Connect • Serve</p>
+        <div class="social">
+          <a href="https://www.facebook.com/SikhsinWorld" target="_blank" rel="noopener" aria-label="Sikhs in India on Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://www.instagram.com/sikhs_in_india" target="_blank" rel="noopener" aria-label="Sikhs in India on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="https://www.youtube.com/@SikhsInIndia" target="_blank" rel="noopener" aria-label="Sikhs in India on YouTube"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.linkedin.com/groups/18803017/" target="_blank" rel="noopener" aria-label="Sikhs in India on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Explore Sikhs in India">
+      <a href="./hukamnama.html">Today&rsquo;s Hukamnama</a>
+      <a href="./sikh-history.html">Sikh History: 365 Days</a>
+      <a href="./02-sikh-heritage/02-02-discover-culture/02-02-04-sikh-calendar.html">Sikh Calendar</a>
+      <a href="./02-sikh-heritage/02-02-discover-culture/02-02-01-sikh-festivals/02-02-01-sikh-festivals.html">Sikh Festivals</a>
+      <a href="./01-about-sikhism/01-01-sikh-gurus/01-01-sikh-gurus.html">The Sikh Gurus</a>
+      <a href="./04-gurudwaras/04-gurudwaras-in-india.html">Gurudwaras in India</a>
+      <a href="./04-gurudwaras/04-gurudwaras-near-me.html">Gurudwara Near Me</a>
+      <a href="./03-nitnem/03-nitnem-path.html">Nitnem</a>
+      <a href="./03-nitnem/03-08-sri-guru-granth-sahib.html">Sri Guru Granth Sahib Ji</a>
+      <a href="https://sikhsinworld.com/">Sikhs in World</a>
+      <a href="./100-misc/09-contact-us.html">Contact Us</a>
+    </nav>
+    <hr>
+    <p class="copyright">© 2026 SikhsInIndia.com | Preserving Heritage • Inspiring Future</p>
+    <p class="copyright"><a href="./100-misc/11-privacy-policy.html">Privacy Policy</a></p>
+  </div>
+</footer>
+
+
+
+<script>
+  // The events ticker needs one read-only query, so it calls Firestore's REST
+  // API directly instead of loading the Firebase SDK (~400 KB of JavaScript).
+  const FIRESTORE_QUERY_URL = "https://firestore.googleapis.com/v1/projects/sikhsinindia-67a6b/databases/(default)/documents:runQuery";
+
+  // Calendar events with Date between two instants, oldest first, as plain
+  // objects ({ Date: Date, Category, Description, ... }).
+  async function queryCalendar(start, end) {
+      const res = await fetch(FIRESTORE_QUERY_URL, {
+          method: "POST",
+          // text/plain keeps this a "simple" cross-origin request, so the
+          // browser skips a separate OPTIONS round trip first (Firestore
+          // reads the JSON body either way).
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+              structuredQuery: {
+                  from: [{ collectionId: "Calendar" }],
+                  where: { compositeFilter: { op: "AND", filters: [
+                      { fieldFilter: { field: { fieldPath: "Date" }, op: "GREATER_THAN_OR_EQUAL", value: { timestampValue: start.toISOString() } } },
+                      { fieldFilter: { field: { fieldPath: "Date" }, op: "LESS_THAN_OR_EQUAL", value: { timestampValue: end.toISOString() } } }
+                  ] } },
+                  orderBy: [{ field: { fieldPath: "Date" }, direction: "ASCENDING" }]
+              }
+          })
+      });
+      if (!res.ok) throw new Error("Firestore query failed: HTTP " + res.status);
+      const rows = await res.json();
+      return rows.filter(r => r.document).map(r => {
+          const out = {};
+          for (const [k, v] of Object.entries(r.document.fields || {})) {
+              out[k] = "timestampValue" in v ? new Date(v.timestampValue)
+                  : "stringValue" in v ? v.stringValue
+                  : "integerValue" in v ? Number(v.integerValue)
+                  : "booleanValue" in v ? v.booleanValue
+                  : null;
+          }
+          return out;
+      });
+  }
+
+  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'];
+
+  // Resolves a Date/Timestamp to its calendar date IN INDIA (Asia/Kolkata),
+  // ignoring both the stored time-of-day and the viewer's own timezone, so every
+  // visitor worldwide sees the same event date that was entered for India.
+  function getIndiaDateParts(date) {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Kolkata',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+      }).formatToParts(date);
+      const map = {};
+      parts.forEach(p => { if (p.type !== 'literal') map[p.type] = p.value; });
+      return { year: parseInt(map.year, 10), month: parseInt(map.month, 10) - 1, day: parseInt(map.day, 10) };
+  }
+
+  async function loadCurrentMonthFestivals() {
+      const marqueeWrapper = document.getElementById("marqueeWrapper");
+      const today = getIndiaDateParts(new Date());
+      const currentYear = today.year;
+      const currentMonth = today.month;
+      const currentDate = today.day;
+
+      const monthName = MONTH_NAMES[currentMonth];
+      const headerTitle = `${monthName} Events`;
+
+      // Month boundaries expressed as explicit India-local (+05:30) instants,
+      // so the query window matches the India calendar month regardless of
+      // the viewer's own timezone.
+      const pad = n => String(n).padStart(2, '0');
+      const daysInMonth = new Date(Date.UTC(currentYear, currentMonth + 1, 0)).getUTCDate();
+      const startOfMonth = new Date(`${currentYear}-${pad(currentMonth + 1)}-01T00:00:00+05:30`);
+      const endOfMonth = new Date(`${currentYear}-${pad(currentMonth + 1)}-${pad(daysInMonth)}T23:59:59+05:30`);
+
+      try {
+          const docs = await queryCalendar(startOfMonth, endOfMonth);
+
+          let eventsHTML = `<span class="marquee-header">${headerTitle}</span>`;
+
+          if (!docs.length) {
+              eventsHTML += `<span class="marquee-item">No scheduled festivals found for ${monthName}.</span>`;
+          } else {
+              // Display order: today's event, or else the nearest upcoming one,
+              // first; then the rest of the month in ascending date order.
+              // Events already past this month follow at the end (still
+              // ascending), so the looping marquee never drops them.
+              const events = [];
+              docs.forEach((data) => {
+                  let eventDateObj = null;
+
+                  if (data.Date instanceof Date) {
+                      eventDateObj = data.Date;
+                  } else if (data.Date) {
+                      eventDateObj = new Date(data.Date);
+                  }
+
+                  if (eventDateObj) {
+                      events.push({ data, eventDateObj, eventParts: getIndiaDateParts(eventDateObj) });
+                  }
+              });
+              events.sort((a, b) => a.eventDateObj - b.eventDateObj);
+              const firstUpcoming = events.findIndex(e => e.eventParts.day >= currentDate);
+              const ordered = firstUpcoming > 0
+                  ? events.slice(firstUpcoming).concat(events.slice(0, firstUpcoming))
+                  : events;
+
+              ordered.forEach(({ data, eventParts }) => {
+                  {
+                      const isToday = (
+                          eventParts.year === currentYear &&
+                          eventParts.month === currentMonth &&
+                          eventParts.day === currentDate
+                      );
+
+                      const formattedDate = `${MONTH_NAMES[eventParts.month]} ${eventParts.day}, ${eventParts.year}`;
+
+                      const category = data.Category || "";
+                      const description = data.Description || "";
+
+                      eventsHTML += `
+                          <span class="marquee-item ${isToday ? 'blinking-event' : ''}">
+                              ${isToday ? '<span class="badge-today">Event Today</span>' : ''}
+                              <span class="item-date">${formattedDate}</span> &nbsp;-&nbsp; 
+                              <span class="item-cat">${category}</span> &nbsp;-&nbsp; 
+                              ${description}
+                          </span>`;
+                  }
+              });
+          }
+
+          marqueeWrapper.innerHTML = `<div class="marquee-block">${eventsHTML}</div>`;
+
+          // Restart the scroll for the new content, at a steady reading speed
+          // (~70px a second) however long this month's list is.
+          marqueeWrapper.style.animation = 'none';
+          marqueeWrapper.style.webkitAnimation = 'none';
+
+          void marqueeWrapper.offsetWidth;
+
+          const seconds = Math.max(15, Math.round(marqueeWrapper.scrollWidth / 70));
+          // Start with the list already at the left edge, not entering from
+          // the right, so the bar isn't empty when the page opens.
+          const lead = (marqueeWrapper.parentElement.clientWidth / marqueeWrapper.scrollWidth) * seconds;
+          marqueeWrapper.style.animation = `marquee-scroll ${seconds}s linear -${lead.toFixed(2)}s infinite`;
+          marqueeWrapper.style.webkitAnimation = marqueeWrapper.style.animation;
+
+      } catch (error) {
+          console.error("Error fetching Calendar records: ", error);
+          // Keep this month's events written into the page each morning, if present.
+          if (marqueeWrapper.querySelector('.marquee-header')) return;
+          marqueeWrapper.innerHTML =`<div class="marquee-block"><span class="marquee-item">Unable to load festivals at this time.</span></div>`;
+      }
+  }
+
+  document.addEventListener("DOMContentLoaded", loadCurrentMonthFestivals);
+</script>
+
+<script src="data/hukamnama.js"></script>
+<script src="js/daily-inspiration.js"></script>
+<!-- seo:world --><style>@media (max-width:600px){.siw-world{font-size:12px!important;padding:6px 10px!important}}</style><a class="siw-world" href="https://sikhsinworld.com/" title="Sikhs in World: Sikh communities in every country" style="position:fixed;right:10px;top:52px;z-index:9990;background:#F7941D;color:#0d1b3e;border:2px solid #ffffff;border-radius:999px;padding:8px 14px;font:bold 14px/1.2 Arial,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);">&#127757; Sikhs in World</a><!-- /seo:world -->
+<!-- seo:push --><script type="module" src="/js/push.js?v=3"></script><!-- /seo:push -->
+</body>
+
+<script>
+  (function () {
+    var canonicalElem = document.querySelector('link[rel="canonical"]');
+    var liveUrl = (window.location.protocol.indexOf('http') === 0)
+      ? window.location.href
+      : (canonicalElem ? canonicalElem.href : 'https://sikhsinindia.com');
+
+    var rawTitle = document.title;
+    var pageUrlEnc = encodeURIComponent(liveUrl);
+    var pageTitleEnc = encodeURIComponent(rawTitle);
+
+    var gsbWa = document.getElementById('gsbWhatsappShare');
+    if (gsbWa) gsbWa.addEventListener('click', function () {
+      window.open('https://api.whatsapp.com/send?text=' + pageTitleEnc + '%20' + pageUrlEnc, '_blank', 'noopener,noreferrer');
+    });
+
+    var gsbFb = document.getElementById('gsbFacebookShare');
+    if (gsbFb) gsbFb.addEventListener('click', function () {
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + pageUrlEnc, '_blank', 'noopener,noreferrer,width=600,height=400');
+    });
+
+    var gsbIg = document.getElementById('gsbInstagramShare');
+    if (gsbIg) gsbIg.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: rawTitle, url: liveUrl }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(liveUrl).then(function () {
+          alert('Link copied to clipboard!\n\nYou can now paste it into Instagram or any app.');
+        }).catch(function () { alert('Share URL: ' + liveUrl); });
+      } else {
+        alert('Share URL: ' + liveUrl);
+      }
+    });
+  })();
+</script>
+</html>
