@@ -1,60 +1,80 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-11-29",
-  "dateDisplay": "29 November 2026",
-  "ang": 609,
-  "raagGurmukhi": "ਰਾਗੁ ਸੋਰਠਿ",
-  "raagEnglish": "Raag Sorath",
-  "writerEnglish": "Guru Arjan Dev Ji",
-  "titleGurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥",
-  "titleEnglish": "Sorat'h, Fifth Mehla:",
-  "verseGurmukhi": "ਪੁਤ੍ਰ ਕਲਤ੍ਰ ਲੋਕ ਗ੍ਰਿਹ ਬਨਿਤਾ ਮਾਇਆ ਸਨਬੰਧੇਹੀ ॥",
-  "verseTranslation": "Children, spouses, men and women in one's household, are all bound by Maya.",
+  "date": "2026-11-30",
+  "dateDisplay": "30 November 2026",
+  "ang": 796,
+  "raagGurmukhi": "ਰਾਗੁ ਬਿਲਾਵਲ",
+  "raagEnglish": "Raag Bilaaval",
+  "writerEnglish": "Guru Amar Daas Ji",
+  "titleGurmukhi": "ਬਿਲਾਵਲੁ ਮਹਲਾ ੩ ਘਰੁ ੧",
+  "titleEnglish": "Bilaaval, Third Mehla, First House:",
+  "verseGurmukhi": "ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਖਾਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਸੋਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਕਾਪੜੁ ਅੰਗਿ ਚੜਾਇਆ ॥",
+  "verseTranslation": "Cursed, cursed is the food; cursed, cursed is the sleep; cursed, cursed are the clothes worn on the body.",
   "verses": [
     {
-      "gurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥",
-      "translation": "Sorat'h, Fifth Mehla:"
+      "gurmukhi": "ਬਿਲਾਵਲੁ ਮਹਲਾ ੩ ਘਰੁ ੧",
+      "translation": "Bilaaval, Third Mehla, First House:"
     },
     {
-      "gurmukhi": "ਪੁਤ੍ਰ ਕਲਤ੍ਰ ਲੋਕ ਗ੍ਰਿਹ ਬਨਿਤਾ ਮਾਇਆ ਸਨਬੰਧੇਹੀ ॥",
-      "translation": "Children, spouses, men and women in one's household, are all bound by Maya."
+      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
     },
     {
-      "gurmukhi": "ਅੰਤ ਕੀ ਬਾਰ ਕੋ ਖਰਾ ਨ ਹੋਸੀ ਸਭ ਮਿਥਿਆ ਅਸਨੇਹੀ ॥੧॥",
-      "translation": "At the very last moment, none of them shall stand by you; their love is totally false. ||1||"
+      "gurmukhi": "ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਖਾਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਸੋਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਕਾਪੜੁ ਅੰਗਿ ਚੜਾਇਆ ॥",
+      "translation": "Cursed, cursed is the food; cursed, cursed is the sleep; cursed, cursed are the clothes worn on the body."
     },
     {
-      "gurmukhi": "ਰੇ ਨਰ ਕਾਹੇ ਪਪੋਰਹੁ ਦੇਹੀ ॥",
-      "translation": "O man, why do you pamper your body so?"
+      "gurmukhi": "ਧ੍ਰਿਗੁ ਸਰੀਰੁ ਕੁਟੰਬ ਸਹਿਤ ਸਿਉ ਜਿਤੁ ਹੁਣਿ ਖਸਮੁ ਨ ਪਾਇਆ ॥",
+      "translation": "Cursed is the body, along with family and friends, when one does not find his Lord and Master in this life."
     },
     {
-      "gurmukhi": "ਊਡਿ ਜਾਇਗੋ ਧੂਮੁ ਬਾਦਰੋ ਇਕੁ ਭਾਜਹੁ ਰਾਮੁ ਸਨੇਹੀ ॥ ਰਹਾਉ ॥",
-      "translation": "It shall disperse like a cloud of smoke; vibrate upon the One, the Beloved Lord. ||Pause||"
+      "gurmukhi": "ਪਉੜੀ ਛੁੜਕੀ ਫਿਰਿ ਹਾਥਿ ਨ ਆਵੈ ਅਹਿਲਾ ਜਨਮੁ ਗਵਾਇਆ ॥੧॥",
+      "translation": "He misses the step of the ladder, and this opportunity will not come into his hands again; his life is wasted, uselessly. ||1||"
     },
     {
-      "gurmukhi": "ਤੀਨਿ ਸੰਙਿਆ ਕਰਿ ਦੇਹੀ ਕੀਨੀ ਜਲ ਕੂਕਰ ਭਸਮੇਹੀ ॥",
-      "translation": "There are three ways in which the body can be consumed - it can be thrown into water, given to the dogs, or cremated to ashes."
+      "gurmukhi": "ਦੂਜਾ ਭਾਉ ਨ ਦੇਈ ਲਿਵ ਲਾਗਣਿ ਜਿਨਿ ਹਰਿ ਕੇ ਚਰਣ ਵਿਸਾਰੇ ॥",
+      "translation": "The love of duality does not allow him to lovingly focus his attention on the Lord; he forgets the Feet of the Lord."
     },
     {
-      "gurmukhi": "ਹੋਇ ਆਮਰੋ ਗ੍ਰਿਹ ਮਹਿ ਬੈਠਾ ਕਰਣ ਕਾਰਣ ਬਿਸਰੋਹੀ ॥੨॥",
-      "translation": "He considers himself to be immortal; he sits in his home, and forgets the Lord, the Cause of causes. ||2||"
+      "gurmukhi": "ਜਗਜੀਵਨ ਦਾਤਾ ਜਨ ਸੇਵਕ ਤੇਰੇ ਤਿਨ ਕੇ ਤੈ ਦੂਖ ਨਿਵਾਰੇ ॥੧॥ ਰਹਾਉ ॥",
+      "translation": "O Life of the World, O Great Giver, you eradicate the sorrows of your humble servants. ||1||Pause||"
     },
     {
-      "gurmukhi": "ਅਨਿਕ ਭਾਤਿ ਕਰਿ ਮਣੀਏ ਸਾਜੇ ਕਾਚੈ ਤਾਗਿ ਪਰੋਹੀ ॥",
-      "translation": "In various ways, the Lord has fashioned the beads, and strung them on a slender thread."
+      "gurmukhi": "ਤੂ ਦਇਆਲੁ ਦਇਆਪਤਿ ਦਾਤਾ ਕਿਆ ਏਹਿ ਜੰਤ ਵਿਚਾਰੇ ॥",
+      "translation": "You are Merciful, O Great Giver of Mercy; what are these poor beings?"
     },
     {
-      "gurmukhi": "ਤੂਟਿ ਜਾਇਗੋ ਸੂਤੁ ਬਾਪੁਰੇ ਫਿਰਿ ਪਾਛੈ ਪਛੁਤੋਹੀ ॥੩॥",
-      "translation": "The thread shall break, O wretched man, and then, you shall repent and regret. ||3||"
+      "gurmukhi": "ਮੁਕਤ ਬੰਧ ਸਭਿ ਤੁਝ ਤੇ ਹੋਏ ਐਸਾ ਆਖਿ ਵਖਾਣੇ ॥",
+      "translation": "All are liberated or placed into bondage by You; this is all one can say."
     },
     {
-      "gurmukhi": "ਜਿਨਿ ਤੁਮ ਸਿਰਜੇ ਸਿਰਜਿ ਸਵਾਰੇ ਤਿਸੁ ਧਿਆਵਹੁ ਦਿਨੁ ਰੈਨੇਹੀ ॥",
-      "translation": "He created you, and after creating you, He adorned you - meditate on Him day and night."
+      "gurmukhi": "ਗੁਰਮੁਖਿ ਹੋਵੈ ਸੋ ਮੁਕਤੁ ਕਹੀਐ ਮਨਮੁਖ ਬੰਧ ਵਿਚਾਰੇ ॥੨॥",
+      "translation": "One who becomes Gurmukh is said to be liberated, while the poor self-willed manmukhs are in bondage. ||2||"
     },
     {
-      "gurmukhi": "ਜਨ ਨਾਨਕ ਪ੍ਰਭ ਕਿਰਪਾ ਧਾਰੀ ਮੈ ਸਤਿਗੁਰ ਓਟ ਗਹੇਹੀ ॥੪॥੪॥",
-      "translation": "God has showered His Mercy upon servant Nanak; I hold tight to the Support of the True Guru. ||4||4||"
+      "gurmukhi": "ਸੋ ਜਨੁ ਮੁਕਤੁ ਜਿਸੁ ਏਕ ਲਿਵ ਲਾਗੀ ਸਦਾ ਰਹੈ ਹਰਿ ਨਾਲੇ ॥",
+      "translation": "He alone is liberated, who lovingly focuses his attention on the One Lord, always dwelling with the Lord."
+    },
+    {
+      "gurmukhi": "ਤਿਨ ਕੀ ਗਹਣ ਗਤਿ ਕਹੀ ਨ ਜਾਈ ਸਚੈ ਆਪਿ ਸਵਾਰੇ ॥",
+      "translation": "His depth and condition cannot be described. The True Lord Himself embellishes him."
+    },
+    {
+      "gurmukhi": "ਭਰਮਿ ਭੁਲਾਣੇ ਸਿ ਮਨਮੁਖ ਕਹੀਅਹਿ ਨਾ ਉਰਵਾਰਿ ਨ ਪਾਰੇ ॥੩॥",
+      "translation": "Those who wander around, deluded by doubt, are called manmukhs; they are neither on this side, nor on the other side. ||3||"
+    },
+    {
+      "gurmukhi": "ਜਿਸ ਨੋ ਨਦਰਿ ਕਰੇ ਸੋਈ ਜਨੁ ਪਾਏ ਗੁਰ ਕਾ ਸਬਦੁ ਸਮੑਾਲੇ ॥",
+      "translation": "That humble being, who is blessed by the Lord's Glance of Grace obtains Him, and contemplates the Word of the Guru's Shabad."
+    },
+    {
+      "gurmukhi": "ਹਰਿ ਜਨ ਮਾਇਆ ਮਾਹਿ ਨਿਸਤਾਰੇ ॥",
+      "translation": "In the midst of Maya, the Lord's servant is emancipated."
+    },
+    {
+      "gurmukhi": "ਨਾਨਕ ਭਾਗੁ ਹੋਵੈ ਜਿਸੁ ਮਸਤਕਿ ਕਾਲਹਿ ਮਾਰਿ ਬਿਦਾਰੇ ॥੪॥੧॥",
+      "translation": "O Nanak, one who has such destiny inscribed upon his forehead, conquers and destroys death. ||4||1||"
     }
   ],
-  "updated": "2026-11-29T08:59:03.971Z"
+  "updated": "2026-11-30T10:06:48.824Z"
 };
