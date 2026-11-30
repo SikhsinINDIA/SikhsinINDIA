@@ -757,6 +757,15 @@
     .dsi-headline { font-size: 14px; margin-bottom: 3px; }
     .dsi-link { font-size: 12px; }
   }
+  /* menu on one line: smaller text, spread across the width; on narrow
+     screens the row scrolls sideways instead of wrapping */
+  .nav-links-bar .nav { flex-wrap: nowrap !important; justify-content: space-between !important;
+    overflow-x: auto; scrollbar-width: none; }
+  .nav-links-bar .nav::-webkit-scrollbar { display: none; }
+  .nav-links-bar .nav-item { flex: 0 0 auto; }
+  @media (min-width: 769px) {
+    .nav-links-bar .nav-link { font-size: clamp(11.5px, 1.05vw, 13px) !important; padding: 6px 6px !important; }
+  }
   /* phones: the menu becomes one row that scrolls sideways, so the
      daily cards start near the top of the screen */
   @media (max-width: 700px) {
@@ -1127,7 +1136,6 @@
       <li class="nav-item"><a class="nav-link" href="./05-sikh-welfare/05-sikh-welfare.html">Sikh Welfare Org</a></li>
       <li class="nav-item"><a class="nav-link" href="./07-sikh-section-for-kids/07-sikh-section-for-kids.html">Kids Section</a></li>
       <li class="nav-item"><a class="nav-link" href="./08-sikh-matrimonials/08-sikh-matrimonials.html">Matrimonials</a></li>
-      <li class="nav-item"><a class="nav-link" href="https://sikhsinworld.com/">&#127757; Sikhs in World</a></li>
     </ul>
   </div>
 </div>
