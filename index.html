@@ -700,6 +700,114 @@
   }
 
   /* ── TODAY: HUKAMNAMA + SIKH HISTORY, SIDE BY SIDE ── */
+
+  /* ── DAILY SIKH INSPIRATION ── */
+  .dsi-section { background: var(--cream); padding: 16px 0 6px; }
+  .dsi-heading {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 700;
+    color: var(--navy); margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  }
+  .dsi-date { font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; color: #a75f05; letter-spacing: .3px; }
+  .dsi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dsi-card {
+    background: #fff; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    border-top: 4px solid var(--orange); box-shadow: 0 2px 10px rgba(0,43,109,.10);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .dsi-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,43,109,.16); }
+  .dsi-art { display: block; height: 150px; line-height: 0; }
+  .dsi-art svg { width: 100%; height: 100%; display: block; }
+  .dsi-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .dsi-live { position: relative; }
+  .dsi-live img { object-position: center 60%; }
+  .dsi-live-badge {
+    position: absolute; top: 10px; left: 10px; background: #d62828; color: #fff; line-height: 1;
+    font: 700 12px/1 Arial, sans-serif; letter-spacing: .5px; padding: 5px 10px; border-radius: 999px;
+  }
+  @media (max-width: 700px) { .dsi-live-badge { top: 5px; left: 5px; font-size: 9.5px; padding: 3px 6px; } }
+  .dsi-body { padding: 12px 16px 14px; display: flex; flex-direction: column; flex: 1; }
+  .dsi-body > div { display: flex; flex-direction: column; flex: 1; }
+  .dsi-title { font-size: 19px; font-weight: 800; margin: 0 0 4px; }
+  .dsi-title a { color: var(--navy); text-decoration: none; }
+  .dsi-title a:hover { color: var(--orange); }
+  .dsi-meta { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #a75f05; margin: 0 0 6px; }
+  .dsi-gurmukhi {
+    font-family: 'Noto Sans Gurmukhi', Arial, sans-serif; font-size: 17px; font-weight: 600; color: var(--navy);
+    line-height: 1.5; margin: 0 0 4px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .dsi-text {
+    font-size: 13.5px; color: #333; line-height: 1.5; margin: 0 0 8px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .dsi-headline { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.35; margin: 0 0 6px; }
+  .dsi-chip {
+    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    background: rgba(247,148,29,.16); color: #a75f05; border-radius: 999px; padding: 2px 9px; vertical-align: 2px;
+  }
+  .dsi-link {
+    margin-top: auto; align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--navy);
+    text-decoration: none; border-bottom: 2px solid var(--orange); padding: 6px 0 2px; min-height: 32px;
+  }
+  .dsi-link:hover { color: var(--orange); }
+  /* phones: each card becomes a compact row, so all three fit on one screen */
+  @media (max-width: 700px) {
+    .dsi-heading { font-size: 20px; }
+    .dsi-grid { grid-template-columns: 1fr; gap: 10px; }
+    .dsi-card { flex-direction: row; border-top: 0; border-left: 4px solid var(--orange); }
+    .dsi-art { width: 92px; height: 92px; flex: 0 0 92px; margin: 10px 0 10px 10px; border-radius: 8px; overflow: hidden; }
+    .dsi-body { padding: 10px 12px; }
+    .dsi-title { font-size: 16px; }
+    .dsi-meta { font-size: 10.5px; margin-bottom: 3px; }
+    .dsi-gurmukhi { font-size: 15px; -webkit-line-clamp: 1; }
+    .dsi-text { font-size: 12.5px; -webkit-line-clamp: 2; margin-bottom: 4px; }
+    .dsi-headline { font-size: 14px; margin-bottom: 3px; }
+    .dsi-link { font-size: 12px; }
+  }
+  /* menu on one line: smaller text, spread across the width; on narrow
+     screens the row scrolls sideways instead of wrapping */
+  .nav-links-bar .nav { flex-wrap: nowrap !important; justify-content: space-between !important;
+    overflow-x: auto; scrollbar-width: none; }
+  .nav-links-bar .nav::-webkit-scrollbar { display: none; }
+  .nav-links-bar .nav-item { flex: 0 0 auto; }
+  @media (min-width: 769px) {
+    .nav-links-bar .nav-link { font-size: clamp(11.5px, 1.05vw, 13px) !important; padding: 6px 6px !important; }
+  }
+  /* phones: the menu becomes one row that scrolls sideways, so the
+     daily cards start near the top of the screen */
+  @media (max-width: 700px) {
+    .nav-links-bar .nav { flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .nav-links-bar .nav::-webkit-scrollbar { display: none; }
+    .nav-links-bar .nav-item { flex: 0 0 auto; }
+    .nav-links-bar .nav-link { padding: 10px 10px !important; white-space: nowrap; }
+  }
+  /* keep the header's "Join Community" picture clear of the floating
+     "Sikhs in World" and "Search" buttons at the top right */
+  /* header: logo with "Join Community" under it; the blue band takes the
+     rest of the width, its text kept clear of the floating buttons */
+  .brand-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .brand-col .logo-img { height: 92px; width: 102px; object-fit: contain; }
+  .brand-col .join-community-img { height: auto; width: 102px; }
+  .hero { margin-left: 10px; justify-content: center; padding-right: 170px !important; }
+  @media (max-width: 700px) {
+    .brand-col { gap: 4px; }
+    .brand-col .logo-img { height: 56px; width: 62px; }
+    .brand-col .join-community-img { width: 62px; }
+    .hero { margin-left: 6px; padding-right: 12px !important; }
+    /* on phones the floating buttons sit at the bottom right, off the heading */
+    .siw-world { top: auto !important; bottom: 14px !important; right: 12px !important; }
+    #sii-search-btn { top: auto !important; bottom: 54px !important; right: 12px !important; }
+  }
+  /* header: keep the text on blue (the orange end of the old gradient hid
+     the orange tagline), with an orange edge on the right */
+  .hero {
+    background: linear-gradient(90deg, var(--navy) 0%, #004494 75%, #0a4a9a 100%) !important;
+    border-right: 8px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+  }
+  .hero h1 { font-size: clamp(1.25rem, 2.3vw, 2.1rem); }
+  .hero h1 span:not(.hero-kw) { color: #FFB04D; }
   .today-section { background: var(--cream); padding: 18px 0 6px; }
   .today-grid {
     display: grid;
@@ -1005,15 +1113,17 @@
 <!-- ── HEADER ── -->
 <nav class="navbar">
   <div class="container">
-    <div class="d-flex align-items-center w-100">
+    <div class="d-flex align-items-stretch w-100">
+      <div class="brand-col">
       <img width="244" height="220" class="logo-img" src="./pictures/00-index/web/sikhsinindia.webp" alt="Sikhs In India Logo">
+      <a href="./00-index/01-add-record.html" title="Become a Member" class="join-community-link">
+        <img width="229" height="220" loading="lazy" class="join-community-img" src="./pictures/00-index/web/join-community.webp" alt="Join Community">
+      </a>
+      </div>
       <div class="hero">
         <h1><span class="hero-kw">Sikh History, Gurus, Gurudwaras &amp; Gurbani</span><br>Preserving Heritage • Inspiring Future<br><span>Discovering &amp; Living the Spirit of Sikhism</span></h1>
         <p>Your trusted source for Sikh History, Heritage, Culture &amp; Community</p>
       </div>
-      <a href="./00-index/01-add-record.html" title="Become a Member" class="join-community-link">
-        <img width="229" height="220" loading="lazy" class="join-community-img" src="./pictures/00-index/web/join-community.webp" alt="Join Community">
-      </a>
     </div>
   </div>
 </nav>
@@ -1033,7 +1143,6 @@
       <li class="nav-item"><a class="nav-link" href="./05-sikh-welfare/05-sikh-welfare.html">Sikh Welfare Org</a></li>
       <li class="nav-item"><a class="nav-link" href="./07-sikh-section-for-kids/07-sikh-section-for-kids.html">Kids Section</a></li>
       <li class="nav-item"><a class="nav-link" href="./08-sikh-matrimonials/08-sikh-matrimonials.html">Matrimonials</a></li>
-      <li class="nav-item"><a class="nav-link" href="https://sikhsinworld.com/">&#127757; Sikhs in World</a></li>
     </ul>
   </div>
 </div>
@@ -1044,12 +1153,44 @@
 </div>
 
 
-<!-- ── TODAY: HUKAMNAMA & SIKH HISTORY ── -->
-<section class="today-section">
+<!-- ── DAILY SIKH INSPIRATION ── -->
+<section class="dsi-section" id="dailyInspiration" data-date="2026-11-30" aria-labelledby="dsi-heading">
   <div class="container">
-    <div class="today-grid">
-      <div id="todayHukamnama"><!-- hukamnama:start --><div class="hnm-card" data-date="2026-11-30"><div class="hnm-head"><h2 class="hnm-kicker">&#128591; Today&rsquo;s Hukamnama</h2><div class="hnm-date">30 November 2026</div></div><div class="hnm-body"><div class="hnm-audio"><div class="hnm-audio-top"><span class="hnm-audio-label">&#128266; Listen</span><div class="hnm-audio-tabs" role="group" aria-label="Choose recording"><button type="button" class="hnm-audio-tab active" data-kind="hukamnama" aria-pressed="true">Hukamnama</button><button type="button" class="hnm-audio-tab" data-kind="katha" aria-pressed="false">Katha</button></div></div><audio class="hnm-audio-player" controls preload="none" src="https://hs.sgpc.net/hukamnamaaudio/SGPCNET301126.mp3" aria-label="Today&rsquo;s Hukamnama audio from Sri Harmandir Sahib">Your browser can&rsquo;t play this audio.</audio><div class="hnm-audio-credit">Audio: SGPC, Sri Amritsar</div></div><div class="hnm-attrib">Raag Bilaaval &middot; Guru Amar Daas Ji &middot; Sri Harmandir Sahib, Amritsar</div><div class="hnm-verse"><p class="hnm-gurmukhi">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</p><p class="hnm-translation">One Universal Creator God. By The Grace Of The True Guru:</p></div><div class="hnm-verse"><p class="hnm-gurmukhi">ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਖਾਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਸੋਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਕਾਪੜੁ ਅੰਗਿ ਚੜਾਇਆ ॥</p><p class="hnm-translation">Cursed, cursed is the food; cursed, cursed is the sleep; cursed, cursed are the clothes worn on the body.</p></div><div class="hnm-ang">Ang 796</div><a class="hnm-cta" href="hukamnama.html">Read Full Hukamnama &rarr;</a></div></div><!-- hukamnama:end --></div>
-      <div id="todaySikhHistory"><!-- sikh-history:start --><div class="tsh-card" data-key="11-30" data-obs><div class="tsh-head"><h2 class="tsh-kicker">&#128220; Today in Sikh History</h2><div class="tsh-date">30 November 2026</div></div><div class="tsh-body"><div class="tsh-obs"><div class="tsh-obs-head">Observed today &middot; Sikh calendar</div><ul class="tsh-obs-list"><li><b>Prakash Purab</b> &middot; Sahibzada Baba Joravar Singh Ji</li></ul></div><div class="tsh-lead-row"><span class="tsh-chip tsh-chip-historical">Historical</span><span class="tsh-lead">On this day in 1760</span></div><h3 class="tsh-title">The Sikhs attacked and looted Lahore</h3><div class="tsh-more"><div class="tsh-more-head">Also on this day</div><ul class="tsh-more-list"><li><span class="tsh-more-year">1710</span>Munim Khan captured Lohgarh fort after the Sikh forces withdrew from Sadhaura</li><li><span class="tsh-more-year">1921</span>Kishan Singh Gargaj formed the Chakravarti Jatha</li></ul><div class="tsh-more-rest">2 more on this day &mdash; see the 365-day page below</div></div></div><div class="tsh-nav"><button type="button" class="tsh-btn" data-tsh="prev" aria-label="Previous day">&larr; 29 Nov</button><span class="tsh-today-label">Today</span><button type="button" class="tsh-btn" data-tsh="next" aria-label="Next day">1 Dec &rarr;</button></div><div class="tsh-explore"><a class="tsh-explore-link" href="sikh-history/november-30.html">Read 30 Nov in full &rarr;</a> &middot; <a class="tsh-explore-link" href="sikh-history.html">All 365 days</a></div></div><!-- sikh-history:end --></div>
+    <h2 id="dsi-heading" class="dsi-heading">Daily Sikh Inspiration <span class="dsi-date" id="dsiDate">Monday, 30 November 2026</span></h2>
+    <div class="dsi-grid">
+      <article class="dsi-card">
+        <a class="dsi-art" href="hukamnama.html" tabindex="-1" aria-hidden="true"><img src="./pictures/00-index/web/daily-hukamnama.webp" width="600" height="257" alt=""></a>
+        <div class="dsi-body">
+          <h3 class="dsi-title"><a href="hukamnama.html">Today&rsquo;s Hukamnama</a></h3>
+          <div id="dsiHukamnama"><!-- dsi-hukamnama:start --><p class="dsi-meta">Ang 796 &middot; Guru Amar Daas Ji &middot; Raag Bilaaval</p><p class="dsi-gurmukhi" lang="pa">ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਖਾਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਸੋਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਕਾਪੜੁ ਅੰਗਿ ਚੜਾਇਆ ॥</p><p class="dsi-text">Cursed, cursed is the food; cursed, cursed is the sleep; cursed, cursed are the clothes worn on the body.</p><a class="dsi-link" href="hukamnama.html">Read in full &rarr;</a><!-- dsi-hukamnama:end --></div>
+        </div>
+      </article>
+      <article class="dsi-card">
+        <a class="dsi-art" href="sikh-history.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="dsiG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7941D"/><stop offset="1" stop-color="#e07a00"/></linearGradient></defs>
+  <rect width="360" height="150" fill="url(#dsiG2)"/>
+  <g opacity=".18" fill="#fff"><circle cx="40" cy="30" r="34"/><circle cx="330" cy="130" r="46"/></g>
+  <rect x="92" y="30" width="176" height="92" rx="4" fill="#fffaf0"/>
+  <rect x="80" y="24" width="16" height="104" rx="8" fill="#002B6D"/><rect x="264" y="24" width="16" height="104" rx="8" fill="#002B6D"/>
+  <rect x="84" y="20" width="8" height="112" rx="4" fill="#0a4a9a"/><rect x="268" y="20" width="8" height="112" rx="4" fill="#0a4a9a"/>
+  <text x="180" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#a75f05">ON THIS DAY</text>
+  <text id="dsiScrollDate" x="180" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#002B6D">30 NOV</text>
+  <path d="M130 108h100" stroke="#F7941D" stroke-width="2"/></svg></a>
+        <div class="dsi-body">
+          <h3 class="dsi-title"><a href="sikh-history.html">Today in Sikh History</a></h3>
+          <div id="dsiHistory"><!-- dsi-history:start --><p class="dsi-meta">In the Sikh calendar today</p><p class="dsi-headline"><span class="dsi-chip">Prakash Purab</span> Sahibzada Baba Joravar Singh Ji</p><p class="dsi-text"><b>On this day in 1760:</b> The Sikhs attacked and looted Lahore</p><a class="dsi-link" href="sikh-history/november-30.html">Read 30 Nov in full &rarr;</a><!-- dsi-history:end --></div>
+        </div>
+      </article>
+      <article class="dsi-card">
+        <a class="dsi-art dsi-live" href="03-nitnem/03-07-shabad-search.html#liveHeading" tabindex="-1" aria-hidden="true"><img src="./pictures/00-index/web/live-kirtan.webp" width="600" height="278" alt=""><span class="dsi-live-badge">&#9679; LIVE</span></a>
+        <div class="dsi-body">
+          <h3 class="dsi-title"><a href="03-nitnem/03-07-shabad-search.html#liveHeading">Live Kirtan</a></h3>
+          <p class="dsi-meta">Sri Harmandir Sahib, Amritsar</p>
+          <p class="dsi-headline">Live Gurbani Kirtan</p>
+          <p class="dsi-text">Official live broadcast by SGPC, from early morning (about 3 AM IST) until night.</p>
+          <a class="dsi-link" href="03-nitnem/03-07-shabad-search.html#liveHeading">Watch live &rarr;</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1408,8 +1549,7 @@
 </script>
 
 <script src="data/hukamnama.js"></script>
-<script src="js/hukamnama.js"></script>
-<script src="js/sikh-history.js"></script>
+<script src="js/daily-inspiration.js"></script>
 <!-- seo:world --><style>@media (max-width:600px){.siw-world{font-size:12px!important;padding:6px 10px!important}}</style><a class="siw-world" href="https://sikhsinworld.com/" title="Sikhs in World: Sikh communities in every country" style="position:fixed;right:10px;top:52px;z-index:9990;background:#F7941D;color:#0d1b3e;border:2px solid #ffffff;border-radius:999px;padding:8px 14px;font:bold 14px/1.2 Arial,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);">&#127757; Sikhs in World</a><!-- /seo:world -->
 <!-- seo:push --><script type="module" src="/js/push.js?v=3"></script><!-- /seo:push -->
 </body>

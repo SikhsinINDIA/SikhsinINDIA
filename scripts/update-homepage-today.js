@@ -108,7 +108,7 @@ function historyHtml(today, events) {
   return cardHtml(d, records[key] || null, true, obs);
 }
 
-/* ── Daily Sikh Inspiration band (index-new.html) ── */
+/* ── Daily Sikh Inspiration band (homepage) ── */
 function dailyInspiration(html, today, events) {
   const di = require('../js/daily-inspiration.js');
   const t = { ...today, weekday: new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'long' }).format(new Date()) };
@@ -137,14 +137,13 @@ async function main() {
   } catch (err) {
     console.error('Events bar not updated:', err.message);
   }
-  html = replaceBetween(html, 'sikh-history', historyHtml(today, events));
+  // The homepage's "Daily Sikh Inspiration" band if it has one, otherwise
+  // the older full "Today in Sikh History" card.
+  if (html.includes('<!-- dsi-history:start -->')) html = dailyInspiration(html, today, events);
+  else html = replaceBetween(html, 'sikh-history', historyHtml(today, events));
   if (events) html = replaceBetween(html, 'events', eventsHtml(today, events));
 
   fs.writeFileSync(INDEX, html, 'utf8');
-
-  // The test page for the new homepage layout (Daily Sikh Inspiration band), if present.
-  const NEW = path.join(ROOT, 'index-new.html');
-  if (fs.existsSync(NEW)) fs.writeFileSync(NEW, dailyInspiration(fs.readFileSync(NEW, 'utf8'), today, events), 'utf8');
 
   console.log(`Wrote today's events bar and Sikh History card into index.html (${today.year}-${pad(today.month + 1)}-${pad(today.day)})`);
 }

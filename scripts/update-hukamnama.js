@@ -134,8 +134,18 @@ const INDEX = path.join(__dirname, '..', 'index.html');
 const MOUNT_RE = /(<div id="todayHukamnama">)(?:<!-- hukamnama:start -->[\s\S]*?<!-- hukamnama:end -->)?(<\/div>)/;
 
 function writeHomepage(out) {
+  let html = fs.readFileSync(INDEX, 'utf8');
+  // Homepage layout with the "Daily Sikh Inspiration" band: the Hukamnama card
+  // there carries a short preview (Ang, opening line, translation).
+  const DSI_RE = /<!-- dsi-hukamnama:start -->[\s\S]*?<!-- dsi-hukamnama:end -->/;
+  if (DSI_RE.test(html)) {
+    const { hukamnamaHtml } = require('../js/daily-inspiration.js');
+    const next = html.replace(DSI_RE, () => '<!-- dsi-hukamnama:start -->' + hukamnamaHtml(out) + '<!-- dsi-hukamnama:end -->');
+    if (next !== html) fs.writeFileSync(INDEX, next, 'utf8');
+    console.log('Wrote the Hukamnama preview into', INDEX);
+    return;
+  }
   const { cardHtml, TODAY } = require('../js/hukamnama.js');
-  const html = fs.readFileSync(INDEX, 'utf8');
   if (!MOUNT_RE.test(html)) throw new Error('index.html: <div id="todayHukamnama"> not found');
   const next = html.replace(MOUNT_RE, (m, open, close) =>
     open + '<!-- hukamnama:start -->' + cardHtml(out, TODAY) + '<!-- hukamnama:end -->' + close);
