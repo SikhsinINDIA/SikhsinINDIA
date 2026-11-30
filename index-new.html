@@ -768,7 +768,21 @@
   }
   /* keep the header's "Join Community" picture clear of the floating
      "Sikhs in World" and "Search" buttons at the top right */
-  @media (min-width: 768px) { .navbar .container { padding-right: 150px; } }
+  /* header: logo with "Join Community" under it; the blue band takes the
+     rest of the width, its text kept clear of the floating buttons */
+  .brand-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .brand-col .logo-img { height: 92px; width: 102px; object-fit: contain; }
+  .brand-col .join-community-img { height: auto; width: 102px; }
+  .hero { margin-left: 10px; justify-content: center; padding-right: 170px !important; }
+  @media (max-width: 700px) {
+    .brand-col { gap: 4px; }
+    .brand-col .logo-img { height: 56px; width: 62px; }
+    .brand-col .join-community-img { width: 62px; }
+    .hero { margin-left: 6px; padding-right: 12px !important; }
+    /* on phones the floating buttons sit at the bottom right, off the heading */
+    .siw-world { top: auto !important; bottom: 14px !important; right: 12px !important; }
+    #sii-search-btn { top: auto !important; bottom: 54px !important; right: 12px !important; }
+  }
   /* header: keep the text on blue (the orange end of the old gradient hid
      the orange tagline), with an orange edge on the right */
   .hero {
@@ -1083,15 +1097,17 @@
 <!-- ── HEADER ── -->
 <nav class="navbar">
   <div class="container">
-    <div class="d-flex align-items-center w-100">
+    <div class="d-flex align-items-stretch w-100">
+      <div class="brand-col">
       <img width="244" height="220" class="logo-img" src="./pictures/00-index/web/sikhsinindia.webp" alt="Sikhs In India Logo">
+      <a href="./00-index/01-add-record.html" title="Become a Member" class="join-community-link">
+        <img width="229" height="220" loading="lazy" class="join-community-img" src="./pictures/00-index/web/join-community.webp" alt="Join Community">
+      </a>
+      </div>
       <div class="hero">
         <h1><span class="hero-kw">Sikh History, Gurus, Gurudwaras &amp; Gurbani</span><br>Preserving Heritage • Inspiring Future<br><span>Discovering &amp; Living the Spirit of Sikhism</span></h1>
         <p>Your trusted source for Sikh History, Heritage, Culture &amp; Community</p>
       </div>
-      <a href="./00-index/01-add-record.html" title="Become a Member" class="join-community-link">
-        <img width="229" height="220" loading="lazy" class="join-community-img" src="./pictures/00-index/web/join-community.webp" alt="Join Community">
-      </a>
     </div>
   </div>
 </nav>
