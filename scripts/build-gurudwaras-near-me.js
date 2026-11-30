@@ -845,6 +845,7 @@ for (const lang of ["en", "hi", "pa"]) {
   const rel = lang === "en" ? REL : `${lang}/${REL}`;
   const file = path.join(ROOT, rel);
   const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
-  fs.writeFileSync(file, keepSeoBlocks(page(lang), old));
+  // Back button sits above "Share This Page" (see scripts/back-button-top.js)
+  fs.writeFileSync(file, require('./back-button-top').moveBackUp(keepSeoBlocks(page(lang), old)));
   console.log(`wrote ${rel}`);
 }
