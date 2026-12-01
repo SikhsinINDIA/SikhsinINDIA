@@ -1192,7 +1192,9 @@
       if (type === 'first') {
         return { q: q.replace(/\s+/g, ''), searchtype: gurmukhi ? 1 : 7 };
       }
-      return { q: q, searchtype: gurmukhi ? 2 : 4 };
+      if (gurmukhi) return { q: q, searchtype: 2 };
+      var queryWords = q.split(' ').map(normWord).filter(Boolean);
+      return { q: q, searchtype: 4, queryWords: queryWords.length ? queryWords : null };
     }
 
     var lastResults = [];
@@ -1221,11 +1223,107 @@
       });
     }
 
+    // For English letters, BaniDB's "words" search (type 4) only matches
+    // the first letter of each word, so "mool kharidi lala gola" also finds
+    // "maiaa kau loojheh gaavaree". Each result is therefore checked word by
+    // word against its transliteration, allowing for the usual spelling
+    // differences (aa/a, ee/i, oo/u, dh/d, kh/k, w/v ...).
+    function normWord(w) {
+      return w.toLowerCase().replace(/\(n\)/g, 'n').replace(/[^a-z]/g, '')
+        .replace(/w/g, 'v').replace(/y/g, 'i').replace(/z/g, 'j').replace(/q/g, 'k')
+        .replace(/([^aeiou])h/g, '$1')
+        .replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u')
+        .replace(/(.)\1+/g, '$1');
+    }
+    function editDistance(a, b) {
+      var prev = [], cur, i, j;
+      for (j = 0; j <= b.length; j++) prev[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        cur = [i];
+        for (j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        prev = cur;
+      }
+      return prev[b.length];
+    }
+    // Cost of matching one typed word to one word of the line, or -1.
+    function wordCost(q, t) {
+      if (q === t) return 0;
+      if (q.length >= 3 && t.indexOf(q) === 0) return 1; // start of a longer word
+      var d = editDistance(q, t);
+      var allowed = q.length <= 3 ? 0 : q.length <= 6 ? 1 : 2;
+      return d <= allowed ? d + 1 : -1;
+    }
+    // Every typed word must match a word of the line, in order. Returns the
+    // total cost (lower is closer) or -1 when the line does not match.
+    function lineCost(queryWords, verse) {
+      var tr = (verse.transliteration && verse.transliteration.english) || '';
+      var words = tr.split(/\s+/).map(normWord).filter(Boolean);
+      var pos = 0, total = 0;
+      for (var i = 0; i < queryWords.length; i++) {
+        var best = -1, bestAt = -1;
+        for (var j = pos; j < words.length; j++) {
+          var c = wordCost(queryWords[i], words[j]);
+          if (c >= 0 && (best < 0 || c < best)) { best = c; bestAt = j; if (c === 0) break; }
+        }
+        if (best < 0) return -1;
+        total += best + (i > 0 ? bestAt - pos : 0); // gaps between words cost a little
+        pos = bestAt + 1;
+      }
+      return total;
+    }
+
+    var allResults = [];   // everything BaniDB returned
+    var showAll = false;   // user chose to see the first-letter matches too
+
+    function filterResults() {
+      if (!lastSearch.queryWords || showAll) { lastResults = allResults.slice(); return; }
+      lastResults = allResults
+        .map(function (v, i) { return { v: v, c: lineCost(lastSearch.queryWords, v), i: i }; })
+        .filter(function (x) { return x.c >= 0; })
+        .sort(function (a, b) { return a.c - b.c || a.i - b.i; })
+        .map(function (x) { return x.v; });
+    }
+
+    function showStatus(info) {
+      var status = $('gbSearchStatus');
+      var total = info.totalResults || 0;
+      var text;
+      if (!total) {
+        text = 'No matching lines found. Try fewer letters, or another search type.';
+      } else if (lastSearch.queryWords && !showAll) {
+        var hidden = allResults.length - lastResults.length;
+        text = lastResults.length
+          ? 'Showing ' + lastResults.length + ' line' + (lastResults.length === 1 ? '' : 's') + ' with these words. Tap a line to read the full Ang.'
+          : 'No line has all of these words. Check the spelling, or try fewer words.';
+        if (hidden > 0) text += ' ' + hidden + ' other line' + (hidden === 1 ? ' has' : 's have') + ' words with the same first letters.';
+      } else {
+        text = 'Showing ' + lastResults.length + ' of ' + total + ' matching lines. Tap a line to read the full Ang.';
+      }
+      status.textContent = switchNote + text;
+      if (lastSearch.queryWords && allResults.length > lastResults.length && !showAll) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gb-showall';
+        b.textContent = 'Show them too';
+        b.style.cssText = 'margin-left:6px;background:none;border:none;color:#cc6600;text-decoration:underline;cursor:pointer;font:inherit;padding:0';
+        b.addEventListener('click', function () {
+          showAll = true;
+          filterResults();
+          renderResults(false);
+          showStatus(info);
+        });
+        status.appendChild(b);
+      }
+    }
+
     function runSearch(page) {
       var status = $('gbSearchStatus');
       var token = ++searchToken;
       var url = API + '/search/' + encodeURIComponent(lastSearch.q) +
-        '?source=G&searchtype=' + lastSearch.searchtype + '&results=25&page=' + page;
+        '?source=G&searchtype=' + lastSearch.searchtype +
+        '&results=' + (lastSearch.queryWords ? 100 : 25) + '&page=' + page;
       status.classList.remove('error');
       status.textContent = page === 1 ? 'Searching...' : 'Loading more...';
       $('gbSearchBtn').disabled = true;
@@ -1235,14 +1333,13 @@
           if (token !== searchToken) return;
           var verses = data.verses || [];
           var info = data.resultsInfo || {};
-          lastResults = page === 1 ? verses : lastResults.concat(verses);
+          allResults = page === 1 ? verses : allResults.concat(verses);
+          filterResults();
           var pages = info.pages || {};
           nextPage = pages.page && pages.totalPages && pages.page < pages.totalPages ? pages.page + 1 : null;
-          renderResults(page !== 1);
+          renderResults(false);
           $('gbMoreWrap').hidden = !nextPage;
-          status.textContent = (page === 1 ? switchNote : '') + (info.totalResults
-            ? 'Showing ' + lastResults.length + ' of ' + info.totalResults + ' matching lines. Tap a line to read the full Ang.'
-            : 'No matching lines found. Try fewer letters, or another search type.');
+          showStatus(info);
         })
         .catch(function (err) {
           if (token !== searchToken) return;
@@ -1276,6 +1373,8 @@
       }
       lastSearch = s;
       lastResults = [];
+      allResults = [];
+      showAll = false;
       document.title = 'Search "' + query.trim() + '" – Sri Guru Granth Sahib Ji | SikhsInIndia.com';
       if (updateUrl) {
         var url = new URL(window.location.href);
