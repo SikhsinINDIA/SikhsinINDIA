@@ -797,7 +797,9 @@
     .hero { margin-left: 6px; padding-right: 12px !important; }
     /* on phones the floating buttons sit at the bottom right, off the heading */
     .siw-world { top: auto !important; bottom: 14px !important; right: 12px !important; }
-    #sii-search-btn { top: auto !important; bottom: 54px !important; right: 12px !important; }
+    /* "body" makes this outrank the phone rule js/site-search.js adds (top:86px),
+       which otherwise pins the button top and bottom and stretches it */
+    body #sii-search-btn { top: auto !important; bottom: 58px !important; right: 12px !important; height: auto !important; }
   }
   /* header: keep the text on blue (the orange end of the old gradient hid
      the orange tagline), with an orange edge on the right */
