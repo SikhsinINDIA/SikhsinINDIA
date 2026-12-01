@@ -125,6 +125,13 @@ function driveDownloadUrl(url) {
 
 // The first PDF attached to the event's mail format, if it has one.
 async function eventDocument(db, event) {
+  // WhatsAppDocumentUrl: the event's own public PDF link (e.g. the copy on
+  // sikhsinindia.com). Google Drive links can be refused when WhatsApp fetches
+  // them, and the message is then accepted but never delivered (1 Dec 2026).
+  if (event.WhatsAppDocumentUrl) {
+    const link = String(event.WhatsAppDocumentUrl);
+    return { link, filename: event.WhatsAppDocumentName || decodeURIComponent(link.split('/').pop().split('?')[0]) || 'document.pdf' };
+  }
   if (event.TemplateNumber == null) return null;
   const snap = await db.collection(TEMPLATES_COLLECTION).where('template_number', '==', Number(event.TemplateNumber)).limit(1).get();
   const pdf = snap.empty ? null : (snap.docs[0].data().attachments || []).find((a) => a && a.driveUrl && /\.pdf$/i.test(a.filename || ''));
