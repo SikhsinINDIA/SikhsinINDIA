@@ -426,6 +426,24 @@
     @media (max-width:600px) {
       .gsb-lang-switcher { top: 4px; right: 4px; padding: 4px 8px; font-size: 10px; gap: 5px; }
     }
+    /* ADDED CONTENT */
+    .note { font-size: 13.5px; line-height: 1.6; text-align: left; margin: 0 0 14px; color: #555; }
+    .verse { background: #fff8ee; border-left: 3px solid var(--gold); padding: 8px 12px; margin-top: 10px !important; border-radius: 3px; text-align: left !important; }
+    .verse .tr { display: block; font-style: italic; font-weight: 700; color: #7a3d00; }
+    .verse .ang { font-size: 12px; color: #8a6d3b; font-weight: 700; font-style: normal; }
+    .verse .mn { display: block; color: #333; margin-top: 2px; }
+    .glance-wrap { overflow-x: auto; margin: 10px 0 6px; }
+    table.glance { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    table.glance th { background: var(--navy); color: #fff; padding: 8px 8px; text-align: left; font-size: 12.5px; }
+    table.glance td { padding: 7px 8px; border-bottom: 1px solid rgba(0,0,0,.08); vertical-align: top; color: #333; line-height: 1.5; }
+    table.glance tr:nth-child(even) td { background: #fbf7f0; }
+    table.glance td.n, table.glance th.n { text-align: center; }
+    table.glance tr.total td { font-weight: 700; background: #fff1dc; }
+    .points { margin: 8px 0 4px 20px; }
+    .points li { text-align: left; margin-bottom: 6px; }
+    .faq details { background: #fff; border: 1px solid rgba(0,0,0,.08); border-left: 4px solid var(--gold); border-radius: 4px; padding: 10px 14px; margin: 10px 0; }
+    .faq summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15px; }
+    .faq details p { margin-top: 8px; }
   </style>
   <!-- seo:jsonld -->
   <!-- /seo:jsonld -->
@@ -437,6 +455,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <!-- /seo:icons -->
 <style id="back-btn-blue">.btn-back,.hn-back,.sh-back,.back-button{background:linear-gradient(135deg,#1a3a7a 0%,#0d1b3e 100%)!important;color:#fff!important;font-weight:900!important;border:none!important;text-shadow:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px #0d1b3e,0 0 0 3.5px #4a6fb5!important}.btn-back svg,.hn-back svg,.sh-back svg,.back-button svg{color:#fff!important;stroke:#fff!important}.btn-back:hover,.hn-back:hover,.sh-back:hover,.back-button:hover{color:#fff!important;filter:brightness(1.25)!important}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who were the Bhatts?", "acceptedAnswer": {"@type": "Answer", "text": "The Bhatts were a community of learned Brahmin bards who kept family histories and composed verses of praise. Several Bhatt families became Sikhs in the time of Guru Amar Das Ji, and a group of them came to the court of Guru Arjan Dev Ji, who included their savaiye in the Adi Granth in 1604."}}, {"@type": "Question", "name": "How many savaiye of the Bhatts are in Sri Guru Granth Sahib Ji?", "acceptedAnswer": {"@type": "Answer", "text": "123 savaiye, on Ang 1389 to 1409. By the usual count, 10 are in praise of Guru Nanak Dev Ji, 10 of Guru Angad Dev Ji, 22 of Guru Amar Das Ji, 60 of Guru Ram Das Ji and 21 of Guru Arjan Dev Ji."}}, {"@type": "Question", "name": "How many Bhatts wrote bani?", "acceptedAnswer": {"@type": "Answer", "text": "Most modern scholars, including Prof. Sahib Singh, count eleven. Bhai Santokh Singh and Bhai Vir Singh count seventeen, and some count nineteen, because a verse can be signed by a group leader or by a member of the group."}}, {"@type": "Question", "name": "Which Bhatt wrote the most?", "acceptedAnswer": {"@type": "Answer", "text": "Bhatt Kalshar (Kal), with 54 savaiye. He is the only Bhatt to praise all five of the first Gurus."}}, {"@type": "Question", "name": "Where does the word Waheguru appear in the Guru Granth Sahib?", "acceptedAnswer": {"@type": "Answer", "text": "In the savaiye of Bhatt Gayand in praise of Guru Ram Das Ji, on Ang 1402 to 1404, including the refrain “Waheguru Waheguru Waheguru Wahe Jeeo”."}}]}</script>
 </head>
 
 <body>
@@ -476,6 +495,7 @@
           <p class="dates">54 savaiye &middot; Gurus Nanak, Angad, Amar Das, Ram Das and Arjan</p>
           <p>Kalshar, who also signs his verses as Kal and Kalh, is remembered as the most learned of the Bhatts and the leader of the group that came to Guru Arjan Dev Ji.</p>
           <p>He wrote far more than any other Bhatt and is the only one to praise all five Gurus: 10 savaiye for Guru Nanak Dev Ji, 10 for Guru Angad Dev Ji, 9 for Guru Amar Das Ji, 13 for Guru Ram Das Ji and 12 for Guru Arjan Dev Ji. His verses open the Bhatt Bani.</p>
+          <p class="verse"><span class="tr">&ldquo;Ik man purakh dhiaai bardaataa&rdquo; <span class="ang">(Ang 1389)</span></span><span class="mn">With a single mind I meditate on the Primal Being, the Giver of blessings. These are the first words of the Bhatt Bani.</span></p>
         </div>
 
         <div class="writer">
@@ -490,6 +510,7 @@
           <p class="dates">8 savaiye &middot; Guru Amar Das Ji and Guru Ram Das Ji</p>
           <p>A son of Bhatt Bhikha, Kirat was both a poet and a soldier. Sikh tradition records that he later served in the army of Guru Hargobind Sahib Ji and was killed fighting in the Battle of Amritsar in 1634.</p>
           <p>He wrote four savaiye for Guru Amar Das Ji and four for Guru Ram Das Ji. One of them, the humble prayer <em>Ham avgun bhare ek gun nahi</em> (Ang 1406), which ends by asking Guru Ram Das Ji for shelter, is often sung in kirtan.</p>
+          <p class="verse"><span class="tr">&ldquo;Ham avgun bhare ek gun naahee amrit chhaad bikhai bikh khaaee&rdquo; <span class="ang">(Ang 1406)</span></span><span class="mn">We are full of faults, without a single virtue; we left the nectar and ate poison. Save us, Guru Ram Das Ji, we have come to Your shelter.</span></p>
         </div>
 
         <div class="writer">
@@ -497,6 +518,7 @@
           <p class="dates">2 savaiye &middot; Guru Amar Das Ji</p>
           <p>A son of Rayya, Bhikha lived at Sultanpur Lodhi and was among the first of the Bhatts to become a Sikh, in the time of Guru Amar Das Ji. Several of the other Bhatts were his sons or nephews.</p>
           <p>In his savaiye he tells how he searched far and wide for a true saint and met many who only pretended, until he found the Guru in Guru Amar Das Ji.</p>
+          <p class="verse"><span class="tr">&ldquo;Rahiou sant hau tol saadh bahutere ddithe&rdquo; <span class="ang">(Ang 1395)</span></span><span class="mn">I kept searching for a true saint, and saw many holy men; but only in Guru Amar Das Ji did I find what I was looking for.</span></p>
         </div>
 
         <div class="writer">
@@ -511,6 +533,7 @@
           <p class="dates">1 savaiya &middot; Guru Amar Das Ji</p>
           <p>Bhalh was a brother of Bhatt Salh. Only one savaiya of his, four lines long, is in Sri Guru Granth Sahib Ji.</p>
           <p>In it he says that just as no one can count the drops of rain or the flowers of spring, no one can count the virtues of Guru Amar Das Ji.</p>
+          <p class="verse"><span class="tr">&ldquo;Ghanhar boond basua romaaval kusam basant ganant na aavai&rdquo; <span class="ang">(Ang 1396)</span></span><span class="mn">The raindrops of the clouds, the plants of the earth and the flowers of spring cannot be counted; nor can Your virtues, Guru Amar Das Ji.</span></p>
         </div>
 
         <div class="writer">
@@ -525,6 +548,7 @@
           <p class="dates">13 savaiye &middot; Guru Ram Das Ji</p>
           <p>Gayand is remembered above all for the word <strong>Waheguru</strong>. In Sri Guru Granth Sahib Ji it appears only in his savaiye (Ang 1402&ndash;1404), most famously in the refrain <em>Waheguru Waheguru Waheguru Wahe Jio</em>.</p>
           <p>His thirteen savaiye praise the Guru, and through the Guru the Creator, in the person of Guru Ram Das Ji.</p>
+          <p class="verse"><span class="tr">&ldquo;Waheguru Waheguru Waheguru Wahe Jeeo&rdquo; <span class="ang">(Ang 1402&ndash;1404)</span></span><span class="mn">The refrain in which the word Waheguru appears in Sri Guru Granth Sahib Ji, in praise of the Wondrous Lord seen in Guru Ram Das Ji.</span></p>
         </div>
 
         <div class="writer">
@@ -532,6 +556,7 @@
           <p class="dates">14 savaiye &middot; Guru Ram Das Ji and Guru Arjan Dev Ji</p>
           <p>Mathura was a son of Bhatt Bhikha and a brother of Kirat and Jalap. Some accounts say that he, too, later fought and died in the battles of Guru Hargobind Sahib Ji.</p>
           <p>He wrote seven savaiye for Guru Ram Das Ji and seven for Guru Arjan Dev Ji. They state clearly that the Lord&rsquo;s own light, which appeared as Guru Nanak Dev Ji, shone on through each Guru and was present in Guru Arjan Dev Ji.</p>
+          <p class="verse"><span class="tr">&ldquo;Jot roop har aap guroo naanak kahaayau&rdquo; <span class="ang">(Ang 1408)</span></span><span class="mn">The Lord Himself, in the form of Light, became known as Guru Nanak; from him came Angad, and light merged into light.</span></p>
         </div>
 
         <div class="writer">
@@ -546,7 +571,77 @@
           <p class="dates">2 savaiye &middot; Guru Arjan Dev Ji</p>
           <p>Harbans (also Haribans) was the eldest son of Gokha, a brother of Rayya.</p>
           <p>His two savaiye, the last of the Bhatt Bani on Ang 1409, are in praise of Guru Arjan Dev Ji, who succeeded Guru Ram Das Ji on the Guru&rsquo;s throne.</p>
+          <p class="verse"><span class="tr">&ldquo;Ajai gang jal atal sikh sangat sabh naavai&rdquo; <span class="ang">(Ang 1409)</span></span><span class="mn">The Guru&rsquo;s Ganges flows unbroken and undying, and the whole Sikh sangat bathes in it.</span></p>
         </div>
+      </section>
+
+
+      <section>
+        <h2>&#128203; Who Praised Which Guru</h2>
+        <p class="note">The 123 savaiye of the Bhatts, by poet and by Guru (eleven-Bhatt count). Guru Ram Das Ji receives the most praise, with 60 savaiye.</p>
+        <div class="glance-wrap"><table class="glance">
+          <tr><th>Bhatt</th><th class="n">Guru Nanak Dev Ji</th><th class="n">Guru Angad Dev Ji</th><th class="n">Guru Amar Das Ji</th><th class="n">Guru Ram Das Ji</th><th class="n">Guru Arjan Dev Ji</th><th class="n">Total</th></tr>
+          <tr><td>Kalshar</td><td class="n">10</td><td class="n">10</td><td class="n">9</td><td class="n">13</td><td class="n">12</td><td class="n">54</td></tr>
+          <tr><td>Jalap</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">5</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">5</td></tr>
+          <tr><td>Kirat</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">4</td><td class="n">4</td><td class="n">&ndash;</td><td class="n">8</td></tr>
+          <tr><td>Bhikha</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">2</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">2</td></tr>
+          <tr><td>Salh</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">1</td><td class="n">2</td><td class="n">&ndash;</td><td class="n">3</td></tr>
+          <tr><td>Bhalh</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">1</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">1</td></tr>
+          <tr><td>Nalh</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">16</td><td class="n">&ndash;</td><td class="n">16</td></tr>
+          <tr><td>Gayand</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">13</td><td class="n">&ndash;</td><td class="n">13</td></tr>
+          <tr><td>Mathura</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">7</td><td class="n">7</td><td class="n">14</td></tr>
+          <tr><td>Balh</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">5</td><td class="n">&ndash;</td><td class="n">5</td></tr>
+          <tr><td>Harbans</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">2</td><td class="n">2</td></tr>
+          <tr class="total"><td>Total</td><td class="n">10</td><td class="n">10</td><td class="n">22</td><td class="n">60</td><td class="n">21</td><td class="n">123</td></tr>
+        </table></div>
+      </section>
+
+      <section>
+        <h2>&#128214; Where the Bhatt Bani Is Found</h2>
+        <p>The Bhatt Bani fills Ang 1389 to 1409, near the end of Sri Guru Granth Sahib Ji. It comes straight after Guru Arjan Dev Ji&rsquo;s own <em>Savaiye Sri Mukhbak Mahala 5</em> and before the closing saloks. It is set out in five parts, one for each of the first five Gurus:</p>
+        <ul class="points">
+          <li><strong>Savaiye Mahale Pahile Ke</strong> (Guru Nanak Dev Ji), from Ang 1389</li>
+          <li><strong>Savaiye Mahale Duje Ke</strong> (Guru Angad Dev Ji), from Ang 1391</li>
+          <li><strong>Savaiye Mahale Teeje Ke</strong> (Guru Amar Das Ji), from Ang 1392</li>
+          <li><strong>Savaiye Mahale Chauthe Ke</strong> (Guru Ram Das Ji), from Ang 1396</li>
+          <li><strong>Savaiye Mahale Panjve Ke</strong> (Guru Arjan Dev Ji), from Ang 1406 to 1409</li>
+        </ul>
+        <p>The verses are known as <em>savaiye</em>, but the Bhatts used several metres, including the six-line <em>chhappai</em>. Their language is a rich mix of Braj Bhasha, Sanskrit-style words and Punjabi, the poetic language of the bards of the time.</p>
+      </section>
+
+      <section>
+        <h2>&#128161; Why the Bhatt Bani Matters</h2>
+        <ul class="points">
+          <li><strong>One light, five Gurus.</strong> Again and again the Bhatts say that the same divine light passed from Guru Nanak Dev Ji to each Guru in turn, &ldquo;light merging into light&rdquo;. This is among the clearest statements in the Guru Granth Sahib that the Gurus are one.</li>
+          <li><strong>The word Waheguru.</strong> The Sikh name for God, used in Naam Simran and in the Sikh greeting, appears in Sri Guru Granth Sahib Ji in the savaiye of Bhatt Gayand.</li>
+          <li><strong>Eyewitness praise.</strong> The Bhatts lived at the time of the Gurus and saw the Guru&rsquo;s darbar for themselves. Their verses describe the Gurus&rsquo; humility, service and spiritual greatness as their contemporaries saw them.</li>
+          <li><strong>A link to history.</strong> The Bhatt families kept written records called <em>Bhatt Vahis</em>. Historians use these registers for dates and events in the lives of the Gurus and their Sikhs.</li>
+          <li><strong>From bards to martyrs.</strong> The Bhatts came as poets and stayed as Sikhs. Tradition records that Bhatt Kirat and, by some accounts, Bhatt Mathura gave their lives in the battles of Guru Hargobind Sahib Ji.</li>
+        </ul>
+      </section>
+
+      <section class="faq">
+        <h2>&#10067; Frequently Asked Questions</h2>
+        <details>
+          <summary>Who were the Bhatts?</summary>
+          <p>The Bhatts were a community of learned Brahmin bards who kept family histories and composed verses of praise. Several Bhatt families became Sikhs in the time of Guru Amar Das Ji, and a group of them came to the court of Guru Arjan Dev Ji, who included their savaiye in the Adi Granth in 1604.</p>
+        </details>
+        <details>
+          <summary>How many savaiye of the Bhatts are in Sri Guru Granth Sahib Ji?</summary>
+          <p>123 savaiye, on Ang 1389 to 1409. By the usual count, 10 are in praise of Guru Nanak Dev Ji, 10 of Guru Angad Dev Ji, 22 of Guru Amar Das Ji, 60 of Guru Ram Das Ji and 21 of Guru Arjan Dev Ji.</p>
+        </details>
+        <details>
+          <summary>How many Bhatts wrote bani?</summary>
+          <p>Most modern scholars, including Prof. Sahib Singh, count eleven. Bhai Santokh Singh and Bhai Vir Singh count seventeen, and some count nineteen, because a verse can be signed by a group leader or by a member of the group.</p>
+        </details>
+        <details>
+          <summary>Which Bhatt wrote the most?</summary>
+          <p>Bhatt Kalshar (Kal), with 54 savaiye. He is the only Bhatt to praise all five of the first Gurus.</p>
+        </details>
+        <details>
+          <summary>Where does the word Waheguru appear in the Guru Granth Sahib?</summary>
+          <p>In the savaiye of Bhatt Gayand in praise of Guru Ram Das Ji, on Ang 1402 to 1404, including the refrain &ldquo;Waheguru Waheguru Waheguru Wahe Jeeo&rdquo;.</p>
+        </details>
       </section>
 
       <section class="sources">
