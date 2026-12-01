@@ -846,6 +846,7 @@ for (const lang of ["en", "hi", "pa"]) {
   const file = path.join(ROOT, rel);
   const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
   // Back button sits above "Share This Page" (see scripts/back-button-top.js)
-  fs.writeFileSync(file, require('./back-button-top').moveBackUp(keepSeoBlocks(page(lang), old)));
+  // Back button above Share, navy Back buttons, and the one site footer.
+  fs.writeFileSync(file, require('./site-footer').applyFooter(require('./back-button-blue').addBlueBack(require('./back-button-top').moveBackUp(keepSeoBlocks(page(lang), old)))));
   console.log(`wrote ${rel}`);
 }

@@ -418,7 +418,8 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 let written = 0;
 for (const r of records) {
   const file = path.join(OUT_DIR, slug(r.date) + '.html');
-  const html = dayPage(r);
+  // Navy Back button and the one site footer, as on every other page.
+  const html = require('./site-footer').applyFooter(require('./back-button-blue').addBlueBack(dayPage(r)));
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   // Keep what seo-optimize.js and related-links.js add (JSON-LD, favicons,
   // social tags, related reading) when nothing else changed.
