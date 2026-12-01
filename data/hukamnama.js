@@ -1,80 +1,88 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-11-30",
-  "dateDisplay": "30 November 2026",
-  "ang": 796,
-  "raagGurmukhi": "ਰਾਗੁ ਬਿਲਾਵਲ",
-  "raagEnglish": "Raag Bilaaval",
-  "writerEnglish": "Guru Amar Daas Ji",
-  "titleGurmukhi": "ਬਿਲਾਵਲੁ ਮਹਲਾ ੩ ਘਰੁ ੧",
-  "titleEnglish": "Bilaaval, Third Mehla, First House:",
-  "verseGurmukhi": "ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਖਾਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਸੋਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਕਾਪੜੁ ਅੰਗਿ ਚੜਾਇਆ ॥",
-  "verseTranslation": "Cursed, cursed is the food; cursed, cursed is the sleep; cursed, cursed are the clothes worn on the body.",
+  "date": "2026-12-01",
+  "dateDisplay": "1 December 2026",
+  "ang": 623,
+  "raagGurmukhi": "ਰਾਗੁ ਸੋਰਠਿ",
+  "raagEnglish": "Raag Sorath",
+  "writerEnglish": "Guru Arjan Dev Ji",
+  "titleGurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥",
+  "titleEnglish": "Sorat'h, Fifth Mehla:",
+  "verseGurmukhi": "ਵਿਚਿ ਕਰਤਾ ਪੁਰਖੁ ਖਲੋਆ ॥",
+  "verseTranslation": "The Creator Lord Himself stood between us,",
   "verses": [
     {
-      "gurmukhi": "ਬਿਲਾਵਲੁ ਮਹਲਾ ੩ ਘਰੁ ੧",
-      "translation": "Bilaaval, Third Mehla, First House:"
+      "gurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥",
+      "translation": "Sorat'h, Fifth Mehla:"
     },
     {
-      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
-      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
+      "gurmukhi": "ਵਿਚਿ ਕਰਤਾ ਪੁਰਖੁ ਖਲੋਆ ॥",
+      "translation": "The Creator Lord Himself stood between us,"
     },
     {
-      "gurmukhi": "ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਖਾਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਸੋਇਆ ਧ੍ਰਿਗੁ ਧ੍ਰਿਗੁ ਕਾਪੜੁ ਅੰਗਿ ਚੜਾਇਆ ॥",
-      "translation": "Cursed, cursed is the food; cursed, cursed is the sleep; cursed, cursed are the clothes worn on the body."
+      "gurmukhi": "ਵਾਲੁ ਨ ਵਿੰਗਾ ਹੋਆ ॥",
+      "translation": "and not a hair upon my head was touched."
     },
     {
-      "gurmukhi": "ਧ੍ਰਿਗੁ ਸਰੀਰੁ ਕੁਟੰਬ ਸਹਿਤ ਸਿਉ ਜਿਤੁ ਹੁਣਿ ਖਸਮੁ ਨ ਪਾਇਆ ॥",
-      "translation": "Cursed is the body, along with family and friends, when one does not find his Lord and Master in this life."
+      "gurmukhi": "ਮਜਨੁ ਗੁਰ ਆਂਦਾ ਰਾਸੇ ॥",
+      "translation": "The Guru made my cleansing bath successful;"
     },
     {
-      "gurmukhi": "ਪਉੜੀ ਛੁੜਕੀ ਫਿਰਿ ਹਾਥਿ ਨ ਆਵੈ ਅਹਿਲਾ ਜਨਮੁ ਗਵਾਇਆ ॥੧॥",
-      "translation": "He misses the step of the ladder, and this opportunity will not come into his hands again; his life is wasted, uselessly. ||1||"
+      "gurmukhi": "ਜਪਿ ਹਰਿ ਹਰਿ ਕਿਲਵਿਖ ਨਾਸੇ ॥੧॥",
+      "translation": "meditating on the Lord, Har, Har, my sins were erased. ||1||"
     },
     {
-      "gurmukhi": "ਦੂਜਾ ਭਾਉ ਨ ਦੇਈ ਲਿਵ ਲਾਗਣਿ ਜਿਨਿ ਹਰਿ ਕੇ ਚਰਣ ਵਿਸਾਰੇ ॥",
-      "translation": "The love of duality does not allow him to lovingly focus his attention on the Lord; he forgets the Feet of the Lord."
+      "gurmukhi": "ਸੰਤਹੁ ਰਾਮਦਾਸ ਸਰੋਵਰੁ ਨੀਕਾ ॥",
+      "translation": "O Saints, the purifying pool of Ram Das is sublime."
     },
     {
-      "gurmukhi": "ਜਗਜੀਵਨ ਦਾਤਾ ਜਨ ਸੇਵਕ ਤੇਰੇ ਤਿਨ ਕੇ ਤੈ ਦੂਖ ਨਿਵਾਰੇ ॥੧॥ ਰਹਾਉ ॥",
-      "translation": "O Life of the World, O Great Giver, you eradicate the sorrows of your humble servants. ||1||Pause||"
+      "gurmukhi": "ਜੋ ਨਾਵੈ ਸੋ ਕੁਲੁ ਤਰਾਵੈ ਉਧਾਰੁ ਹੋਆ ਹੈ ਜੀ ਕਾ ॥੧॥ ਰਹਾਉ ॥",
+      "translation": "Whoever bathes in it, his family and ancestry are saved, and his soul is saved as well. ||1||Pause||"
     },
     {
-      "gurmukhi": "ਤੂ ਦਇਆਲੁ ਦਇਆਪਤਿ ਦਾਤਾ ਕਿਆ ਏਹਿ ਜੰਤ ਵਿਚਾਰੇ ॥",
-      "translation": "You are Merciful, O Great Giver of Mercy; what are these poor beings?"
+      "gurmukhi": "ਜੈ ਜੈ ਕਾਰੁ ਜਗੁ ਗਾਵੈ ॥",
+      "translation": "The world sings cheers of victory,"
     },
     {
-      "gurmukhi": "ਮੁਕਤ ਬੰਧ ਸਭਿ ਤੁਝ ਤੇ ਹੋਏ ਐਸਾ ਆਖਿ ਵਖਾਣੇ ॥",
-      "translation": "All are liberated or placed into bondage by You; this is all one can say."
+      "gurmukhi": "ਮਨ ਚਿੰਦਿਅੜੇ ਫਲ ਪਾਵੈ ॥",
+      "translation": "and the fruits of his mind's desires are obtained."
     },
     {
-      "gurmukhi": "ਗੁਰਮੁਖਿ ਹੋਵੈ ਸੋ ਮੁਕਤੁ ਕਹੀਐ ਮਨਮੁਖ ਬੰਧ ਵਿਚਾਰੇ ॥੨॥",
-      "translation": "One who becomes Gurmukh is said to be liberated, while the poor self-willed manmukhs are in bondage. ||2||"
+      "gurmukhi": "ਸਹੀ ਸਲਾਮਤਿ ਨਾਇ ਆਏ ॥ ਅਪਣਾ ਪ੍ਰਭੂ ਧਿਆਏ ॥੨॥",
+      "translation": "Whoever comes and bathes here, and meditates on his God, is safe and sound. ||2||"
     },
     {
-      "gurmukhi": "ਸੋ ਜਨੁ ਮੁਕਤੁ ਜਿਸੁ ਏਕ ਲਿਵ ਲਾਗੀ ਸਦਾ ਰਹੈ ਹਰਿ ਨਾਲੇ ॥",
-      "translation": "He alone is liberated, who lovingly focuses his attention on the One Lord, always dwelling with the Lord."
+      "gurmukhi": "ਸੰਤ ਸਰੋਵਰ ਨਾਵੈ ॥",
+      "translation": "One who bathes in the healing pool of the Saints,"
     },
     {
-      "gurmukhi": "ਤਿਨ ਕੀ ਗਹਣ ਗਤਿ ਕਹੀ ਨ ਜਾਈ ਸਚੈ ਆਪਿ ਸਵਾਰੇ ॥",
-      "translation": "His depth and condition cannot be described. The True Lord Himself embellishes him."
+      "gurmukhi": "ਸੋ ਜਨੁ ਪਰਮ ਗਤਿ ਪਾਵੈ ॥",
+      "translation": "that humble being obtains the supreme status."
     },
     {
-      "gurmukhi": "ਭਰਮਿ ਭੁਲਾਣੇ ਸਿ ਮਨਮੁਖ ਕਹੀਅਹਿ ਨਾ ਉਰਵਾਰਿ ਨ ਪਾਰੇ ॥੩॥",
-      "translation": "Those who wander around, deluded by doubt, are called manmukhs; they are neither on this side, nor on the other side. ||3||"
+      "gurmukhi": "ਮਰੈ ਨ ਆਵੈ ਜਾਈ ॥",
+      "translation": "He does not die, or come and go in reincarnation;"
     },
     {
-      "gurmukhi": "ਜਿਸ ਨੋ ਨਦਰਿ ਕਰੇ ਸੋਈ ਜਨੁ ਪਾਏ ਗੁਰ ਕਾ ਸਬਦੁ ਸਮੑਾਲੇ ॥",
-      "translation": "That humble being, who is blessed by the Lord's Glance of Grace obtains Him, and contemplates the Word of the Guru's Shabad."
+      "gurmukhi": "ਹਰਿ ਹਰਿ ਨਾਮੁ ਧਿਆਈ ॥੩॥",
+      "translation": "he meditates on the Name of the Lord, Har, Har. ||3||"
     },
     {
-      "gurmukhi": "ਹਰਿ ਜਨ ਮਾਇਆ ਮਾਹਿ ਨਿਸਤਾਰੇ ॥",
-      "translation": "In the midst of Maya, the Lord's servant is emancipated."
+      "gurmukhi": "ਇਹੁ ਬ੍ਰਹਮ ਬਿਚਾਰੁ ਸੁ ਜਾਨੈ ॥",
+      "translation": "He alone knows this about God,"
     },
     {
-      "gurmukhi": "ਨਾਨਕ ਭਾਗੁ ਹੋਵੈ ਜਿਸੁ ਮਸਤਕਿ ਕਾਲਹਿ ਮਾਰਿ ਬਿਦਾਰੇ ॥੪॥੧॥",
-      "translation": "O Nanak, one who has such destiny inscribed upon his forehead, conquers and destroys death. ||4||1||"
+      "gurmukhi": "ਜਿਸੁ ਦਇਆਲੁ ਹੋਇ ਭਗਵਾਨੈ ॥",
+      "translation": "whom God blesses with His kindness."
+    },
+    {
+      "gurmukhi": "ਬਾਬਾ ਨਾਨਕ ਪ੍ਰਭ ਸਰਣਾਈ ॥",
+      "translation": "Baba Nanak seeks the Sanctuary of God;"
+    },
+    {
+      "gurmukhi": "ਸਭ ਚਿੰਤਾ ਗਣਤ ਮਿਟਾਈ ॥੪॥੭॥੫੭॥",
+      "translation": "all his worries and anxieties are dispelled. ||4||7||57||"
     }
   ],
-  "updated": "2026-11-30T10:06:48.824Z"
+  "updated": "2026-12-01T17:40:55.182Z"
 };
