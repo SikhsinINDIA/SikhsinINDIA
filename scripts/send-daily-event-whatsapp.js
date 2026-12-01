@@ -167,12 +167,14 @@ async function sendEventWhatsApp(db, eventDoc, templateName, recipients, documen
     // Festival greetings are Marketing templates: sent via Meta's Marketing
     // Messages API (the Worker falls back to the normal route otherwise).
     marketing: true,
-    params: eventParams(event, recipient.name)
+    // v.noParams: Meta said this template has no {{1}} values (see below)
+    params: v.noParams ? [] : eventParams(event, recipient.name)
   });
 
   let sent = 0;
   const failed = [];
   let variant = null;
+  let noParams = false;
   let lastTemplateError = '';
   for (let i = 0; i < recipients.length; i++) {
     const recipient = recipients[i];
@@ -182,8 +184,14 @@ async function sendEventWhatsApp(db, eventDoc, templateName, recipients, documen
       } else if (i < MAX_PROBE_RECIPIENTS) {
         // Find what this template needs, using this member.
         let lastErr = null;
-        for (const v of variantsFor(document, event)) {
+        // A template with no {{1}} values rejects the member's name with
+        // "expected number of params (0)" - the Dec 2026 newsletter template
+        // did (0 of 926 sent) - so once Meta says that, values are left out.
+        const tries = variantsFor(document, event);
+        for (let t = 0; t < tries.length; t++) {
+          const v = noParams ? { ...tries[t], noParams: true, label: `${tries[t].label}, no values` } : tries[t];
           try { await send(recipient, v); variant = v; lastErr = null; break; } catch (err) {
+            if (!noParams && /expected number of params \(0\)/.test(String(err.message || err))) { noParams = true; t--; continue; }
             lastErr = err;
             console.log(`  ${v.label}: ${String(err.message || err).slice(0, 300)}`);
             if (!TEMPLATE_ERROR_RE.test(String(err.message || err))) break; // this member's number, not the template
