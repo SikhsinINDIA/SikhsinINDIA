@@ -1199,6 +1199,7 @@
     var lastSearch = null;
     var nextPage = null;
     var searchToken = 0;
+    var switchNote = '';
 
     function renderResults(append) {
       var wrap = $('gbResults');
@@ -1239,9 +1240,9 @@
           nextPage = pages.page && pages.totalPages && pages.page < pages.totalPages ? pages.page + 1 : null;
           renderResults(page !== 1);
           $('gbMoreWrap').hidden = !nextPage;
-          status.textContent = info.totalResults
+          status.textContent = (page === 1 ? switchNote : '') + (info.totalResults
             ? 'Showing ' + lastResults.length + ' of ' + info.totalResults + ' matching lines. Tap a line to read the full Ang.'
-            : 'No matching lines found. Try fewer letters, or another search type.';
+            : 'No matching lines found. Try fewer letters, or another search type.');
         })
         .catch(function (err) {
           if (token !== searchToken) return;
@@ -1256,6 +1257,17 @@
     }
 
     function startSearch(query, type, updateUrl) {
+      // Whole words typed in "First letter" mode (e.g. "aad sach") would be
+      // squeezed into one string of letters and match nothing, so search
+      // them as words instead and say so.
+      switchNote = '';
+      var words = query.trim().split(/\s+/);
+      if (type === 'first' && words.length > 1 && words.some(function (w) { return w.length > 1; })) {
+        type = 'words';
+        $('gbSearchType').value = 'words';
+        updateHint();
+        switchNote = 'You typed whole words, so this searched by words of the line. ';
+      }
       var s = buildSearch(query, type);
       if (!s || !s.q) {
         $('gbSearchStatus').classList.add('error');
