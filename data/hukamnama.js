@@ -1,88 +1,60 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-01",
-  "dateDisplay": "1 December 2026",
-  "ang": 623,
-  "raagGurmukhi": "ਰਾਗੁ ਸੋਰਠਿ",
-  "raagEnglish": "Raag Sorath",
+  "date": "2026-12-02",
+  "dateDisplay": "2 December 2026",
+  "ang": 671,
+  "raagGurmukhi": "ਰਾਗੁ ਧਨਾਸਰੀ",
+  "raagEnglish": "Raag Dhanaasree",
   "writerEnglish": "Guru Arjan Dev Ji",
-  "titleGurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥",
-  "titleEnglish": "Sorat'h, Fifth Mehla:",
-  "verseGurmukhi": "ਵਿਚਿ ਕਰਤਾ ਪੁਰਖੁ ਖਲੋਆ ॥",
-  "verseTranslation": "The Creator Lord Himself stood between us,",
+  "titleGurmukhi": "ਧਨਾਸਰੀ ਮਹਲਾ ੫ ॥",
+  "titleEnglish": "Dhanaasaree, Fifth Mehla:",
+  "verseGurmukhi": "ਜਿਸ ਕਾ ਤਨੁ ਮਨੁ ਧਨੁ ਸਭੁ ਤਿਸ ਕਾ ਸੋਈ ਸੁਘੜੁ ਸੁਜਾਨੀ ॥",
+  "verseTranslation": "Body, mind, wealth and everything belong to Him; He alone is all-wise and all-knowing.",
   "verses": [
     {
-      "gurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥",
-      "translation": "Sorat'h, Fifth Mehla:"
+      "gurmukhi": "ਧਨਾਸਰੀ ਮਹਲਾ ੫ ॥",
+      "translation": "Dhanaasaree, Fifth Mehla:"
     },
     {
-      "gurmukhi": "ਵਿਚਿ ਕਰਤਾ ਪੁਰਖੁ ਖਲੋਆ ॥",
-      "translation": "The Creator Lord Himself stood between us,"
+      "gurmukhi": "ਜਿਸ ਕਾ ਤਨੁ ਮਨੁ ਧਨੁ ਸਭੁ ਤਿਸ ਕਾ ਸੋਈ ਸੁਘੜੁ ਸੁਜਾਨੀ ॥",
+      "translation": "Body, mind, wealth and everything belong to Him; He alone is all-wise and all-knowing."
     },
     {
-      "gurmukhi": "ਵਾਲੁ ਨ ਵਿੰਗਾ ਹੋਆ ॥",
-      "translation": "and not a hair upon my head was touched."
+      "gurmukhi": "ਤਿਨ ਹੀ ਸੁਣਿਆ ਦੁਖੁ ਸੁਖੁ ਮੇਰਾ ਤਉ ਬਿਧਿ ਨੀਕੀ ਖਟਾਨੀ ॥੧॥",
+      "translation": "He listens to my pains and pleasures, and then my condition improves. ||1||"
     },
     {
-      "gurmukhi": "ਮਜਨੁ ਗੁਰ ਆਂਦਾ ਰਾਸੇ ॥",
-      "translation": "The Guru made my cleansing bath successful;"
+      "gurmukhi": "ਜੀਅ ਕੀ ਏਕੈ ਹੀ ਪਹਿ ਮਾਨੀ ॥",
+      "translation": "My soul is satisfied with the One Lord alone."
     },
     {
-      "gurmukhi": "ਜਪਿ ਹਰਿ ਹਰਿ ਕਿਲਵਿਖ ਨਾਸੇ ॥੧॥",
-      "translation": "meditating on the Lord, Har, Har, my sins were erased. ||1||"
+      "gurmukhi": "ਅਵਰਿ ਜਤਨ ਕਰਿ ਰਹੇ ਬਹੁਤੇਰੇ ਤਿਨ ਤਿਲੁ ਨਹੀ ਕੀਮਤਿ ਜਾਨੀ ॥ ਰਹਾਉ ॥",
+      "translation": "People make all sorts of other efforts, but they have no value at all. ||Pause||"
     },
     {
-      "gurmukhi": "ਸੰਤਹੁ ਰਾਮਦਾਸ ਸਰੋਵਰੁ ਨੀਕਾ ॥",
-      "translation": "O Saints, the purifying pool of Ram Das is sublime."
+      "gurmukhi": "ਅੰਮ੍ਰਿਤ ਨਾਮੁ ਨਿਰਮੋਲਕੁ ਹੀਰਾ ਗੁਰਿ ਦੀਨੋ ਮੰਤਾਨੀ ॥",
+      "translation": "The Ambrosial Naam, the Name of the Lord, is a priceless jewel. The Guru has given me this advice."
     },
     {
-      "gurmukhi": "ਜੋ ਨਾਵੈ ਸੋ ਕੁਲੁ ਤਰਾਵੈ ਉਧਾਰੁ ਹੋਆ ਹੈ ਜੀ ਕਾ ॥੧॥ ਰਹਾਉ ॥",
-      "translation": "Whoever bathes in it, his family and ancestry are saved, and his soul is saved as well. ||1||Pause||"
+      "gurmukhi": "ਡਿਗੈ ਨ ਡੋਲੈ ਦ੍ਰਿੜੁ ਕਰਿ ਰਹਿਓ ਪੂਰਨ ਹੋਇ ਤ੍ਰਿਪਤਾਨੀ ॥੨॥",
+      "translation": "It cannot be lost, and it cannot be shaken off; it remains steady, and I am perfectly satisfied with it. ||2||"
     },
     {
-      "gurmukhi": "ਜੈ ਜੈ ਕਾਰੁ ਜਗੁ ਗਾਵੈ ॥",
-      "translation": "The world sings cheers of victory,"
+      "gurmukhi": "ਓਇ ਜੁ ਬੀਚ ਹਮ ਤੁਮ ਕਛੁ ਹੋਤੇ ਤਿਨ ਕੀ ਬਾਤ ਬਿਲਾਨੀ ॥",
+      "translation": "Those things which tore me away from You, Lord, are now gone."
     },
     {
-      "gurmukhi": "ਮਨ ਚਿੰਦਿਅੜੇ ਫਲ ਪਾਵੈ ॥",
-      "translation": "and the fruits of his mind's desires are obtained."
+      "gurmukhi": "ਅਲੰਕਾਰ ਮਿਲਿ ਥੈਲੀ ਹੋਈ ਹੈ ਤਾ ਤੇ ਕਨਿਕ ਵਖਾਨੀ ॥੩॥",
+      "translation": "When golden ornaments are melted down into a lump, they are still said to be gold. ||3||"
     },
     {
-      "gurmukhi": "ਸਹੀ ਸਲਾਮਤਿ ਨਾਇ ਆਏ ॥ ਅਪਣਾ ਪ੍ਰਭੂ ਧਿਆਏ ॥੨॥",
-      "translation": "Whoever comes and bathes here, and meditates on his God, is safe and sound. ||2||"
+      "gurmukhi": "ਪ੍ਰਗਟਿਓ ਜੋਤਿ ਸਹਜ ਸੁਖ ਸੋਭਾ ਬਾਜੇ ਅਨਹਤ ਬਾਨੀ ॥",
+      "translation": "The Divine Light has illuminated me, and I am filled with celestial peace and glory; the unstruck melody of the Lord's Bani resounds within me."
     },
     {
-      "gurmukhi": "ਸੰਤ ਸਰੋਵਰ ਨਾਵੈ ॥",
-      "translation": "One who bathes in the healing pool of the Saints,"
-    },
-    {
-      "gurmukhi": "ਸੋ ਜਨੁ ਪਰਮ ਗਤਿ ਪਾਵੈ ॥",
-      "translation": "that humble being obtains the supreme status."
-    },
-    {
-      "gurmukhi": "ਮਰੈ ਨ ਆਵੈ ਜਾਈ ॥",
-      "translation": "He does not die, or come and go in reincarnation;"
-    },
-    {
-      "gurmukhi": "ਹਰਿ ਹਰਿ ਨਾਮੁ ਧਿਆਈ ॥੩॥",
-      "translation": "he meditates on the Name of the Lord, Har, Har. ||3||"
-    },
-    {
-      "gurmukhi": "ਇਹੁ ਬ੍ਰਹਮ ਬਿਚਾਰੁ ਸੁ ਜਾਨੈ ॥",
-      "translation": "He alone knows this about God,"
-    },
-    {
-      "gurmukhi": "ਜਿਸੁ ਦਇਆਲੁ ਹੋਇ ਭਗਵਾਨੈ ॥",
-      "translation": "whom God blesses with His kindness."
-    },
-    {
-      "gurmukhi": "ਬਾਬਾ ਨਾਨਕ ਪ੍ਰਭ ਸਰਣਾਈ ॥",
-      "translation": "Baba Nanak seeks the Sanctuary of God;"
-    },
-    {
-      "gurmukhi": "ਸਭ ਚਿੰਤਾ ਗਣਤ ਮਿਟਾਈ ॥੪॥੭॥੫੭॥",
-      "translation": "all his worries and anxieties are dispelled. ||4||7||57||"
+      "gurmukhi": "ਕਹੁ ਨਾਨਕ ਨਿਹਚਲ ਘਰੁ ਬਾਧਿਓ ਗੁਰਿ ਕੀਓ ਬੰਧਾਨੀ ॥੪॥੫॥",
+      "translation": "Says Nanak, I have built my eternal home; the Guru has constructed it for me. ||4||5||"
     }
   ],
-  "updated": "2026-12-01T17:40:55.182Z"
+  "updated": "2026-12-02T22:58:14.678Z"
 };
