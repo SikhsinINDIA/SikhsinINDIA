@@ -43,4 +43,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then unset CLOUDFLARE_ACCOUNT_ID; fi
+          # Shows which Cloudflare accounts and permissions the token has,
+          # so a failed deploy can be diagnosed from the log.
+          wrangler whoami || true
           wrangler deploy
