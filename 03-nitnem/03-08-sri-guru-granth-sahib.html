@@ -225,6 +225,8 @@
       color: var(--navy); transition: background 0.2s, color 0.2s;
     }
     .match-modes input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--gold); }
+    .mm-count { display: block; font-size: 12px; font-weight: 700; opacity: .8; margin-top: 2px; }
+    .mm-count:empty { display: none; }
     .match-modes input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
     #kirtaniyaRow { margin-bottom: 8px; }
 
@@ -843,9 +845,9 @@
             </select>
           </div>
           <div class="match-modes" id="gbMatchModes" role="radiogroup" aria-label="Where the words are in the line" hidden>
-            <label><input type="radio" name="gbMatch" value="start"><span>Start of line</span></label>
-            <label><input type="radio" name="gbMatch" value="together" checked><span>Together, anywhere</span></label>
-            <label><input type="radio" name="gbMatch" value="any"><span>Any of the words</span></label>
+            <label><input type="radio" name="gbMatch" value="start"><span>Start of line<b class="mm-count" data-count="start"></b></span></label>
+            <label><input type="radio" name="gbMatch" value="together" checked><span>Together, anywhere<b class="mm-count" data-count="together"></b></span></label>
+            <label><input type="radio" name="gbMatch" value="any"><span>Any of the words<b class="mm-count" data-count="any"></b></span></label>
           </div>
           <div class="search-row" style="margin-top: 8px;">
             <input type="search" id="gbSearchInput" maxlength="120" required
@@ -1436,6 +1438,74 @@
 
     var MAX_WORD_PAGES = 6; // 600 lines for an English words search
 
+    // Every page (up to MAX_WORD_PAGES) of BaniDB's English-words search for q.
+    function fetchWordPages(q) {
+      var base = API + '/search/' + encodeURIComponent(q) + '?source=G&searchtype=4&results=100&page=';
+      return fetchJson(base + 1).then(function (d) {
+        var total = (((d.resultsInfo || {}).pages || {}).totalPages) || 1;
+        var more = [];
+        for (var p = 2; p <= Math.min(total, MAX_WORD_PAGES); p++) {
+          more.push(fetchJson(base + p).catch(function () { return {}; }));
+        }
+        return Promise.all(more).then(function (rest) {
+          return {
+            verses: rest.reduce(function (a, r) { return a.concat(r.verses || []); }, d.verses || []),
+            capped: total > MAX_WORD_PAGES
+          };
+        });
+      });
+    }
+
+    // Both result sets for the typed words, fetched once per search:
+    //   all  - lines with every word (used by Start of line / Together)
+    //   each - lines with any one of the words (used by Any of the words)
+    var wordSets = { q: null };
+    function resetWordSets(q) { wordSets = { q: q, all: null, each: null }; }
+    function allWordsSet() {
+      if (!wordSets.all) wordSets.all = fetchWordPages(wordSets.q);
+      return wordSets.all;
+    }
+    function eachWordSet() {
+      if (!wordSets.each) {
+        var words = wordSets.q.split(' ');
+        wordSets.each = words.length < 2 ? allWordsSet() : Promise.all(words.map(function (w) {
+          return fetchWordPages(w).catch(function () { return { verses: [], capped: false }; });
+        })).then(function (all) {
+          var seen = {}, verses = [], capped = false;
+          all.forEach(function (r) {
+            capped = capped || r.capped;
+            r.verses.forEach(function (v) { if (!seen[v.verseId]) { seen[v.verseId] = 1; verses.push(v); } });
+          });
+          return { verses: verses, capped: capped };
+        });
+      }
+      return wordSets.each;
+    }
+
+    // Number of lines each of the three options finds, shown on its button.
+    function setCounts(text) {
+      Array.prototype.forEach.call(document.querySelectorAll('.mm-count'), function (el) {
+        el.textContent = typeof text === 'string' ? text : (text[el.getAttribute('data-count')] || '');
+      });
+    }
+    function linesLabel(n, capped) {
+      return (n === 0 ? 'no lines' : n + (capped ? '+' : '') + (n === 1 && !capped ? ' line' : ' lines'));
+    }
+    function updateCounts(token) {
+      var qw = lastSearch.queryWords;
+      var count = function (set, cost) {
+        return set.verses.filter(function (v) { return cost(qw, v) >= 0; }).length;
+      };
+      Promise.all([allWordsSet(), eachWordSet()]).then(function (r) {
+        if (token !== searchToken) return;
+        setCounts({
+          start: linesLabel(count(r[0], startCost), r[0].capped),
+          together: linesLabel(count(r[0], togetherCost), r[0].capped),
+          any: linesLabel(count(r[1], anyCost), r[1].capped)
+        });
+      }).catch(function () { if (token === searchToken) setCounts(''); });
+    }
+
     function runSearch(page) {
       var status = $('gbSearchStatus');
       var token = ++searchToken;
@@ -1446,28 +1516,21 @@
       status.textContent = page === 1 ? 'Searching...' : 'Loading more...';
       $('gbSearchBtn').disabled = true;
       $('gbMoreBtn').disabled = true;
-      if (page === 1 && lastSearch.queryWords && lastSearch.match === 'any' && lastSearch.q.indexOf(' ') > 0) {
-        return anySearch(token);
+      if (page === 1 && lastSearch.queryWords) {
+        setCounts('…');
+        updateCounts(token);
+        if (lastSearch.match === 'any') return anySearch(token);
       }
-      return fetchJson(url)
-        .then(function (data) {
-          // English words: BaniDB matches only first letters, so short
-          // searches ("ja tu mere") return hundreds of lines in Ang order and
-          // the wanted one can be on a later page. Fetch up to MAX_WORD_PAGES
-          // pages at once, so the spelling filter sees all of them.
-          var pages = (data.resultsInfo || {}).pages || {};
-          if (page !== 1 || !lastSearch.queryWords || !(pages.totalPages > 1)) return data;
-          var last = Math.min(pages.totalPages, MAX_WORD_PAGES);
-          var more = [];
-          for (var p = 2; p <= last; p++) {
-            more.push(fetchJson(url.replace(/&page=\d+$/, '&page=' + p)).catch(function () { return {}; }));
-          }
-          return Promise.all(more).then(function (rest) {
-            rest.forEach(function (d) { data.verses = (data.verses || []).concat(d.verses || []); });
-            data.resultsInfo.pages.page = last;
-            return data;
-          });
-        })
+      // English words: BaniDB matches only first letters, so short searches
+      // ("ja tu mere") return hundreds of lines in Ang order and the wanted
+      // one can be on a later page, so page 1 fetches up to MAX_WORD_PAGES.
+      var get = page === 1 && lastSearch.queryWords
+        ? allWordsSet().then(function (r) {
+            return { verses: r.verses, resultsInfo: { totalResults: r.verses.length,
+              pages: { page: MAX_WORD_PAGES, totalPages: r.capped ? MAX_WORD_PAGES + 1 : MAX_WORD_PAGES } } };
+          })
+        : fetchJson(url);
+      return get
         .then(function (data) {
           if (token !== searchToken) return;
           var verses = data.verses || [];
@@ -1499,39 +1562,19 @@
     // "Any of the words": BaniDB only finds lines with all the typed words, so
     // search for each word on its own and merge (up to MAX_WORD_PAGES pages each).
     function anySearch(token) {
-      var status = $('gbSearchStatus');
-      var words = lastSearch.q.split(' ');
-      var fetchWord = function (w) {
-        var base = API + '/search/' + encodeURIComponent(w) + '?source=G&searchtype=4&results=100&page=';
-        return fetchJson(base + 1).then(function (d) {
-          var total = (((d.resultsInfo || {}).pages || {}).totalPages) || 1;
-          var more = [];
-          for (var p = 2; p <= Math.min(total, MAX_WORD_PAGES); p++) {
-            more.push(fetchJson(base + p).catch(function () { return {}; }));
-          }
-          return Promise.all(more).then(function (rest) {
-            return { verses: rest.reduce(function (a, r) { return a.concat(r.verses || []); }, d.verses || []),
-                     capped: total > MAX_WORD_PAGES };
-          });
-        }).catch(function () { return { verses: [], capped: false }; });
-      };
-      return Promise.all(words.map(fetchWord)).then(function (all) {
+      return eachWordSet().then(function (r) {
         if (token !== searchToken) return;
-        var seen = {};
-        allResults = [];
-        var capped = false;
-        all.forEach(function (r) {
-          capped = capped || r.capped;
-          r.verses.forEach(function (v) {
-            if (!seen[v.verseId]) { seen[v.verseId] = 1; allResults.push(v); }
-          });
-        });
+        allResults = r.verses;
+        lastSearch.capped = r.capped;
         filterResults();
         nextPage = null;
         renderResults(false);
         $('gbMoreWrap').hidden = true;
-        lastSearch.capped = capped;
         showStatus({ totalResults: allResults.length });
+      }).catch(function (err) {
+        if (token !== searchToken) return;
+        $('gbSearchStatus').classList.add('error');
+        $('gbSearchStatus').textContent = 'Search failed. Please check your internet connection and try again. (' + err.message + ')';
       }).then(function () {
         if (token !== searchToken) return;
         $('gbSearchBtn').disabled = false;
@@ -1643,6 +1686,7 @@
         return;
       }
       s.match = type === 'words' ? (match || 'together') : null;
+      if (s.queryWords) { if (wordSets.q !== s.q) resetWordSets(s.q); } else setCounts('');
       lastSearch = s;
       lastResults = [];
       allResults = [];
