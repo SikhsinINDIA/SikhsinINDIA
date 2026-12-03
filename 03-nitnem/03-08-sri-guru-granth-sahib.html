@@ -1567,18 +1567,55 @@
       }, [[]]);
     }
 
+    // BaniDB lists results in Ang order, so the first page only has lines
+    // from the start of the Granth. To learn spellings, sample pages spread
+    // across the whole result list (first, 1/3, 2/3, last).
+    function sampleLines(q) {
+      var base = API + '/search/' + encodeURIComponent(q) + '?source=G&searchtype=4&results=100&page=';
+      return fetchJson(base + 1).then(function (d) {
+        var total = (((d.resultsInfo || {}).pages || {}).totalPages) || 1;
+        var pages = {};
+        [Math.ceil(total / 3), Math.ceil(2 * total / 3), total].forEach(function (p) { if (p > 1) pages[p] = 1; });
+        return Promise.all(Object.keys(pages).map(function (p) {
+          return fetchJson(base + p).then(function (x) { return x.verses || []; }, function () { return []; });
+        })).then(function (rest) { return [].concat.apply(d.verses || [], rest); });
+      }).catch(function () { return []; });
+    }
+
+    // data/sggs-words.json (built by scripts/build-sggs-words.js from all 1430
+    // Angs): English-letters word -> its Gurmukhi spellings, most used first.
+    var sggsWords = null;
+    function loadSggsWords() {
+      if (!sggsWords) {
+        sggsWords = fetch('../data/sggs-words.json').then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+        sggsWords.catch(function () { sggsWords = null; });
+      }
+      return sggsWords;
+    }
+    function wordForms(raw) {
+      return loadSggsWords().then(function (dict) {
+        return raw.map(function (w) {
+          return (dict[normWord(w)] || []).slice(0, MAX_FORMS).map(function (f) { return f[0]; });
+        });
+      }, function () {
+        // Word list unavailable: learn the spellings from sample BaniDB lines.
+        return Promise.all([sampleLines(raw.join(' '))].concat(raw.map(sampleLines))).then(function (r) {
+          return raw.map(function (w, i) { return learnForms(normWord(w), [r[i + 1], r[0]]); });
+        });
+      });
+    }
+
     var smartCache = { q: null };
     // Resolves to {all, singles, approx} or null when a word can't be learnt.
     function smartSets(q) {
       if (smartCache.q === q) return smartCache.p;
       var raw = q.split(' ').filter(function (w) { return normWord(w); });
-      var single = function (w) { return typeSearch(w, 4, 1).catch(function () { return { verses: [] }; }); };
-      var p = Promise.all([typeSearch(q, 4, 1).catch(function () { return { verses: [] }; })]
-        .concat(raw.map(single)))
-        .then(function (r) {
-          var phrase = r[0].verses;
-          var forms = raw.map(function (w, i) { return learnForms(normWord(w), [r[i + 1].verses, phrase]); });
-          if (forms.some(function (f) { return !f.length; })) return null;
+      var p = wordForms(raw)
+        .then(function (forms) {
+          if (!forms || forms.some(function (f) { return !f.length; })) return null;
           var combos = cartesian(forms).slice(0, MAX_COMBOS).map(function (c) { return c.join(' '); });
           var allForms = [].concat.apply([], forms);
           return Promise.all([
@@ -1586,6 +1623,7 @@
             raw.length > 1 ? Promise.all(allForms.map(function (g) { return typeSearch(g, 2, 1); })) : Promise.resolve([])
           ]).then(function (res) {
             var all = mergeVerses(res[0].map(function (x) { return x.verses; }));
+            if (!all.length) return null;   // spellings guessed wrong: use the first-letter search
             var singles = res[1];
             var any = mergeVerses([all].concat(singles.map(function (x) { return x.verses; })));
             // Exact when every single-word search came back whole; otherwise
