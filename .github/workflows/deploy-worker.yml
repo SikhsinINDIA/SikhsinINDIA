@@ -1,0 +1,37 @@
+# Deploys cloudflare-worker/ (the sikhsinindia-email Worker) to Cloudflare.
+# Runs when a change under cloudflare-worker/ reaches main, or by hand from
+# the Actions tab (Deploy Cloudflare Worker > Run workflow), which works
+# from a phone browser too.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   a Cloudflare API token made from the "Edit
+#                          Cloudflare Workers" template, plus Account >
+#                          Workers AI > Read
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account ID that owns the Worker
+# The Worker's own secrets (email, WhatsApp, YouTube keys) stay in
+# Cloudflare and are not touched by a deploy.
+name: Deploy Cloudflare Worker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare-worker/**'
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare-worker
+          wranglerVersion: '4.131.2'
+          command: deploy
