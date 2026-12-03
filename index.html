@@ -750,6 +750,18 @@
     text-decoration: none; border-bottom: 2px solid var(--orange); padding: 6px 0 2px; min-height: 32px;
   }
   .dsi-link:hover { color: var(--orange); }
+  .dsi-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .dsi-foot .dsi-link { margin-top: 0; }
+  .dsi-listen { display: inline-flex; gap: 6px; }
+  .dsi-listen-btn {
+    font: 700 12.5px/1 Arial, sans-serif; color: var(--navy); background: rgba(0,43,109,.08);
+    border: 1.5px solid rgba(0,43,109,.25); border-radius: 999px; padding: 7px 12px; min-height: 32px; cursor: pointer;
+  }
+  .dsi-listen-btn:hover { border-color: var(--orange); }
+  .dsi-listen-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .dsi-listen-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+  .dsi-player { width: 100%; height: 40px; margin-top: 8px; display: block; }
+  .dsi-player-credit { font-size: 10.5px; color: #888; margin-top: 3px; }
   /* phones: each card becomes a compact row, so all three fit on one screen */
   @media (max-width: 700px) {
     .dsi-heading { font-size: 20px; }
@@ -1164,7 +1176,7 @@
         <a class="dsi-art" href="hukamnama.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="./pictures/00-index/web/daily-hukamnama.webp" width="600" height="257" alt=""></a>
         <div class="dsi-body">
           <h3 class="dsi-title"><a href="hukamnama.html">Today&rsquo;s Hukamnama</a></h3>
-          <div id="dsiHukamnama"><!-- dsi-hukamnama:start --><p class="dsi-meta">Ang 671 &middot; Guru Arjan Dev Ji &middot; Raag Dhanaasree</p><p class="dsi-gurmukhi" lang="pa">ਜਿਸ ਕਾ ਤਨੁ ਮਨੁ ਧਨੁ ਸਭੁ ਤਿਸ ਕਾ ਸੋਈ ਸੁਘੜੁ ਸੁਜਾਨੀ ॥</p><p class="dsi-text">Body, mind, wealth and everything belong to Him; He alone is all-wise and all-knowing.</p><a class="dsi-link" href="hukamnama.html">Read in full &rarr;</a><!-- dsi-hukamnama:end --></div>
+          <div id="dsiHukamnama"><!-- dsi-hukamnama:start --><p class="dsi-meta">Ang 671 &middot; Guru Arjan Dev Ji &middot; Raag Dhanaasree</p><p class="dsi-gurmukhi" lang="pa">ਜਿਸ ਕਾ ਤਨੁ ਮਨੁ ਧਨੁ ਸਭੁ ਤਿਸ ਕਾ ਸੋਈ ਸੁਘੜੁ ਸੁਜਾਨੀ ॥</p><p class="dsi-text">Body, mind, wealth and everything belong to Him; He alone is all-wise and all-knowing.</p><div class="dsi-foot"><a class="dsi-link" href="hukamnama.html">Read in full &rarr;</a><span class="dsi-listen" data-date="2026-12-02"><button type="button" class="dsi-listen-btn" data-kind="hukamnama" aria-pressed="false">&#128266; Listen</button><button type="button" class="dsi-listen-btn" data-kind="katha" aria-pressed="false">Katha</button></span></div><!-- dsi-hukamnama:end --></div>
         </div>
       </article>
       <article class="dsi-card">

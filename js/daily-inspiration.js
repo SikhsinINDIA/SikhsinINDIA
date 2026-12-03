@@ -54,7 +54,71 @@
     return '<p class="dsi-meta">' + meta + '</p>' +
       '<p class="dsi-gurmukhi" lang="pa">' + esc(h.verseGurmukhi) + '</p>' +
       (h.verseTranslation ? '<p class="dsi-text">' + esc(h.verseTranslation) + '</p>' : '') +
-      '<a class="dsi-link" href="hukamnama.html">Read in full &rarr;</a>';
+      '<div class="dsi-foot">' +
+        '<a class="dsi-link" href="hukamnama.html">Read in full &rarr;</a>' +
+        '<span class="dsi-listen" data-date="' + esc(h.date || '') + '">' +
+          '<button type="button" class="dsi-listen-btn" data-kind="hukamnama" aria-pressed="false">&#128266; Listen</button>' +
+          '<button type="button" class="dsi-listen-btn" data-kind="katha" aria-pressed="false">Katha</button>' +
+        '</span>' +
+      '</div>';
+  }
+
+  /* ── Listen: SGPC's own recordings of the Hukamnama from Sri Harmandir
+     Sahib and its Katha. Each day's file is named by date (DDMMYY); if it
+     is missing, SGPC's "latest" file plays instead. ── */
+  var SGPC_AUDIO = {
+    hukamnama: {
+      dated: function (d) { return 'https://hs.sgpc.net/hukamnamaaudio/SGPCNET' + d + '.mp3'; },
+      latest: 'https://hs.sgpc.net/uploadhukamnama/hukamnama.mp3'
+    },
+    katha: {
+      dated: function (d) { return 'https://hs.sgpc.net/kathaaudio/katha' + d + '.mp3'; },
+      latest: 'https://hs.sgpc.net/uploadkatha/katha.mp3'
+    }
+  };
+  function audioUrl(kind, isoDate) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || '');
+    var a = SGPC_AUDIO[kind];
+    return m ? a.dated(m[3] + m[2] + m[1].slice(2)) : a.latest;
+  }
+  function onListenClick(e) {
+    var btn = e.target.closest && e.target.closest('.dsi-listen-btn');
+    if (!btn) return;
+    var row = btn.parentNode;
+    var kind = btn.getAttribute('data-kind');
+    var body = row.closest('.dsi-body') || row.parentNode;
+    var player = body.querySelector('audio.dsi-player');
+    if (player && player.getAttribute('data-kind') === kind) {
+      if (player.paused) player.play(); else player.pause();
+      return;
+    }
+    if (!player) {
+      player = document.createElement('audio');
+      player.className = 'dsi-player';
+      player.controls = true;
+      player.preload = 'none';
+      (row.closest('.dsi-foot') || row).insertAdjacentElement('afterend', player);
+    }
+    var credit = body.querySelector('.dsi-player-credit');
+    if (!credit) {
+      credit = document.createElement('div');
+      credit.className = 'dsi-player-credit';
+      credit.textContent = 'Audio: SGPC, Sri Amritsar';
+      player.insertAdjacentElement('afterend', credit);
+    }
+    player.setAttribute('data-kind', kind);
+    player.setAttribute('aria-label', kind === 'katha' ? 'Katha of today\u2019s Hukamnama, from SGPC' : 'Today\u2019s Hukamnama audio from Sri Harmandir Sahib');
+    player.onerror = function () {
+      var latest = SGPC_AUDIO[kind].latest;
+      if (player.src !== latest) { player.src = latest; player.play().catch(function () {}); }
+    };
+    player.src = audioUrl(kind, row.getAttribute('data-date'));
+    player.play().catch(function () {});
+    row.querySelectorAll('.dsi-listen-btn').forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
 
   /* t: {year, month, day}; rec: record from sikh-history.json (or null);
@@ -127,6 +191,7 @@
   function start() {
     var band = document.getElementById('dailyInspiration');
     if (!band) return;
+    band.addEventListener('click', onListenClick);
     var t = indiaToday();
     var key = t.year + '-' + pad(t.month + 1) + '-' + pad(t.day);
     if (band.getAttribute('data-date') === key) return; // the page already shows today
