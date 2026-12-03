@@ -59,10 +59,14 @@ async function getAng(n) {
         if (tw.length !== gw.length) { skipped++; continue; }
         lines++;
         tw.forEach((t, i) => {
-          const k = normWord(t);
-          if (!k) return;
-          const m = counts[k] || (counts[k] = {});
-          m[gw[i]] = (m[gw[i]] || 0) + 1;
+          // A nasal "(n)" (too(n), a(n)dhar) may be typed with or without
+          // the n, so such words are listed under both spellings.
+          const keys = new Set([normWord(t), normWord(t.replace(/\(n\)/g, ''))]);
+          keys.forEach((k) => {
+            if (!k) return;
+            const m = counts[k] || (counts[k] = {});
+            m[gw[i]] = (m[gw[i]] || 0) + 1;
+          });
         });
       }
       if (n % 100 === 0) console.log(`Ang ${n} done`);

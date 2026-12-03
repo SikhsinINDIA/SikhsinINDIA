@@ -1280,7 +1280,24 @@
       return prev[b.length];
     }
     // Cost of matching one typed word to one word of the line, or -1.
+    // A transliteration word with a nasal "(n)" (too(n), a(n)dhar) may be typed
+    // with or without the n ("tu" / "tun", "adar" / "andar"), so such words
+    // carry both spellings: "tun|tu".
+    function normLineWord(w) {
+      var a = normWord(w);
+      if (w.indexOf('(n)') < 0) return a;
+      var b = normWord(w.replace(/\(n\)/g, ''));
+      return b && b !== a ? a + '|' + b : a;
+    }
     function wordCost(q, t) {
+      if (t.indexOf('|') >= 0) {
+        var best = -1;
+        t.split('|').forEach(function (x) {
+          var c = wordCost(q, x);
+          if (c >= 0 && (best < 0 || c < best)) best = c;
+        });
+        return best;
+      }
       if (q === t) return 0;
       if (q.length >= 3 && t.indexOf(q) === 0) return 1; // start of a longer word
       var d = editDistance(q, t);
@@ -1291,7 +1308,7 @@
     // total cost (lower is closer) or -1 when the line does not match.
     function lineCost(queryWords, verse) {
       var tr = (verse.transliteration && verse.transliteration.english) || '';
-      var words = tr.split(/\s+/).map(normWord).filter(Boolean);
+      var words = tr.split(/\s+/).map(normLineWord).filter(Boolean);
       var pos = 0, total = 0;
       for (var i = 0; i < queryWords.length; i++) {
         var best = -1, bestAt = -1;
@@ -1308,7 +1325,7 @@
 
     function lineWords(verse) {
       var tr = (verse.transliteration && verse.transliteration.english) || '';
-      return tr.split(/\s+/).map(normWord).filter(Boolean);
+      return tr.split(/\s+/).map(normLineWord).filter(Boolean);
     }
 
     // The typed words, side by side, starting at word `at` of the line.
@@ -1529,7 +1546,7 @@
           var tw = trTokens(v), gw = gmTokens(v);
           if (tw.length !== gw.length) return;
           tw.forEach(function (t, i) {
-            if (normWord(t) === q) count[gw[i]] = (count[gw[i]] || 0) + 1;
+            if (normLineWord(t).split('|').indexOf(q) >= 0) count[gw[i]] = (count[gw[i]] || 0) + 1;
           });
         });
       });
