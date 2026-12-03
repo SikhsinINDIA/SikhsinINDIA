@@ -1509,8 +1509,9 @@
        transliteration and Gurmukhi line up word for word), then search those
        Gurmukhi words. Falls back to the first-letter search if a word can't
        be learnt. */
-    var MAX_FORMS = 3;       // Gurmukhi spellings tried per typed word
-    var MAX_COMBOS = 6;      // full-word searches for the whole phrase
+    var MAX_FORMS = 4;       // Gurmukhi spellings tried per typed word
+    var MAX_COMBOS = 16;     // full-word searches for the two rarest words
+    var RARE_ENOUGH = 500;   // a word used this often or less is searched alone
     function trTokens(v) {
       return ((v.transliteration && v.transliteration.english) || '').split(/\s+/)
         .filter(function (t) { return /[a-z]/i.test(t); });
@@ -1595,51 +1596,78 @@
       }
       return sggsWords;
     }
+    // For each typed word: its Gurmukhi spellings and how common it is.
     function wordForms(raw) {
       return loadSggsWords().then(function (dict) {
         return raw.map(function (w) {
-          return (dict[normWord(w)] || []).slice(0, MAX_FORMS).map(function (f) { return f[0]; });
+          var keep = (dict[normWord(w)] || []).slice(0, MAX_FORMS);
+          return { forms: keep.map(function (f) { return f[0]; }),
+                   weight: keep.reduce(function (n, f) { return n + f[1]; }, 0) };
         });
       }, function () {
         // Word list unavailable: learn the spellings from sample BaniDB lines.
         return Promise.all([sampleLines(raw.join(' '))].concat(raw.map(sampleLines))).then(function (r) {
-          return raw.map(function (w, i) { return learnForms(normWord(w), [r[i + 1], r[0]]); });
+          return raw.map(function (w, i) {
+            var forms = learnForms(normWord(w), [r[i + 1], r[0]]);
+            return { forms: forms, weight: 1 };
+          });
         });
       });
     }
 
     var smartCache = { q: null };
-    // Resolves to {all, singles, approx} or null when a word can't be learnt.
+    // Resolves to the line sets for the three options, or null when a word
+    // isn't in Gurbani as typed (then the first-letter search takes over).
     function smartSets(q) {
       if (smartCache.q === q) return smartCache.p;
       var raw = q.split(' ').filter(function (w) { return normWord(w); });
+      var qw = raw.map(normWord);
       var p = wordForms(raw)
-        .then(function (forms) {
-          if (!forms || forms.some(function (f) { return !f.length; })) return null;
-          var combos = cartesian(forms).slice(0, MAX_COMBOS).map(function (c) { return c.join(' '); });
-          var allForms = [].concat.apply([], forms);
+        .then(function (wf) {
+          if (wf.some(function (x) { return !x.forms.length; })) return null;
+          // One entry per different word ("har jan har har" = har, jan).
+          var uniq = [], seen = {};
+          qw.forEach(function (w, i) { if (!seen[w]) { seen[w] = 1; uniq.push(i); } });
+          // Ask BaniDB only for the least common word (every spelling of it), or
+          // if even that is very common, for the least common pair of
+          // neighbouring words (BaniDB's full-word search needs the words side
+          // by side). Every line with the whole phrase is among those; the
+          // phrase is then checked here, word by word.
+          var byWeight = uniq.slice().sort(function (a, b) { return wf[a].weight - wf[b].weight; });
+          var key = [byWeight[0]];
+          if (raw.length > 1 && wf[byWeight[0]].weight > RARE_ENOUGH) {
+            var bestPair = 0;
+            for (var i = 1; i < raw.length - 1; i++) {
+              if (wf[i].weight + wf[i + 1].weight < wf[bestPair].weight + wf[bestPair + 1].weight) bestPair = i;
+            }
+            key = [bestPair, bestPair + 1];
+          }
+          var combos = cartesian(key.map(function (i) { return wf[i].forms; }))
+            .slice(0, MAX_COMBOS).map(function (c) { return c.join(' '); });
+          var singleForms = uniq.length > 1 ? [].concat.apply([], uniq.map(function (i) { return wf[i].forms; })) : [];
           return Promise.all([
             Promise.all(combos.map(function (c) { return typeSearch(c, 2, MAX_WORD_PAGES); })),
-            raw.length > 1 ? Promise.all(allForms.map(function (g) { return typeSearch(g, 2, 1); })) : Promise.resolve([])
+            Promise.all(singleForms.map(function (g) { return typeSearch(g, 2, 1); }))
           ]).then(function (res) {
-            var all = mergeVerses(res[0].map(function (x) { return x.verses; }));
-            if (!all.length) return null;   // spellings guessed wrong: use the first-letter search
+            var hasAll = function (v) { return anyCost(qw, v) >= 0 && anyCost(qw, v) < 100; };
+            var all = mergeVerses(res[0].map(function (x) { return x.verses; })).filter(hasAll);
+            if (!all.length) return null;
             var singles = res[1];
             var any = mergeVerses([all].concat(singles.map(function (x) { return x.verses; })));
             // Exact when every single-word search came back whole; otherwise
-            // two words: A + B - (lines with both); more words: a lower bound.
+            // two words: about A + B - (lines with them side by side); more
+            // words: a lower bound.
             var anyTotal = any.length, anyApprox = false, anyPlus = false;
             if (singles.some(function (x) { return x.capped; })) {
-              if (raw.length === 2) {
+              if (uniq.length === 2) {
                 anyTotal = singles.reduce(function (n, x) { return n + x.total; }, 0) - all.length;
-                anyApprox = allForms.length > 2;
+                anyApprox = true;
               } else {
                 anyTotal = Math.max(any.length, Math.max.apply(null, singles.map(function (x) { return x.total; })));
                 anyPlus = true;
               }
             }
             return {
-              forms: forms,
               all: all,
               allCapped: res[0].some(function (x) { return x.capped; }),
               any: any,
