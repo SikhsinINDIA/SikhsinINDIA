@@ -2,6 +2,11 @@ name = "sikhsinindia-email"
 main = "src/index.js"
 compatibility_date = "2026-09-01"
 
+# Workers AI, used by action "gurbani_guess" (Gurbani line search). No API
+# key needed; usage counts against the account's Workers AI allowance.
+[ai]
+binding = "AI"
+
 # Secrets — set these with `wrangler secret put <NAME>`, never commit them here:
 #   SENDER_API_KEY     Sender.net API access token; mail goes via Sender
 #                      first (no daily cap), then Brevo, then Resend

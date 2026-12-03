@@ -40,6 +40,14 @@
  *    03-nitnem/03-07-shabad-search.html, so the YouTube Data API key stays
  *    here instead of in the page. Public — no sign-in needed.
  *
+ * 5. Guess the Gurmukhi of a Gurbani line typed in English letters
+ *    (action: "gurbani_guess", field q) for the "Words of the line" search
+ *    on 03-nitnem/03-08-sri-guru-granth-sahib.html. Uses Cloudflare Workers
+ *    AI through the AI binding in wrangler.toml, so no API key is needed.
+ *    The page only calls it when its own spelling matching finds nothing,
+ *    and checks every guess against BaniDB, so only real lines are shown.
+ *    Public — no sign-in needed. Answers are cached for 30 days.
+ *
  * Deploy: see cloudflare-worker's own docs / wrangler.toml comments.
  * Requires these secrets, set via `wrangler secret put <NAME>`:
  *   SENDER_API_KEY        — from Sender.net: Account settings → API access
@@ -730,6 +738,55 @@ function formatIsoDuration(iso) {
   return h ? `${h}:${pad(min)}:${pad(s)}` : `${min}:${pad(s)}`;
 }
 
+const GURBANI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+
+async function guessGurbani(env, { q }) {
+  q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 150);
+  if (!q) throw Object.assign(new Error("Missing q"), { status: 400 });
+  if (!env.AI) throw Object.assign(new Error("Workers AI binding (AI) is not set up"), { status: 503 });
+
+  const cache = caches.default;
+  const cacheKey = new Request("https://cache.sikhsinindia.com/gurbani_guess/" + encodeURIComponent(q.toLowerCase()));
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit.json();
+
+  const prompt = [
+    "A user typed a line (or part of a line) from Sri Guru Granth Sahib Ji in English letters (romanized Punjabi).",
+    "The spelling is informal and may contain typos or a wrong first letter (for example \"Ha\" typed for \"Ja\").",
+    "Work out which Gurbani line they most likely mean and write it in Gurmukhi script (Unicode), spelt as in the Guru Granth Sahib, including lagan matras.",
+    "Give up to 3 different guesses, most likely first. Only write the words the user typed (in order), not the rest of the line.",
+    "Reply with JSON only, no other text: {\"lines\": [\"...\", \"...\"]}",
+    "",
+    "Typed: " + q
+  ].join("\n");
+
+  const out = await env.AI.run(GURBANI_MODEL, {
+    messages: [{ role: "user", content: prompt }],
+    max_tokens: 300,
+    temperature: 0.2
+  });
+  const text = typeof out === "string" ? out : (out && (out.response ?? "")) || "";
+  let lines = [];
+  try {
+    const raw = typeof text === "string" ? text : JSON.stringify(text);
+    const m = raw.match(/\{[\s\S]*\}/);
+    const parsed = m ? JSON.parse(m[0]) : (typeof text === "object" ? text : {});
+    lines = Array.isArray(parsed.lines) ? parsed.lines : [];
+  } catch (err) {
+    lines = [];
+  }
+  lines = lines
+    .map((l) => String(l).replace(/[^\u0A00-\u0A7F\s]/g, " ").replace(/\s+/g, " ").trim())
+    .filter((l) => l.split(" ").length >= 2)
+    .slice(0, 3);
+
+  const result = { lines };
+  await cache.put(cacheKey, new Response(JSON.stringify(result), {
+    headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=2592000" }
+  }));
+  return result;
+}
+
 async function searchYouTube(env, { q, mode, pageToken, kirtaniya }) {
   let query = String(q || "").trim().slice(0, 120);
   if (!query) throw Object.assign(new Error("Missing search text"), { status: 400 });
@@ -823,6 +880,15 @@ export default {
     if (payload.action === "youtube_search") {
       try {
         return json(await searchYouTube(env, payload), 200);
+      } catch (err) {
+        return json({ error: String(err.message || err) }, err.status || 502);
+      }
+    }
+
+    // Public and read-only too: AI guess for the Gurbani line search.
+    if (payload.action === "gurbani_guess") {
+      try {
+        return json(await guessGurbani(env, payload), 200);
       } catch (err) {
         return json({ error: String(err.message || err) }, err.status || 502);
       }

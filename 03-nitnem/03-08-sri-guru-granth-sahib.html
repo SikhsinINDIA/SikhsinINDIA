@@ -1306,6 +1306,13 @@
       var status = $('gbSearchStatus');
       var total = info.totalResults || 0;
       var text;
+      if (lastSearch.ai) {
+        text = lastResults.length
+          ? 'No line has exactly these words. AI suggests these lines, please check which one you meant. Tap a line to read the full Ang.'
+          : 'No matching lines found. Check the spelling of each word, or try fewer words.';
+        status.textContent = switchNote + text;
+        return;
+      }
       if (lastSearch.loose) {
         text = lastResults.length
           ? 'No line has exactly these words, so here are the closest lines (one word may be spelt differently). Tap a line to read the full Ang.'
@@ -1360,9 +1367,8 @@
           filterResults();
           var pages = info.pages || {};
           nextPage = pages.page && pages.totalPages && pages.page < pages.totalPages ? pages.page + 1 : null;
-          if (page === 1 && !lastResults.length && lastSearch.queryWords &&
-              lastSearch.queryWords.length >= 3 && !lastSearch.loose) {
-            return looseSearch(token);
+          if (page === 1 && !lastResults.length && lastSearch.queryWords && !lastSearch.loose) {
+            return lastSearch.queryWords.length >= 3 ? looseSearch(token) : aiSearch(token);
           }
           renderResults(false);
           $('gbMoreWrap').hidden = !nextPage;
@@ -1400,12 +1406,69 @@
         });
         lastSearch.loose = true;
         filterResults();
+        if (!lastResults.length) return aiSearch(token);
         lastResults = lastResults.slice(0, 25);
         nextPage = null;
         renderResults(false);
         $('gbMoreWrap').hidden = true;
         showStatus({ totalResults: allResults.length });
       });
+    }
+
+    // Last resort for English letters: ask the site's Cloudflare Worker
+    // (Workers AI) which Gurbani line was meant, in Gurmukhi, then look
+    // each guess up in BaniDB by its words and by its first letters, so
+    // only real lines of Sri Guru Granth Sahib Ji are ever shown.
+    var WORKER_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+      ? 'http://localhost:8787'
+      : 'https://sikhsinindia-email.sikhsinindia.workers.dev';
+    // BaniDB's first-letter search folds the vowel carriers.
+    var FIRST_LETTER = { 'ਆ': 'ਅ', 'ਐ': 'ਅ', 'ਔ': 'ਅ', 'ਇ': 'ੲ', 'ਈ': 'ੲ', 'ਏ': 'ੲ', 'ਉ': 'ੳ', 'ਊ': 'ੳ', 'ਓ': 'ੳ' };
+    function firstLetters(line) {
+      return line.split(' ').map(function (w) {
+        var c = w.charAt(0);
+        return FIRST_LETTER[c] || c;
+      }).join('');
+    }
+    function aiSearch(token) {
+      var status = $('gbSearchStatus');
+      status.textContent = 'No match for that spelling, asking AI which line you mean...';
+      return fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'gurbani_guess', q: lastSearch.q })
+      })
+        .then(function (res) { return res.ok ? res.json() : { lines: [] }; })
+        .catch(function () { return { lines: [] }; })
+        .then(function (data) {
+          if (token !== searchToken) return;
+          var guesses = (data.lines || []).filter(function (l) { return GURMUKHI_RE.test(l); });
+          var urls = [];
+          guesses.forEach(function (g) {
+            urls.push(API + '/search/' + encodeURIComponent(g) + '?source=G&searchtype=2&results=10&page=1');
+            urls.push(API + '/search/' + encodeURIComponent(firstLetters(g)) + '?source=G&searchtype=1&results=10&page=1');
+          });
+          return Promise.all(urls.map(function (u) {
+            return fetchJson(u).catch(function () { return {}; });
+          }));
+        })
+        .then(function (all) {
+          if (token !== searchToken || !all) return;
+          var seen = {};
+          allResults = [];
+          all.forEach(function (d) {
+            (d.verses || []).forEach(function (v) {
+              if (!seen[v.verseId]) { seen[v.verseId] = 1; allResults.push(v); }
+            });
+          });
+          lastSearch.loose = true;
+          lastSearch.ai = true;
+          lastResults = allResults.slice(0, 25);
+          nextPage = null;
+          renderResults(false);
+          $('gbMoreWrap').hidden = true;
+          showStatus({ totalResults: allResults.length });
+        });
     }
 
     function startSearch(query, type, updateUrl) {
