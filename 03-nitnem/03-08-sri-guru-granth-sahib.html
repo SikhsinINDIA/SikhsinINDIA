@@ -213,6 +213,19 @@
     }
 
     .search-row[hidden] { display: none; }
+
+    /* Words of the line: where the words must be (start / together / any) */
+    .match-modes { display: flex; gap: 6px; margin-top: 8px; }
+    .match-modes[hidden] { display: none; }
+    .match-modes label { flex: 1; cursor: pointer; position: relative; }
+    .match-modes input { position: absolute; opacity: 0; pointer-events: none; }
+    .match-modes span {
+      display: block; text-align: center; padding: 8px 6px; border-radius: 6px;
+      border: 2px solid rgba(13, 27, 62, 0.15); font: 700 13px/1.25 'Lato', sans-serif;
+      color: var(--navy); transition: background 0.2s, color 0.2s;
+    }
+    .match-modes input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--gold); }
+    .match-modes input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
     #kirtaniyaRow { margin-bottom: 8px; }
 
     .search-row input {
@@ -829,6 +842,11 @@
               <option value="meaning">English meaning</option>
             </select>
           </div>
+          <div class="match-modes" id="gbMatchModes" role="radiogroup" aria-label="Where the words are in the line" hidden>
+            <label><input type="radio" name="gbMatch" value="start"><span>Start of line</span></label>
+            <label><input type="radio" name="gbMatch" value="together" checked><span>Together, anywhere</span></label>
+            <label><input type="radio" name="gbMatch" value="any"><span>Any of the words</span></label>
+          </div>
           <div class="search-row" style="margin-top: 8px;">
             <input type="search" id="gbSearchInput" maxlength="120" required
               placeholder="e.g. ਹਜਹਹ or hjhh" aria-label="Search Gurbani">
@@ -1165,6 +1183,16 @@
       var t = $('gbSearchType').value;
       $('gbSearchHint').textContent = HINTS[t];
       $('gbSearchInput').placeholder = PLACEHOLDERS[t];
+      $('gbMatchModes').hidden = t !== 'words';
+    }
+    function matchMode() {
+      var el = document.querySelector('input[name="gbMatch"]:checked');
+      return el ? el.value : 'together';
+    }
+    function setMatchMode(m) {
+      var el = document.querySelector('input[name="gbMatch"][value="' + m + '"]') ||
+        document.querySelector('input[name="gbMatch"][value="together"]');
+      el.checked = true;
     }
     $('gbSearchType').addEventListener('change', updateHint);
     updateHint();
@@ -1276,6 +1304,54 @@
       return total;
     }
 
+    function lineWords(verse) {
+      var tr = (verse.transliteration && verse.transliteration.english) || '';
+      return tr.split(/\s+/).map(normWord).filter(Boolean);
+    }
+
+    // The typed words, side by side, starting at word `at` of the line.
+    function runCost(queryWords, words, at) {
+      if (at + queryWords.length > words.length) return -1;
+      var total = 0;
+      for (var i = 0; i < queryWords.length; i++) {
+        var c = wordCost(queryWords[i], words[at + i]);
+        if (c < 0) return -1;
+        total += c;
+      }
+      return total;
+    }
+
+    // "Start of line": the line begins with the typed words.
+    function startCost(queryWords, verse) {
+      return runCost(queryWords, lineWords(verse), 0);
+    }
+
+    // "Together, anywhere": the typed words side by side, anywhere in the line.
+    // Lines where they come at the start rank a little higher.
+    function togetherCost(queryWords, verse) {
+      var words = lineWords(verse), best = -1;
+      for (var at = 0; at < words.length; at++) {
+        var c = runCost(queryWords, words, at);
+        if (c >= 0) { c += at ? 1 : 0; if (best < 0 || c < best) best = c; }
+      }
+      return best;
+    }
+
+    // "Any of the words": at least one typed word is in the line; lines with
+    // more of them rank first.
+    function anyCost(queryWords, verse) {
+      var words = lineWords(verse), found = 0, total = 0;
+      queryWords.forEach(function (q) {
+        var best = -1;
+        words.forEach(function (w) {
+          var c = wordCost(q, w);
+          if (c >= 0 && (best < 0 || c < best)) best = c;
+        });
+        if (best >= 0) { found++; total += best; }
+      });
+      return found ? (queryWords.length - found) * 100 + total : -1;
+    }
+
     // Like lineCost, but one typed word may be misspelt or wrong (e.g. a
     // phone autocorrecting "Ja" to "Ha"). Used only when nothing matched.
     function looseCost(queryWords, verse) {
@@ -1294,7 +1370,10 @@
 
     function filterResults() {
       if (!lastSearch.queryWords || showAll) { lastResults = allResults.slice(); return; }
-      var cost = lastSearch.loose ? looseCost : lineCost;
+      var cost = lastSearch.loose ? looseCost
+        : lastSearch.match === 'start' ? startCost
+        : lastSearch.match === 'any' ? anyCost
+        : togetherCost;
       lastResults = allResults
         .map(function (v, i) { return { v: v, c: cost(lastSearch.queryWords, v), i: i }; })
         .filter(function (x) { return x.c >= 0; })
@@ -1324,9 +1403,16 @@
         text = 'No matching lines found. Try fewer letters, or another search type.';
       } else if (lastSearch.queryWords && !showAll) {
         var hidden = allResults.length - lastResults.length;
+        var where = lastSearch.match === 'start' ? ' starting with these words'
+          : lastSearch.match === 'any' ? ' with any of these words'
+          : ' with these words together';
         text = lastResults.length
-          ? 'Showing ' + lastResults.length + ' line' + (lastResults.length === 1 ? '' : 's') + ' with these words. Tap a line to read the full Ang.'
+          ? 'Showing ' + lastResults.length + ' line' + (lastResults.length === 1 ? '' : 's') + where + '. Tap a line to read the full Ang.'
+          : lastSearch.match === 'start' ? 'No line starts with these words. Try "Together, anywhere".'
           : 'No line has all of these words. Check the spelling, or try fewer words.';
+        if (lastSearch.match === 'any' && lastSearch.capped) {
+          text += ' These words are very common, so only part of Sri Guru Granth Sahib Ji was searched; add more words to narrow it down.';
+        }
         if (hidden > 0) text += ' ' + hidden + ' other line' + (hidden === 1 ? ' has' : 's have') + ' words with the same first letters.';
       } else {
         text = 'Showing ' + lastResults.length + ' of ' + total + ' matching lines. Tap a line to read the full Ang.';
@@ -1360,6 +1446,9 @@
       status.textContent = page === 1 ? 'Searching...' : 'Loading more...';
       $('gbSearchBtn').disabled = true;
       $('gbMoreBtn').disabled = true;
+      if (page === 1 && lastSearch.queryWords && lastSearch.match === 'any' && lastSearch.q.indexOf(' ') > 0) {
+        return anySearch(token);
+      }
       return fetchJson(url)
         .then(function (data) {
           // English words: BaniDB matches only first letters, so short
@@ -1387,7 +1476,8 @@
           filterResults();
           var pages = info.pages || {};
           nextPage = pages.page && pages.totalPages && pages.page < pages.totalPages ? pages.page + 1 : null;
-          if (page === 1 && !lastResults.length && lastSearch.queryWords && !lastSearch.loose) {
+          if (page === 1 && !lastResults.length && lastSearch.queryWords && !lastSearch.loose &&
+              lastSearch.match === 'together') {
             return lastSearch.queryWords.length >= 3 ? looseSearch(token) : aiSearch(token);
           }
           renderResults(false);
@@ -1404,6 +1494,49 @@
           $('gbSearchBtn').disabled = false;
           $('gbMoreBtn').disabled = false;
         });
+    }
+
+    // "Any of the words": BaniDB only finds lines with all the typed words, so
+    // search for each word on its own and merge (up to MAX_WORD_PAGES pages each).
+    function anySearch(token) {
+      var status = $('gbSearchStatus');
+      var words = lastSearch.q.split(' ');
+      var fetchWord = function (w) {
+        var base = API + '/search/' + encodeURIComponent(w) + '?source=G&searchtype=4&results=100&page=';
+        return fetchJson(base + 1).then(function (d) {
+          var total = (((d.resultsInfo || {}).pages || {}).totalPages) || 1;
+          var more = [];
+          for (var p = 2; p <= Math.min(total, MAX_WORD_PAGES); p++) {
+            more.push(fetchJson(base + p).catch(function () { return {}; }));
+          }
+          return Promise.all(more).then(function (rest) {
+            return { verses: rest.reduce(function (a, r) { return a.concat(r.verses || []); }, d.verses || []),
+                     capped: total > MAX_WORD_PAGES };
+          });
+        }).catch(function () { return { verses: [], capped: false }; });
+      };
+      return Promise.all(words.map(fetchWord)).then(function (all) {
+        if (token !== searchToken) return;
+        var seen = {};
+        allResults = [];
+        var capped = false;
+        all.forEach(function (r) {
+          capped = capped || r.capped;
+          r.verses.forEach(function (v) {
+            if (!seen[v.verseId]) { seen[v.verseId] = 1; allResults.push(v); }
+          });
+        });
+        filterResults();
+        nextPage = null;
+        renderResults(false);
+        $('gbMoreWrap').hidden = true;
+        lastSearch.capped = capped;
+        showStatus({ totalResults: allResults.length });
+      }).then(function () {
+        if (token !== searchToken) return;
+        $('gbSearchBtn').disabled = false;
+        $('gbMoreBtn').disabled = false;
+      });
     }
 
     function looseSearch(token) {
@@ -1491,7 +1624,7 @@
         });
     }
 
-    function startSearch(query, type, updateUrl) {
+    function startSearch(query, type, updateUrl, match) {
       // Whole words typed in "First letter" mode (e.g. "aad sach") would be
       // squeezed into one string of letters and match nothing, so search
       // them as words instead and say so.
@@ -1509,6 +1642,7 @@
         $('gbSearchStatus').textContent = 'Type some Gurmukhi, English or Hindi letters to search.';
         return;
       }
+      s.match = type === 'words' ? (match || 'together') : null;
       lastSearch = s;
       lastResults = [];
       allResults = [];
@@ -1518,6 +1652,8 @@
         var url = new URL(window.location.href);
         url.searchParams.set('q', query.trim());
         url.searchParams.set('type', type);
+        if (type === 'words' && match && match !== 'together') url.searchParams.set('match', match);
+        else url.searchParams.delete('match');
         url.searchParams.delete('ang');
         url.searchParams.delete('line');
         history.pushState({ q: query.trim(), type: type }, '', url);
@@ -1527,9 +1663,17 @@
 
     $('gbSearchForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      startSearch($('gbSearchInput').value, $('gbSearchType').value, true);
+      startSearch($('gbSearchInput').value, $('gbSearchType').value, true, matchMode());
     });
     $('gbMoreBtn').addEventListener('click', function () { if (nextPage) runSearch(nextPage); });
+    // Changing Start / Together / Any re-runs the current words search.
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="gbMatch"]'), function (r) {
+      r.addEventListener('change', function () {
+        if ($('gbSearchInput').value.trim() && $('gbSearchType').value === 'words') {
+          startSearch($('gbSearchInput').value, 'words', true, matchMode());
+        }
+      });
+    });
 
     /* ---------------- START FROM THE URL ---------------- */
     function startFromUrl() {
@@ -1539,9 +1683,10 @@
         var type = HINTS[params.get('type')] ? params.get('type') : 'words';
         $('gbSearchInput').value = q;
         $('gbSearchType').value = type;
+        setMatchMode(params.get('match') || 'together');
         updateHint();
         showTab('search');
-        startSearch(q, type, false);
+        startSearch(q, type, false, matchMode());
         return;
       }
       var line = parseInt(params.get('line'), 10);
