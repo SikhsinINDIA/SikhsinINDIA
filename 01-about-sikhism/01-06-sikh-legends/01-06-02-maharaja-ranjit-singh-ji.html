@@ -242,7 +242,14 @@
     @media (max-width:600px) {
       .gsb-lang-switcher { top: 4px; right: 4px; padding: 4px 8px; font-size: 10px; gap: 5px; }
     }
-  </style>
+      .rs-family{ border-bottom:none; }
+    .rs-family-btns{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px; }
+    .rs-family-btn{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; text-decoration:none; background:linear-gradient(160deg,var(--navy),#1a2a5e); border:2px solid var(--gold); border-radius:10px; padding:16px 12px; box-shadow:0 6px 18px rgba(0,0,0,.18); transition:transform .15s, filter .15s; }
+    .rs-family-btn:hover{ transform:translateY(-2px); filter:brightness(1.12); }
+    .rs-fb-name{ font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--gold); }
+    .rs-fb-sub{ font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,.8); }
+    @media (max-width:600px){ .rs-family-btns{ grid-template-columns:1fr; } .rs-fb-name{ font-size:16px; } }
+</style>
   <!-- seo:jsonld -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sikhsinindia.com/#organization","name":"Sikhs in India","alternateName":"SikhsInIndia.com","url":"https://sikhsinindia.com/","logo":{"@type":"ImageObject","@id":"https://sikhsinindia.com/#logo","url":"https://sikhsinindia.com/sikhsinindia.png","contentUrl":"https://sikhsinindia.com/sikhsinindia.png","width":1244,"height":1122,"caption":"Sikhs in India"},"image":{"@id":"https://sikhsinindia.com/#logo"},"email":"sikhsinindia@gmail.com","description":"Sikhs in India preserves and shares Sikh heritage: the Gurus, Gurbani, Gurudwaras across India, festivals, Nitnem and community services.","sameAs":["https://www.youtube.com/@SikhsInIndia","https://www.instagram.com/sikhs_in_india","https://www.facebook.com/profile.php?id=61594681240659","https://www.linkedin.com/groups/18803017/"]},{"@type":"WebSite","@id":"https://sikhsinindia.com/#website","name":"Sikhs in India","url":"https://sikhsinindia.com/","inLanguage":["en","hi","pa"],"publisher":{"@id":"https://sikhsinindia.com/#organization"}},{"@type":"WebPage","@id":"https://sikhsinindia.com/01-about-sikhism/01-06-sikh-legends/01-06-02-maharaja-ranjit-singh-ji.html#webpage","url":"https://sikhsinindia.com/01-about-sikhism/01-06-sikh-legends/01-06-02-maharaja-ranjit-singh-ji.html","name":"MAHARAJA RANJIT SINGH JI","inLanguage":"en","isPartOf":{"@id":"https://sikhsinindia.com/#website"},"publisher":{"@id":"https://sikhsinindia.com/#organization"},"description":"Maharaja Ranjit Singh Ji (1780–1839) was the founder and leader of the Sikh Empire in the early 19th century.","primaryImageOfPage":{"@type":"ImageObject","url":"https://sikhsinindia.com/pictures/01-about-sikhism/01-06-sikh-legends/01-06-02-maharaja-ranjit-singh-Ji-02.jpg"},"breadcrumb":{"@id":"https://sikhsinindia.com/01-about-sikhism/01-06-sikh-legends/01-06-02-maharaja-ranjit-singh-ji.html#breadcrumb"}},{"@id":"https://sikhsinindia.com/01-about-sikhism/01-06-sikh-legends/01-06-02-maharaja-ranjit-singh-ji.html#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sikhsinindia.com/"},{"@type":"ListItem","position":2,"name":"About Sikhism","item":"https://sikhsinindia.com/01-about-sikhism/01-about-sikhism.html"},{"@type":"ListItem","position":3,"name":"SIKH LEGENDS","item":"https://sikhsinindia.com/01-about-sikhism/01-06-sikh-legends/01-06-sikh-legends.html"},{"@type":"ListItem","position":4,"name":"MAHARAJA RANJIT SINGH JI","item":"https://sikhsinindia.com/01-about-sikhism/01-06-sikh-legends/01-06-02-maharaja-ranjit-singh-ji.html"}]}]}</script>
   <!-- /seo:jsonld -->
@@ -344,6 +351,21 @@
       <section>
         <h2>Legacy</h2>
         <p>Maharaja Ranjit Singh Ji’s empire extended from the Khyber Pass to the Sutlej River. He maintained peace in the region for over 40 years, a remarkable achievement during a turbulent era. His legacy lives on as a model of leadership based on Sikh values — fearlessness, compassion, and equality.</p>
+      </section>
+
+      <!-- ROYAL FAMILY BUTTONS -->
+      <section class="rs-family">
+        <h2>The Maharaja's Family</h2>
+        <div class="rs-family-btns">
+          <a class="rs-family-btn" href="./01-06-02a-rani-jindan-kaur-ji.html">
+            <span class="rs-fb-name">Rani Jindan Kaur Ji</span>
+            <span class="rs-fb-sub">The Rebel Queen &middot; 1817&ndash;1863</span>
+          </a>
+          <a class="rs-family-btn" href="./01-06-02b-maharaja-duleep-singh-ji.html">
+            <span class="rs-fb-name">Maharaja Duleep Singh Ji</span>
+            <span class="rs-fb-sub">The Last Sikh Ruler &middot; 1838&ndash;1893</span>
+          </a>
+        </div>
       </section>
 
     </main>
