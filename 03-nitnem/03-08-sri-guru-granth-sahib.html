@@ -1348,6 +1348,8 @@
       }
     }
 
+    var MAX_WORD_PAGES = 6; // 600 lines for an English words search
+
     function runSearch(page) {
       var status = $('gbSearchStatus');
       var token = ++searchToken;
@@ -1359,6 +1361,24 @@
       $('gbSearchBtn').disabled = true;
       $('gbMoreBtn').disabled = true;
       return fetchJson(url)
+        .then(function (data) {
+          // English words: BaniDB matches only first letters, so short
+          // searches ("ja tu mere") return hundreds of lines in Ang order and
+          // the wanted one can be on a later page. Fetch up to MAX_WORD_PAGES
+          // pages at once, so the spelling filter sees all of them.
+          var pages = (data.resultsInfo || {}).pages || {};
+          if (page !== 1 || !lastSearch.queryWords || !(pages.totalPages > 1)) return data;
+          var last = Math.min(pages.totalPages, MAX_WORD_PAGES);
+          var more = [];
+          for (var p = 2; p <= last; p++) {
+            more.push(fetchJson(url.replace(/&page=\d+$/, '&page=' + p)).catch(function () { return {}; }));
+          }
+          return Promise.all(more).then(function (rest) {
+            rest.forEach(function (d) { data.verses = (data.verses || []).concat(d.verses || []); });
+            data.resultsInfo.pages.page = last;
+            return data;
+          });
+        })
         .then(function (data) {
           if (token !== searchToken) return;
           var verses = data.verses || [];
