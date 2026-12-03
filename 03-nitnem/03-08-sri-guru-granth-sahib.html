@@ -1394,6 +1394,24 @@
         status.textContent = switchNote + text;
         return;
       }
+      if (lastSearch.smart && !showAll) {
+        var sm = lastSearch.smart;
+        if (!lastResults.length) {
+          text = lastSearch.match === 'start'
+            ? 'No line starts with these words. Try "Together, anywhere" or "Any of the words".'
+            : 'No matching lines found. Check the spelling of each word, or try fewer words.';
+        } else if (lastSearch.match === 'any') {
+          text = 'Showing ' + lastResults.length + ' of ' + (sm.anyApprox ? 'about ' : '') + sm.anyTotal + (sm.anyPlus ? '+' : '') +
+            ' lines with any of these words (lines with all of them first). Tap a line to read the full Ang.';
+          if (lastResults.length < sm.anyTotal) text += ' Add more words to narrow it down.';
+        } else {
+          text = 'Showing ' + lastResults.length + ' line' + (lastResults.length === 1 ? '' : 's') +
+            (lastSearch.match === 'start' ? ' starting with these words' : ' with these words together') +
+            '. Tap a line to read the full Ang.';
+        }
+        status.textContent = switchNote + text;
+        return;
+      }
       if (lastSearch.loose) {
         text = lastResults.length
           ? 'No line has exactly these words, so here are the closest lines (one word may be spelt differently). Tap a line to read the full Ang.'
@@ -1482,6 +1500,147 @@
       return wordSets.each;
     }
 
+
+    /* ── Exact word search for English letters ──
+       BaniDB's English-words search (type 4) only compares first letters, in
+       any order, so "ja tu" matches 3,600+ lines. Its Gurmukhi full-word
+       search (type 2) is exact ("ਜਾ ਤੂ" = 24 lines), so: learn which Gurmukhi
+       spellings each typed word stands for from BaniDB's own lines (their
+       transliteration and Gurmukhi line up word for word), then search those
+       Gurmukhi words. Falls back to the first-letter search if a word can't
+       be learnt. */
+    var MAX_FORMS = 3;       // Gurmukhi spellings tried per typed word
+    var MAX_COMBOS = 6;      // full-word searches for the whole phrase
+    function trTokens(v) {
+      return ((v.transliteration && v.transliteration.english) || '').split(/\s+/)
+        .filter(function (t) { return /[a-z]/i.test(t); });
+    }
+    function gmTokens(v) {
+      return ((v.verse && v.verse.unicode) || '').split(/\s+/)
+        .filter(function (t) { return /[ਁ-ੴ]/.test(t) && !/^[॥।੦-੯]+$/.test(t); });
+    }
+    function learnForms(q, verseLists) {
+      var seen = {}, count = {};
+      verseLists.forEach(function (list) {
+        (list || []).forEach(function (v) {
+          if (seen[v.verseId]) return;
+          seen[v.verseId] = 1;
+          var tw = trTokens(v), gw = gmTokens(v);
+          if (tw.length !== gw.length) return;
+          tw.forEach(function (t, i) {
+            if (normWord(t) === q) count[gw[i]] = (count[gw[i]] || 0) + 1;
+          });
+        });
+      });
+      return Object.keys(count).sort(function (a, b) { return count[b] - count[a]; }).slice(0, MAX_FORMS);
+    }
+    function typeSearch(q, type, pages) {
+      var base = API + '/search/' + encodeURIComponent(q) + '?source=G&searchtype=' + type + '&results=100&page=';
+      return fetchJson(base + 1).then(function (d) {
+        var info = d.resultsInfo || {};
+        var total = ((info.pages || {}).totalPages) || 1;
+        var more = [];
+        for (var p = 2; p <= Math.min(total, pages || 1); p++) {
+          more.push(fetchJson(base + p).catch(function () { return {}; }));
+        }
+        return Promise.all(more).then(function (rest) {
+          return {
+            verses: rest.reduce(function (a, r) { return a.concat(r.verses || []); }, d.verses || []),
+            total: info.totalResults || 0,
+            capped: total > (pages || 1)
+          };
+        });
+      });
+    }
+    function mergeVerses(lists) {
+      var seen = {}, out = [];
+      lists.forEach(function (l) {
+        (l || []).forEach(function (v) { if (!seen[v.verseId]) { seen[v.verseId] = 1; out.push(v); } });
+      });
+      return out;
+    }
+    function cartesian(lists) {
+      return lists.reduce(function (acc, l) {
+        var out = [];
+        acc.forEach(function (a) { l.forEach(function (x) { out.push(a.concat([x])); }); });
+        return out;
+      }, [[]]);
+    }
+
+    var smartCache = { q: null };
+    // Resolves to {all, singles, approx} or null when a word can't be learnt.
+    function smartSets(q) {
+      if (smartCache.q === q) return smartCache.p;
+      var raw = q.split(' ').filter(function (w) { return normWord(w); });
+      var single = function (w) { return typeSearch(w, 4, 1).catch(function () { return { verses: [] }; }); };
+      var p = Promise.all([typeSearch(q, 4, 1).catch(function () { return { verses: [] }; })]
+        .concat(raw.map(single)))
+        .then(function (r) {
+          var phrase = r[0].verses;
+          var forms = raw.map(function (w, i) { return learnForms(normWord(w), [r[i + 1].verses, phrase]); });
+          if (forms.some(function (f) { return !f.length; })) return null;
+          var combos = cartesian(forms).slice(0, MAX_COMBOS).map(function (c) { return c.join(' '); });
+          var allForms = [].concat.apply([], forms);
+          return Promise.all([
+            Promise.all(combos.map(function (c) { return typeSearch(c, 2, MAX_WORD_PAGES); })),
+            raw.length > 1 ? Promise.all(allForms.map(function (g) { return typeSearch(g, 2, 1); })) : Promise.resolve([])
+          ]).then(function (res) {
+            var all = mergeVerses(res[0].map(function (x) { return x.verses; }));
+            var singles = res[1];
+            var any = mergeVerses([all].concat(singles.map(function (x) { return x.verses; })));
+            // Exact when every single-word search came back whole; otherwise
+            // two words: A + B - (lines with both); more words: a lower bound.
+            var anyTotal = any.length, anyApprox = false, anyPlus = false;
+            if (singles.some(function (x) { return x.capped; })) {
+              if (raw.length === 2) {
+                anyTotal = singles.reduce(function (n, x) { return n + x.total; }, 0) - all.length;
+                anyApprox = allForms.length > 2;
+              } else {
+                anyTotal = Math.max(any.length, Math.max.apply(null, singles.map(function (x) { return x.total; })));
+                anyPlus = true;
+              }
+            }
+            return {
+              forms: forms,
+              all: all,
+              allCapped: res[0].some(function (x) { return x.capped; }),
+              any: any,
+              anyTotal: Math.max(anyTotal, any.length),
+              anyApprox: anyApprox,
+              anyPlus: anyPlus
+            };
+          });
+        });
+      smartCache = { q: q, p: p };
+      return p;
+    }
+
+    function smartWords(token) {
+      return smartSets(lastSearch.q).then(function (set) {
+        if (token !== searchToken) return true;
+        if (!set) return false;
+        var qw = lastSearch.queryWords;
+        var n = function (cost) { return set.all.filter(function (v) { return cost(qw, v) >= 0; }).length; };
+        setCounts({
+          start: linesLabel(n(startCost), set.allCapped),
+          together: linesLabel(n(togetherCost), set.allCapped),
+          any: (set.anyApprox && set.anyTotal ? 'about ' : '') + linesLabel(set.anyTotal, set.anyPlus)
+        });
+        lastSearch.smart = set;
+        allResults = lastSearch.match === 'any' ? set.any : set.all;
+        filterResults();
+        if (!lastResults.length && lastSearch.match === 'together') {
+          lastSearch.smart = null;
+          return looseSearch(token).then(function () { return true; });
+        }
+        nextPage = null;
+        renderResults(false);
+        $('gbMoreWrap').hidden = true;
+        showStatus({ totalResults: allResults.length });
+        return true;
+      });
+    }
+
     // Number of lines each of the three options finds, shown on its button.
     function setCounts(text) {
       Array.prototype.forEach.call(document.querySelectorAll('.mm-count'), function (el) {
@@ -1516,6 +1675,24 @@
       status.textContent = page === 1 ? 'Searching...' : 'Loading more...';
       $('gbSearchBtn').disabled = true;
       $('gbMoreBtn').disabled = true;
+      if (page === 1 && lastSearch.queryWords && !lastSearch.legacy) {
+        setCounts('…');
+        var done = function () {
+          if (token !== searchToken) return;
+          $('gbSearchBtn').disabled = false;
+          $('gbMoreBtn').disabled = false;
+        };
+        return smartWords(token).then(function (ok) {
+          if (token !== searchToken) return;
+          if (ok) return done();
+          lastSearch.legacy = true;   // a word couldn't be learnt: first-letter search
+          return runSearch(1);
+        }, function () {
+          if (token !== searchToken) return;
+          lastSearch.legacy = true;
+          return runSearch(1);
+        });
+      }
       if (page === 1 && lastSearch.queryWords) {
         setCounts('…');
         updateCounts(token);
