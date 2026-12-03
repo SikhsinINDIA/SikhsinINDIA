@@ -1233,6 +1233,8 @@
         .replace(/w/g, 'v').replace(/y/g, 'i').replace(/z/g, 'j').replace(/q/g, 'k')
         .replace(/([^aeiou])h/g, '$1')
         .replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u')
+        .replace(/(.)\1+/g, '$1')
+        .replace(/ai|ei|ae/g, 'e').replace(/au|ou/g, 'o')
         .replace(/(.)\1+/g, '$1');
     }
     function editDistance(a, b) {
@@ -1274,13 +1276,27 @@
       return total;
     }
 
+    // Like lineCost, but one typed word may be misspelt or wrong (e.g. a
+    // phone autocorrecting "Ja" to "Ha"). Used only when nothing matched.
+    function looseCost(queryWords, verse) {
+      var best = lineCost(queryWords, verse);
+      if (queryWords.length < 3) return best;
+      for (var i = 0; i < queryWords.length; i++) {
+        var rest = queryWords.slice(0, i).concat(queryWords.slice(i + 1));
+        var c = lineCost(rest, verse);
+        if (c >= 0 && (best < 0 || c + 3 < best)) best = c + 3;
+      }
+      return best;
+    }
+
     var allResults = [];   // everything BaniDB returned
     var showAll = false;   // user chose to see the first-letter matches too
 
     function filterResults() {
       if (!lastSearch.queryWords || showAll) { lastResults = allResults.slice(); return; }
+      var cost = lastSearch.loose ? looseCost : lineCost;
       lastResults = allResults
-        .map(function (v, i) { return { v: v, c: lineCost(lastSearch.queryWords, v), i: i }; })
+        .map(function (v, i) { return { v: v, c: cost(lastSearch.queryWords, v), i: i }; })
         .filter(function (x) { return x.c >= 0; })
         .sort(function (a, b) { return a.c - b.c || a.i - b.i; })
         .map(function (x) { return x.v; });
@@ -1290,6 +1306,13 @@
       var status = $('gbSearchStatus');
       var total = info.totalResults || 0;
       var text;
+      if (lastSearch.loose) {
+        text = lastResults.length
+          ? 'No line has exactly these words, so here are the closest lines (one word may be spelt differently). Tap a line to read the full Ang.'
+          : 'No matching lines found. Check the spelling of each word, or try fewer words.';
+        status.textContent = switchNote + text;
+        return;
+      }
       if (!total) {
         text = 'No matching lines found. Try fewer letters, or another search type.';
       } else if (lastSearch.queryWords && !showAll) {
@@ -1337,6 +1360,10 @@
           filterResults();
           var pages = info.pages || {};
           nextPage = pages.page && pages.totalPages && pages.page < pages.totalPages ? pages.page + 1 : null;
+          if (page === 1 && !lastResults.length && lastSearch.queryWords &&
+              lastSearch.queryWords.length >= 3 && !lastSearch.loose) {
+            return looseSearch(token);
+          }
           renderResults(false);
           $('gbMoreWrap').hidden = !nextPage;
           showStatus(info);
@@ -1351,6 +1378,34 @@
           $('gbSearchBtn').disabled = false;
           $('gbMoreBtn').disabled = false;
         });
+    }
+
+    function looseSearch(token) {
+      var raw = lastSearch.q.split(' ');
+      var urls = raw.map(function (w, i) {
+        var q = raw.slice(0, i).concat(raw.slice(i + 1)).join(' ');
+        return API + '/search/' + encodeURIComponent(q) + '?source=G&searchtype=4&results=100&page=1';
+      });
+      $('gbSearchStatus').textContent = 'No exact match, looking for the closest lines...';
+      return Promise.all(urls.map(function (u) {
+        return fetchJson(u).catch(function () { return {}; });
+      })).then(function (all) {
+        if (token !== searchToken) return;
+        var seen = {};
+        allResults = [];
+        all.forEach(function (d) {
+          (d.verses || []).forEach(function (v) {
+            if (!seen[v.verseId]) { seen[v.verseId] = 1; allResults.push(v); }
+          });
+        });
+        lastSearch.loose = true;
+        filterResults();
+        lastResults = lastResults.slice(0, 25);
+        nextPage = null;
+        renderResults(false);
+        $('gbMoreWrap').hidden = true;
+        showStatus({ totalResults: allResults.length });
+      });
     }
 
     function startSearch(query, type, updateUrl) {
