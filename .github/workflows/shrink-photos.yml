@@ -1,0 +1,66 @@
+# One-off: shrink the site's photos so the published site stays under
+# GitHub Pages' 1 GB limit (it had reached about 1.7 GB and deploys were
+# timing out). Run from the Actions tab: "Shrink photos" > Run workflow.
+#   - Leave "apply" unticked for a trial run: it only reports the savings.
+#   - Tick "apply" to save the smaller photos. Before changing anything it
+#     keeps every original on the branch photo-originals-2026-12-04.
+# See scripts/shrink-images.py for the settings.
+name: Shrink photos
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Save the smaller photos (untick for a trial run that only reports)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shrink-photos
+  cancel-in-progress: false
+
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install "Pillow>=11,<13"
+
+      - name: Keep the original photos on a branch
+        if: ${{ inputs.apply }}
+        run: git push origin HEAD:refs/heads/photo-originals-2026-12-04
+
+      - name: Shrink photos
+        env:
+          APPLY: ${{ inputs.apply }}
+        run: python scripts/shrink-images.py
+
+      - name: Commit the smaller photos
+        if: ${{ inputs.apply }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- .
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -q -m "Shrink photos to keep the site under GitHub Pages' 1 GB limit" \
+            -m "Long side up to 1400 px, JPEG quality 78, PNG 256-colour palette; only files at least 15% smaller were replaced. Originals: branch photo-originals-2026-12-04." \
+            -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01W8LH4eALjhcUgi5SyZqMvz"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch --depth=30 origin main && git rebase origin/main || exit 1
+            sleep 5
+          done
+          exit 1
