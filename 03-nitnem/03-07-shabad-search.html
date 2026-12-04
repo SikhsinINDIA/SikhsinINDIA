@@ -1316,18 +1316,20 @@
     // Browsers often start an auto-playing embedded video MUTED. Starting it
     // through the IFrame API lets us unmute it from the visitor's own tap,
     // so the kirtan is heard straight away.
-    function startLiveWithApi() {
+    function startLiveWithApi(videoId) {
       var mount = document.createElement('div');
       liveFrame.innerHTML = '';
       liveFrame.appendChild(mount);
+      var vars = {
+        autoplay: 1, mute: 0, rel: 0, modestbranding: 1,
+        playsinline: 1, enablejsapi: 1, origin: window.location.origin
+      };
+      if (videoId === 'live_stream') vars.channel = STREAMS[currentStream].channel;
       livePlayer = new YT.Player(mount, {
-        videoId: 'live_stream',
+        videoId: videoId,
         height: '100%',
         width: '100%',
-        playerVars: {
-          channel: STREAMS[currentStream].channel, autoplay: 1, mute: 0, rel: 0, modestbranding: 1,
-          playsinline: 1, enablejsapi: 1, origin: window.location.origin
-        },
+        playerVars: vars,
         events: {
           onReady: function (e) {
             e.target.unMute();
@@ -1344,10 +1346,11 @@
 
     // If YouTube's player script didn't load (e.g. an ad blocker), use a
     // plain embed; the visitor may then need to tap the speaker icon.
-    function startLivePlain() {
+    function startLivePlain(videoId) {
       var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube.com/embed/live_stream?channel=' + STREAMS[currentStream].channel +
-        '&autoplay=1&mute=0&rel=0&modestbranding=1&playsinline=1';
+      iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' +
+        (videoId === 'live_stream' ? 'channel=' + STREAMS[currentStream].channel + '&' : '') +
+        'autoplay=1&mute=0&rel=0&modestbranding=1&playsinline=1';
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -1383,13 +1386,82 @@
       window.__updateLiveQuiet = update;
     })();
 
+    // YouTube's "live_stream?channel=" shortcut no longer plays (it shows
+    // "This video is unavailable"), so the Worker finds the video each
+    // channel is broadcasting right now and that video is embedded by its
+    // own ID. Looked up when the page opens, so a tap can start it at once
+    // (browsers only allow sound when playback starts straight from a tap).
+    var LIVE_MAX_AGE = 5 * 60 * 1000;
+    var liveInfo = {};    // stream -> { at, data } (data null if the lookup failed)
+    var liveLookup = {};  // stream -> pending lookup
+    function lookupLive(stream) {
+      var known = liveInfo[stream];
+      if (known && Date.now() - known.at < LIVE_MAX_AGE) return Promise.resolve(known.data);
+      if (liveLookup[stream]) return liveLookup[stream];
+      liveLookup[stream] = fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'youtube_live', channel: STREAMS[stream].channel })
+      })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .catch(function () { return null; })
+        .then(function (data) {
+          liveInfo[stream] = { at: Date.now(), data: data };
+          delete liveLookup[stream];
+          return data;
+        });
+      return liveLookup[stream];
+    }
+
+    function showNotLive(s) {
+      liveFrame.innerHTML = '';
+      var box = document.createElement('div');
+      box.className = 'live-offline';
+      box.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;color:#fff;text-align:center;font-family:Lato,sans-serif';
+      var t = document.createElement('strong');
+      t.style.fontSize = '18px';
+      t.textContent = 'Not broadcasting live at the moment.';
+      var a = document.createElement('a');
+      a.href = s.pastUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.style.color = '#F7941D';
+      a.textContent = 'Watch earlier broadcasts on YouTube';
+      var again = document.createElement('button');
+      again.type = 'button';
+      again.textContent = 'Check again';
+      again.style.cssText = 'background:#F7941D;color:#0d1b3e;border:0;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer';
+      again.addEventListener('click', function () { liveInfo[currentStream] = null; startLive(); });
+      box.appendChild(t);
+      box.appendChild(a);
+      box.appendChild(again);
+      liveFrame.appendChild(box);
+    }
+
+    function playLive(data) {
+      var id = data && (data.videoId || (data.upcoming && data.upcoming.videoId));
+      if (data && !id) { showNotLive(STREAMS[currentStream]); return; }
+      // If the lookup itself failed, still try YouTube's old shortcut.
+      if (!id) id = 'live_stream';
+      if (ytApiReady) startLiveWithApi(id);
+      else startLivePlain(id);
+    }
+
     function startLive() {
       // Only one thing playing at a time: pause a searched shabad if any.
       if (ytPlayerReady && ytPlayer.pauseVideo) { try { ytPlayer.pauseVideo(); } catch (e) { /* ignore */ } }
-      if (ytApiReady) startLiveWithApi();
-      else startLivePlain();
+      var stream = currentStream;
+      var known = liveInfo[stream];
+      if (known && Date.now() - known.at < LIVE_MAX_AGE) {
+        playLive(known.data);
+      } else {
+        liveFrame.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Lato,sans-serif">Finding the live broadcast&hellip;</div>';
+        lookupLive(stream).then(function (data) { if (stream === currentStream) playLive(data); });
+      }
       if (window.gtag) gtag('event', 'live_kirtan_play', { stream: currentStream });
     }
+
+    lookupLive(currentStream);
 
     // The tap-to-play cover for the chosen Gurdwara (nothing loads until tapped).
     function showLiveCover() {
@@ -1433,6 +1505,7 @@
           t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
         });
         setLiveNote();
+        lookupLive(currentStream);
         if (window.__updateLiveQuiet) window.__updateLiveQuiet();
         if (wasPlaying) startLive(); else showLiveCover();
       });

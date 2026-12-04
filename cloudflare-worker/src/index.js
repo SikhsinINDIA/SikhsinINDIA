@@ -40,6 +40,10 @@
  *    03-nitnem/03-07-shabad-search.html, so the YouTube Data API key stays
  *    here instead of in the page. Public — no sign-in needed.
  *
+ * 4b. Find the video a Gurdwara channel is broadcasting live right now
+ *    (action: "youtube_live", field channel) for the live kirtan player on
+ *    03-nitnem/03-07-shabad-search.html. Public — no sign-in needed.
+ *
  * 5. Guess the Gurmukhi of a Gurbani line typed in English letters
  *    (action: "gurbani_guess", field q) for the "Words of the line" search
  *    on 03-nitnem/03-08-sri-guru-granth-sahib.html. Uses Cloudflare Workers
@@ -853,6 +857,71 @@ async function searchYouTube(env, { q, mode, pageToken, kirtaniya }) {
   return result;
 }
 
+// Live kirtan player (03-nitnem/03-07-shabad-search.html). YouTube's
+// "embed/live_stream?channel=..." shortcut stopped working (it shows "This
+// video is unavailable"), so the page asks here for the video that is live
+// right now and embeds it by its own ID. SGPC starts a new video for each
+// broadcast and also runs a separate audio-only stream at the same time, so
+// the newest uploads are checked and the video stream is preferred.
+// Costs 2 YouTube quota units per lookup; answers are cached for 2 minutes.
+const LIVE_CHANNELS = new Set([
+  "UCYn6UEtQ771a_OWSiNBoG8w", // SGPC, Sri Amritsar (Sri Harmandir Sahib)
+  "UCxWx-MPft_7mKrFtN6uOaAA"  // Gurdwara Shaheed Ganj Baba Deep Singh Ji Official
+]);
+const YT_LIVE_CACHE_SECONDS = 120;
+
+async function youtubeLive(env, { channel }) {
+  channel = String(channel || "");
+  if (!LIVE_CHANNELS.has(channel)) throw Object.assign(new Error("Unknown channel"), { status: 400 });
+  if (!env.YOUTUBE_API_KEY) throw new Error("Live kirtan is not configured yet (missing YOUTUBE_API_KEY secret).");
+
+  const cacheKey = new Request(`https://yt-live.cache/?channel=${channel}`);
+  const cache = caches.default;
+  const cached = await cache.match(cacheKey);
+  if (cached) return cached.json();
+
+  // The channel's uploads playlist ("UU" + the channel ID without "UC")
+  // lists live and upcoming broadcasts too, newest first.
+  const pParams = new URLSearchParams({ part: "contentDetails", playlistId: "UU" + channel.slice(2), maxResults: "15", key: env.YOUTUBE_API_KEY });
+  const pRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?${pParams}`);
+  const pBody = await pRes.json();
+  if (!pRes.ok) throw new Error("YouTube API error: " + ((pBody.error && pBody.error.message) || pRes.status));
+  const ids = (pBody.items || []).map((it) => it.contentDetails && it.contentDetails.videoId).filter(Boolean);
+
+  let videos = [];
+  if (ids.length) {
+    const vParams = new URLSearchParams({ part: "snippet,liveStreamingDetails,status", id: ids.join(","), key: env.YOUTUBE_API_KEY });
+    const vRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?${vParams}`);
+    const vBody = await vRes.json();
+    if (!vRes.ok) throw new Error("YouTube API error: " + ((vBody.error && vBody.error.message) || vRes.status));
+    videos = (vBody.items || [])
+      .filter((v) => !v.status || v.status.embeddable !== false)
+      .map((v) => ({
+        videoId: v.id,
+        title: v.snippet.title,
+        state: v.snippet.liveBroadcastContent, // "live" | "upcoming" | "none"
+        started: (v.liveStreamingDetails && v.liveStreamingDetails.actualStartTime) || "",
+        scheduled: (v.liveStreamingDetails && v.liveStreamingDetails.scheduledStartTime) || ""
+      }));
+  }
+
+  const isAudio = (v) => /\baudio\b/i.test(v.title);
+  const live = videos.filter((v) => v.state === "live")
+    .sort((a, b) => isAudio(a) - isAudio(b) || b.started.localeCompare(a.started));
+  const upcoming = videos.filter((v) => v.state === "upcoming" && !isAudio(v))
+    .sort((a, b) => a.scheduled.localeCompare(b.scheduled));
+
+  const result = {
+    videoId: live.length ? live[0].videoId : null,
+    title: live.length ? live[0].title : null,
+    upcoming: upcoming.length ? { videoId: upcoming[0].videoId, title: upcoming[0].title, scheduledStart: upcoming[0].scheduled } : null
+  };
+  await cache.put(cacheKey, new Response(JSON.stringify(result), {
+    headers: { "Content-Type": "application/json", "Cache-Control": `max-age=${YT_LIVE_CACHE_SECONDS}` }
+  }));
+  return result;
+}
+
 export default {
   async fetch(request, env) {
     const corsHeaders = {
@@ -880,6 +949,15 @@ export default {
     if (payload.action === "youtube_search") {
       try {
         return json(await searchYouTube(env, payload), 200);
+      } catch (err) {
+        return json({ error: String(err.message || err) }, err.status || 502);
+      }
+    }
+
+    // Public and read-only too: the video a channel is broadcasting live now.
+    if (payload.action === "youtube_live") {
+      try {
+        return json(await youtubeLive(env, payload), 200);
       } catch (err) {
         return json({ error: String(err.message || err) }, err.status || 502);
       }
