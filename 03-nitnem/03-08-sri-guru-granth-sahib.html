@@ -1799,6 +1799,9 @@
           filterResults();
           var pages = info.pages || {};
           nextPage = pages.page && pages.totalPages && pages.page < pages.totalPages ? pages.page + 1 : null;
+          // English meaning: BaniDB only finds the exact phrase, so "remove my
+          // pain" finds nothing although lines say "removes the pain".
+          if (page === 1 && !verses.length && lastSearch.searchtype === 3) return meaningSearch(token);
           if (page === 1 && !lastResults.length && lastSearch.queryWords && !lastSearch.loose &&
               lastSearch.match === 'together') {
             return lastSearch.queryWords.length >= 3 ? looseSearch(token) : aiSearch(token);
@@ -1817,6 +1820,64 @@
           $('gbSearchBtn').disabled = false;
           $('gbMoreBtn').disabled = false;
         });
+    }
+
+    // English meaning, when the exact phrase finds nothing: search the
+    // translations for the longest main word, then keep the lines whose
+    // meaning has every main word, in any order and any form ("remove"
+    // also matches "removes", "removed"; "pain" matches "pains").
+    var MEANING_STOP = ('a an the my me i you your yours our we us he him his she her it its they them their ' +
+      'is am are was were be been being of to in on at by for from with and or but not no do does did ' +
+      'this that these those so as all o oh').split(' ');
+    var MEANING_MAX_PAGES = 3;
+    function meaningStem(w) {
+      w = w.replace(/(ing|ed|es|s)$/, '');
+      if (w.length > 4) w = w.replace(/e$/, '');
+      return w;
+    }
+    function meaningSearch(token) {
+      var words = lastSearch.q.toLowerCase().split(/[^a-z']+/).filter(function (w) {
+        return w.length > 1 && MEANING_STOP.indexOf(w) < 0;
+      });
+      var stems = words.map(meaningStem).filter(function (w, i, a) { return w.length > 1 && a.indexOf(w) === i; });
+      var status = $('gbSearchStatus');
+      var finish = function (list, capped, key) {
+        if (token !== searchToken) return;
+        allResults = list;
+        filterResults();
+        nextPage = null;
+        renderResults(false);
+        $('gbMoreWrap').hidden = true;
+        status.textContent = switchNote + (lastResults.length
+          ? 'No line has the exact phrase "' + lastSearch.q + '", so here ' +
+            (lastResults.length === 1 ? 'is the line' : 'are the ' + lastResults.length + ' lines') +
+            ' whose meaning has ' + (words.length > 1 ? 'all of: ' + words.join(', ') + ' (in any order)' : 'the word "' + words[0] + '"') +
+            '. Tap a line to read the full Ang.' +
+            (capped ? ' "' + key + '" is a very common word, so only part of Sri Guru Granth Sahib Ji was checked; add another word to narrow it down.' : '')
+          : 'No line has all of these words in its English meaning. Try fewer or different words.');
+      };
+      if (!stems.length || (stems.length === 1 && words.length === 1 && words[0] === lastSearch.q.toLowerCase())) {
+        finish([], false, '');
+        return Promise.resolve();
+      }
+      var key = stems.slice().sort(function (a, b) { return b.length - a.length; })[0];
+      var res = stems.map(function (w) { return new RegExp('\\b' + w.replace(/'/g, "'?"), 'i'); });
+      var found = [];
+      function page(n) {
+        return fetchJson(API + '/search/' + encodeURIComponent(key) + '?source=G&searchtype=3&results=100&page=' + n)
+          .then(function (data) {
+            if (token !== searchToken) return;
+            (data.verses || []).forEach(function (v) {
+              var en = (v.translation && v.translation.en && v.translation.en.bdb) || '';
+              if (res.every(function (re) { return re.test(en); })) found.push(v);
+            });
+            var p = (data.resultsInfo || {}).pages || {};
+            if (p.totalPages && n < p.totalPages && n < MEANING_MAX_PAGES) return page(n + 1);
+            finish(found, !!(p.totalPages && p.totalPages > MEANING_MAX_PAGES), key);
+          });
+      }
+      status.textContent = 'Searching the meanings word by word...';
+      return page(1);
     }
 
     // "Any of the words": BaniDB only finds lines with all the typed words, so
