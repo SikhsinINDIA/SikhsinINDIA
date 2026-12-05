@@ -1,196 +1,64 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-03",
-  "dateDisplay": "3 December 2026",
-  "ang": 725,
-  "raagGurmukhi": "ਰਾਗੁ ਤਿਲੰਗ",
-  "raagEnglish": "Raag Tilang",
+  "date": "2026-12-05",
+  "dateDisplay": "5 December 2026",
+  "ang": 696,
+  "raagGurmukhi": "ਰਾਗੁ ਜੈਤਸਰੀ",
+  "raagEnglish": "Raag Jaithsree",
   "writerEnglish": "Guru Raam Daas Ji",
-  "titleGurmukhi": "ਤਿਲੰਗ ਮਹਲਾ ੪ ॥",
-  "titleEnglish": "Tilang, Fourth Mehla:",
-  "verseGurmukhi": "ਹਰਿ ਕੀਆ ਕਥਾ ਕਹਾਣੀਆ ਗੁਰਿ ਮੀਤਿ ਸੁਣਾਈਆ ॥",
-  "verseTranslation": "The Guru, my friend, has told me the stories and the sermon of the Lord.",
+  "titleGurmukhi": "ਜੈਤਸਰੀ ਮਹਲਾ ੪ ਘਰੁ ੧ ਚਉਪਦੇ",
+  "titleEnglish": "Jaitsree, Fourth Mehla, First House, Chau-Padhay:",
+  "verseGurmukhi": "ਮੇਰੈ ਹੀਅਰੈ ਰਤਨੁ ਨਾਮੁ ਹਰਿ ਬਸਿਆ ਗੁਰਿ ਹਾਥੁ ਧਰਿਓ ਮੇਰੈ ਮਾਥਾ ॥",
+  "verseTranslation": "The Jewel of the Lord's Name abides within my heart; the Guru has placed His hand on my forehead.",
   "verses": [
     {
-      "gurmukhi": "ਤਿਲੰਗ ਮਹਲਾ ੪ ॥",
-      "translation": "Tilang, Fourth Mehla:"
+      "gurmukhi": "ਜੈਤਸਰੀ ਮਹਲਾ ੪ ਘਰੁ ੧ ਚਉਪਦੇ",
+      "translation": "Jaitsree, Fourth Mehla, First House, Chau-Padhay:"
     },
     {
-      "gurmukhi": "ਹਰਿ ਕੀਆ ਕਥਾ ਕਹਾਣੀਆ ਗੁਰਿ ਮੀਤਿ ਸੁਣਾਈਆ ॥",
-      "translation": "The Guru, my friend, has told me the stories and the sermon of the Lord."
+      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
     },
     {
-      "gurmukhi": "ਬਲਿਹਾਰੀ ਗੁਰ ਆਪਣੇ ਗੁਰ ਕਉ ਬਲਿ ਜਾਈਆ ॥੧॥",
-      "translation": "I am a sacrifice to my Guru; to the Guru, I am a sacrifice. ||1||"
+      "gurmukhi": "ਮੇਰੈ ਹੀਅਰੈ ਰਤਨੁ ਨਾਮੁ ਹਰਿ ਬਸਿਆ ਗੁਰਿ ਹਾਥੁ ਧਰਿਓ ਮੇਰੈ ਮਾਥਾ ॥",
+      "translation": "The Jewel of the Lord's Name abides within my heart; the Guru has placed His hand on my forehead."
     },
     {
-      "gurmukhi": "ਆਇ ਮਿਲੁ ਗੁਰਸਿਖ ਆਇ ਮਿਲੁ ਤੂ ਮੇਰੇ ਗੁਰੂ ਕੇ ਪਿਆਰੇ ॥ ਰਹਾਉ ॥",
-      "translation": "Come, join with me, O Sikh of the Guru, come and join with me. You are my Guru's Beloved. ||Pause||"
+      "gurmukhi": "ਜਨਮ ਜਨਮ ਕੇ ਕਿਲਬਿਖ ਦੁਖ ਉਤਰੇ ਗੁਰਿ ਨਾਮੁ ਦੀਓ ਰਿਨੁ ਲਾਥਾ ॥੧॥",
+      "translation": "The sins and pains of countless incarnations have been cast out. The Guru has blessed me with the Naam, the Name of the Lord, and my debt has been paid off. ||1||"
     },
     {
-      "gurmukhi": "ਹਰਿ ਕੇ ਗੁਣ ਹਰਿ ਭਾਵਦੇ ਸੇ ਗੁਰੂ ਤੇ ਪਾਏ ॥",
-      "translation": "The Glorious Praises of the Lord are pleasing to the Lord; I have obtained them from the Guru."
+      "gurmukhi": "ਮੇਰੇ ਮਨ ਭਜੁ ਰਾਮ ਨਾਮੁ ਸਭਿ ਅਰਥਾ ॥",
+      "translation": "O my mind, vibrate the Lord's Name, and all your affairs shall be resolved."
     },
     {
-      "gurmukhi": "ਜਿਨ ਗੁਰ ਕਾ ਭਾਣਾ ਮੰਨਿਆ ਤਿਨ ਘੁਮਿ ਘੁਮਿ ਜਾਏ ॥੨॥",
-      "translation": "I am a sacrifice, a sacrifice to those who surrender to, and obey the Guru's Will. ||2||"
+      "gurmukhi": "ਗੁਰਿ ਪੂਰੈ ਹਰਿ ਨਾਮੁ ਦ੍ਰਿੜਾਇਆ ਬਿਨੁ ਨਾਵੈ ਜੀਵਨੁ ਬਿਰਥਾ ॥ ਰਹਾਉ ॥",
+      "translation": "The Perfect Guru has implanted the Lord's Name within me; without the Name, life is useless. ||Pause||"
     },
     {
-      "gurmukhi": "ਜਿਨ ਸਤਿਗੁਰੁ ਪਿਆਰਾ ਦੇਖਿਆ ਤਿਨ ਕਉ ਹਉ ਵਾਰੀ ॥",
-      "translation": "I am dedicated and devoted to those who gaze upon the Beloved True Guru."
+      "gurmukhi": "ਬਿਨੁ ਗੁਰ ਮੂੜ ਭਏ ਹੈ ਮਨਮੁਖ ਤੇ ਮੋਹ ਮਾਇਆ ਨਿਤ ਫਾਥਾ ॥",
+      "translation": "Without the Guru, the self-willed manmukhs are foolish and ignorant; they are forever entangled in emotional attachment to Maya."
     },
     {
-      "gurmukhi": "ਜਿਨ ਗੁਰ ਕੀ ਕੀਤੀ ਚਾਕਰੀ ਤਿਨ ਸਦ ਬਲਿਹਾਰੀ ॥੩॥",
-      "translation": "I am forever a sacrifice to those who perform service for the Guru. ||3||"
+      "gurmukhi": "ਤਿਨ ਸਾਧੂ ਚਰਣ ਨ ਸੇਵੇ ਕਬਹੂ ਤਿਨ ਸਭੁ ਜਨਮੁ ਅਕਾਥਾ ॥੨॥",
+      "translation": "They never serve the feet of the Holy; their lives are totally useless. ||2||"
     },
     {
-      "gurmukhi": "ਹਰਿ ਹਰਿ ਤੇਰਾ ਨਾਮੁ ਹੈ ਦੁਖ ਮੇਟਣਹਾਰਾ ॥",
-      "translation": "Your Name, O Lord, Har, Har, is the Destroyer of sorrow."
+      "gurmukhi": "ਜਿਨ ਸਾਧੂ ਚਰਣ ਸਾਧ ਪਗ ਸੇਵੇ ਤਿਨ ਸਫਲਿਓ ਜਨਮੁ ਸਨਾਥਾ ॥",
+      "translation": "Those who serve at the feet of the Holy, the feet of the Holy, their lives are made fruitful, and they belong to the Lord."
     },
     {
-      "gurmukhi": "ਗੁਰ ਸੇਵਾ ਤੇ ਪਾਈਐ ਗੁਰਮੁਖਿ ਨਿਸਤਾਰਾ ॥੪॥",
-      "translation": "Serving the Guru, it is obtained, and as Gurmukh, one is emancipated. ||4||"
+      "gurmukhi": "ਮੋ ਕਉ ਕੀਜੈ ਦਾਸੁ ਦਾਸ ਦਾਸਨ ਕੋ ਹਰਿ ਦਇਆ ਧਾਰਿ ਜਗੰਨਾਥਾ ॥੩॥",
+      "translation": "Make me the slave of the slave of the slaves of the Lord; bless me with Your Mercy, O Lord of the Universe. ||3||"
     },
     {
-      "gurmukhi": "ਜੋ ਹਰਿ ਨਾਮੁ ਧਿਆਇਦੇ ਤੇ ਜਨ ਪਰਵਾਨਾ ॥",
-      "translation": "Those humble beings who meditate on the Lord's Name, are celebrated and acclaimed."
+      "gurmukhi": "ਹਮ ਅੰਧੁਲੇ ਗਿਆਨਹੀਨ ਅਗਿਆਨੀ ਕਿਉ ਚਾਲਹ ਮਾਰਗਿ ਪੰਥਾ ॥",
+      "translation": "I am blind, ignorant and totally without wisdom; how can I walk on the Path?"
     },
     {
-      "gurmukhi": "ਤਿਨ ਵਿਟਹੁ ਨਾਨਕੁ ਵਾਰਿਆ ਸਦਾ ਸਦਾ ਕੁਰਬਾਨਾ ॥੫॥",
-      "translation": "Nanak is a sacrifice to them, forever and ever a devoted sacrifice. ||5||"
-    },
-    {
-      "gurmukhi": "ਸਾ ਹਰਿ ਤੇਰੀ ਉਸਤਤਿ ਹੈ ਜੋ ਹਰਿ ਪ੍ਰਭ ਭਾਵੈ ॥",
-      "translation": "O Lord, that alone is Praise to You, which is pleasing to Your Will, O Lord God."
-    },
-    {
-      "gurmukhi": "ਜੋ ਗੁਰਮੁਖਿ ਪਿਆਰਾ ਸੇਵਦੇ ਤਿਨ ਹਰਿ ਫਲੁ ਪਾਵੈ ॥੬॥",
-      "translation": "Those Gurmukhs, who serve their Beloved Lord, obtain Him as their reward. ||6||"
-    },
-    {
-      "gurmukhi": "ਜਿਨਾ ਹਰਿ ਸੇਤੀ ਪਿਰਹੜੀ ਤਿਨਾ ਜੀਅ ਪ੍ਰਭ ਨਾਲੇ ॥",
-      "translation": "Those who cherish love for the Lord, their souls are always with God."
-    },
-    {
-      "gurmukhi": "ਓਇ ਜਪਿ ਜਪਿ ਪਿਆਰਾ ਜੀਵਦੇ ਹਰਿ ਨਾਮੁ ਸਮਾਲੇ ॥੭॥",
-      "translation": "Chanting and meditating on their Beloved, they live in, and gather in, the Lord's Name. ||7||"
-    },
-    {
-      "gurmukhi": "ਜਿਨ ਗੁਰਮੁਖਿ ਪਿਆਰਾ ਸੇਵਿਆ ਤਿਨ ਕਉ ਘੁਮਿ ਜਾਇਆ ॥",
-      "translation": "I am a sacrifice to those Gurmukhs who serve their Beloved Lord."
-    },
-    {
-      "gurmukhi": "ਓਇ ਆਪਿ ਛੁਟੇ ਪਰਵਾਰ ਸਿਉ ਸਭੁ ਜਗਤੁ ਛਡਾਇਆ ॥੮॥",
-      "translation": "They themselves are saved, along with their families, and through them, all the world is saved. ||8||"
-    },
-    {
-      "gurmukhi": "ਗੁਰਿ ਪਿਆਰੈ ਹਰਿ ਸੇਵਿਆ ਗੁਰੁ ਧੰਨੁ ਗੁਰੁ ਧੰਨੋ ॥",
-      "translation": "My Beloved Guru serves the Lord. Blessed is the Guru, Blessed is the Guru."
-    },
-    {
-      "gurmukhi": "ਗੁਰਿ ਹਰਿ ਮਾਰਗੁ ਦਸਿਆ ਗੁਰ ਪੁੰਨੁ ਵਡ ਪੁੰਨੋ ॥੯॥",
-      "translation": "The Guru has shown me the Lord's Path; the Guru has done the greatest good deed. ||9||"
-    },
-    {
-      "gurmukhi": "ਜੋ ਗੁਰਸਿਖ ਗੁਰੁ ਸੇਵਦੇ ਸੇ ਪੁੰਨ ਪਰਾਣੀ ॥",
-      "translation": "Those Sikhs of the Guru, who serve the Guru, are the most blessed beings."
-    },
-    {
-      "gurmukhi": "ਜਨੁ ਨਾਨਕੁ ਤਿਨ ਕਉ ਵਾਰਿਆ ਸਦਾ ਸਦਾ ਕੁਰਬਾਣੀ ॥੧੦॥",
-      "translation": "Servant Nanak is a sacrifice to them; He is forever and ever a sacrifice. ||10||"
-    },
-    {
-      "gurmukhi": "ਗੁਰਮੁਖਿ ਸਖੀ ਸਹੇਲੀਆ ਸੇ ਆਪਿ ਹਰਿ ਭਾਈਆ ॥",
-      "translation": "The Lord Himself is pleased with the Gurmukhs, the fellowship of the companions."
-    },
-    {
-      "gurmukhi": "ਹਰਿ ਦਰਗਹ ਪੈਨਾਈਆ ਹਰਿ ਆਪਿ ਗਲਿ ਲਾਈਆ ॥੧੧॥",
-      "translation": "In the Lord's Court, they are given robes of honor, and the Lord Himself hugs them close in His embrace. ||11||"
-    },
-    {
-      "gurmukhi": "ਜੋ ਗੁਰਮੁਖਿ ਨਾਮੁ ਧਿਆਇਦੇ ਤਿਨ ਦਰਸਨੁ ਦੀਜੈ ॥",
-      "translation": "Please bless me with the Blessed Vision of the Darshan of those Gurmukhs, who meditate on the Naam, the Name of the Lord."
-    },
-    {
-      "gurmukhi": "ਹਮ ਤਿਨ ਕੇ ਚਰਣ ਪਖਾਲਦੇ ਧੂੜਿ ਘੋਲਿ ਘੋਲਿ ਪੀਜੈ ॥੧੨॥",
-      "translation": "I wash their feet, and drink in the dust of their feet, dissolved in the wash water. ||12||"
-    },
-    {
-      "gurmukhi": "ਪਾਨ ਸੁਪਾਰੀ ਖਾਤੀਆ ਮੁਖਿ ਬੀੜੀਆ ਲਾਈਆ ॥",
-      "translation": "Those who eat betel nuts and betel leaf and smoke intoxicants,"
-    },
-    {
-      "gurmukhi": "ਹਰਿ ਹਰਿ ਕਦੇ ਨ ਚੇਤਿਓ ਜਮਿ ਪਕੜਿ ਚਲਾਈਆ ॥੧੩॥",
-      "translation": "but do not contemplate the Lord, Har, Har - the Messenger of Death will seize them and take them away. ||13||"
-    },
-    {
-      "gurmukhi": "ਜਿਨ ਹਰਿ ਨਾਮਾ ਹਰਿ ਚੇਤਿਆ ਹਿਰਦੈ ਉਰਿ ਧਾਰੇ ॥ ਤਿਨ ਜਮੁ ਨੇੜਿ ਨ ਆਵਈ ਗੁਰਸਿਖ ਗੁਰ ਪਿਆਰੇ ॥੧੪॥",
-      "translation": "The Messenger of Death does not even approach those who contemplate the Name of the Lord, Har, Har, and keep Him enshrined in their hearts. The Guru's Sikhs are the Guru's Beloveds. ||14||"
-    },
-    {
-      "gurmukhi": "ਹਰਿ ਕਾ ਨਾਮੁ ਨਿਧਾਨੁ ਹੈ ਕੋਈ ਗੁਰਮੁਖਿ ਜਾਣੈ ॥",
-      "translation": "The Name of the Lord is a treasure, known only to the few Gurmukhs."
-    },
-    {
-      "gurmukhi": "ਨਾਨਕ ਜਿਨ ਸਤਿਗੁਰੁ ਭੇਟਿਆ ਰੰਗਿ ਰਲੀਆ ਮਾਣੈ ॥੧੫॥",
-      "translation": "O Nanak, those who meet with the True Guru, enjoy peace and pleasure. ||15||"
-    },
-    {
-      "gurmukhi": "ਸਤਿਗੁਰੁ ਦਾਤਾ ਆਖੀਐ ਤੁਸਿ ਕਰੇ ਪਸਾਓ ॥",
-      "translation": "The True Guru is called the Giver; in His Mercy, He grants His Grace."
-    },
-    {
-      "gurmukhi": "ਹਉ ਗੁਰ ਵਿਟਹੁ ਸਦ ਵਾਰਿਆ ਜਿਨਿ ਦਿਤੜਾ ਨਾਓ ॥੧੬॥",
-      "translation": "I am forever a sacrifice to the Guru, who has blessed me with the Lord's Name. ||16||"
-    },
-    {
-      "gurmukhi": "ਸੋ ਧੰਨੁ ਗੁਰੂ ਸਾਬਾਸਿ ਹੈ ਹਰਿ ਦੇਇ ਸਨੇਹਾ ॥",
-      "translation": "Blessed, very blessed is the Guru, who brings the Lord's message."
-    },
-    {
-      "gurmukhi": "ਹਉ ਵੇਖਿ ਵੇਖਿ ਗੁਰੂ ਵਿਗਸਿਆ ਗੁਰ ਸਤਿਗੁਰ ਦੇਹਾ ॥੧੭॥",
-      "translation": "I gaze upon the Guru, the Guru, the True Guru embodied, and I blossom forth in bliss. ||17||"
-    },
-    {
-      "gurmukhi": "ਗੁਰ ਰਸਨਾ ਅੰਮ੍ਰਿਤੁ ਬੋਲਦੀ ਹਰਿ ਨਾਮਿ ਸੁਹਾਵੀ ॥",
-      "translation": "The Guru's tongue recites Words of Ambrosial Nectar; He is adorned with the Lord's Name."
-    },
-    {
-      "gurmukhi": "ਜਿਨ ਸੁਣਿ ਸਿਖਾ ਗੁਰੁ ਮੰਨਿਆ ਤਿਨਾ ਭੁਖ ਸਭ ਜਾਵੀ ॥੧੮॥",
-      "translation": "Those Sikhs who hear and obey the Guru - all their desires depart. ||18||"
-    },
-    {
-      "gurmukhi": "ਹਰਿ ਕਾ ਮਾਰਗੁ ਆਖੀਐ ਕਹੁ ਕਿਤੁ ਬਿਧਿ ਜਾਈਐ ॥",
-      "translation": "Some speak of the Lord's Path; tell me, how can I walk on it?"
-    },
-    {
-      "gurmukhi": "ਹਰਿ ਹਰਿ ਤੇਰਾ ਨਾਮੁ ਹੈ ਹਰਿ ਖਰਚੁ ਲੈ ਜਾਈਐ ॥੧੯॥",
-      "translation": "O Lord, Har, Har, Your Name is my supplies; I will take it with me and set out. ||19||"
-    },
-    {
-      "gurmukhi": "ਜਿਨ ਗੁਰਮੁਖਿ ਹਰਿ ਆਰਾਧਿਆ ਸੇ ਸਾਹ ਵਡ ਦਾਣੇ ॥",
-      "translation": "Those Gurmukhs who worship and adore the Lord, are wealthy and very wise."
-    },
-    {
-      "gurmukhi": "ਹਉ ਸਤਿਗੁਰ ਕਉ ਸਦ ਵਾਰਿਆ ਗੁਰ ਬਚਨਿ ਸਮਾਣੇ ॥੨੦॥",
-      "translation": "I am forever a sacrifice to the True Guru; I am absorbed in the Words of the Guru's Teachings. ||20||"
-    },
-    {
-      "gurmukhi": "ਤੂ ਠਾਕੁਰੁ ਤੂ ਸਾਹਿਬੋ ਤੂਹੈ ਮੇਰਾ ਮੀਰਾ ॥",
-      "translation": "You are the Master, my Lord and Master; You are my Ruler and King."
-    },
-    {
-      "gurmukhi": "ਤੁਧੁ ਭਾਵੈ ਤੇਰੀ ਬੰਦਗੀ ਤੂ ਗੁਣੀ ਗਹੀਰਾ ॥੨੧॥",
-      "translation": "If it is pleasing to Your Will, then I worship and serve You; You are the treasure of virtue. ||21||"
-    },
-    {
-      "gurmukhi": "ਆਪੇ ਹਰਿ ਇਕ ਰੰਗੁ ਹੈ ਆਪੇ ਬਹੁ ਰੰਗੀ ॥",
-      "translation": "The Lord Himself is absolute; He is The One and Only; but He Himself is also manifested in many forms."
-    },
-    {
-      "gurmukhi": "ਜੋ ਤਿਸੁ ਭਾਵੈ ਨਾਨਕਾ ਸਾਈ ਗਲ ਚੰਗੀ ॥੨੨॥੨॥",
-      "translation": "Whatever pleases Him, O Nanak, that alone is good. ||22||2||"
+      "gurmukhi": "ਹਮ ਅੰਧੁਲੇ ਕਉ ਗੁਰ ਅੰਚਲੁ ਦੀਜੈ ਜਨ ਨਾਨਕ ਚਲਹ ਮਿਲੰਥਾ ॥੪॥੧॥",
+      "translation": "I am blind - O Guru, please let me grasp the hem of Your robe, so that servant Nanak may walk in harmony with You. ||4||1||"
     }
   ],
-  "updated": "2026-12-04T02:13:22.557Z"
+  "updated": "2026-12-05T09:24:22.683Z"
 };
