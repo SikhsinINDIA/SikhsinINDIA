@@ -540,7 +540,7 @@
         <div class="video-grid">
           <a href="https://www.youtube.com/watch?v=4j-1cPuXM3k" target="_blank" class="video-btn">ਸਿੱਖ - ਨਵਾਂ ਸਾਲ</a>
           <a href="https://www.youtube.com/watch?v=oTm65RkVK4Q" target="_blank" class="video-btn">ਭਗਤੀ ਦਾ ਬਸੰਤ</a>
-          <a href="https://www.youtube.com/watch?v=ARVgtmSTpbclist=PLbVwxLQ_4aI-NQlU1GdtLAQpxKVBRZ735" target="_blank" class="video-btn">ਚੱਕ ਦੇ ਫੱਟੇ, ਨਾਪ ਦੇ ਕਿੱਲੀ</a>
+          <a href="https://www.youtube.com/watch?v=ARVgtmSTpbc&amp;list=PLbVwxLQ_4aI-NQlU1GdtLAQpxKVBRZ735" target="_blank" class="video-btn">ਚੱਕ ਦੇ ਫੱਟੇ, ਨਾਪ ਦੇ ਕਿੱਲੀ</a>
         </div>
       </section>
 
@@ -598,6 +598,71 @@
 <!-- seo:world --><style>@media (max-width:600px){.siw-world{font-size:12px!important;padding:6px 10px!important}}</style><a class="siw-world" href="https://sikhsinworld.com/" title="Sikhs in World: ਦੁਨੀਆ ਭਰ ਦੇ ਸਿੱਖ ਭਾਈਚਾਰੇ" style="position:fixed;right:10px;top:52px;z-index:9990;background:#F7941D;color:#0d1b3e;border:2px solid #ffffff;border-radius:999px;padding:8px 14px;font:bold 14px/1.2 Arial,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);">&#127757; Sikhs in World</a><!-- /seo:world -->
 <!-- seo:push --><script type="module" src="/js/push.js?v=3"></script><!-- /seo:push -->
 
+<!-- video-popup: plays each video on this page in a pop-up player instead of sending visitors to YouTube -->
+<style>
+  .vp-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,10,25,.88)}
+  .vp-overlay.open{display:flex}
+  .vp-box{position:relative;width:min(960px,100%);background:#0d1b3e;border:3px solid #F7941D;border-radius:12px;padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .vp-box.vp-short{width:min(380px,100%)}
+  .vp-title{color:#fff;font:700 16px/1.3 Arial,sans-serif;margin:2px 44px 10px 2px}
+  .vp-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+  .vp-short .vp-frame{aspect-ratio:9/16;max-height:78vh}
+  .vp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vp-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:2px solid #F7941D;background:#fff;color:#0d1b3e;font:700 20px/1 Arial,sans-serif;cursor:pointer}
+  .vp-close:hover{background:#F7941D}
+  body.vp-lock{overflow:hidden}
+</style>
+<div class="vp-overlay" id="vpOverlay" role="dialog" aria-modal="true" aria-labelledby="vpTitle">
+  <div class="vp-box" id="vpBox">
+    <button type="button" class="vp-close" id="vpClose" aria-label="ਵੀਡੀਓ ਬੰਦ ਕਰੋ">&times;</button>
+    <div class="vp-title" id="vpTitle"></div>
+    <div class="vp-frame" id="vpFrame"></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var overlay = document.getElementById('vpOverlay');
+    var box = document.getElementById('vpBox');
+    var frame = document.getElementById('vpFrame');
+    var title = document.getElementById('vpTitle');
+    var lastBtn = null;
+    function videoId(url) {
+      var m = String(url).match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+    function open(btn) {
+      var id = videoId(btn.href);
+      if (!id) return false;
+      lastBtn = btn;
+      box.classList.toggle('vp-short', /\/shorts\//.test(btn.href));
+      title.textContent = btn.textContent.trim();
+      frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+        '?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="' + title.textContent.replace(/"/g, '&quot;') +
+        '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      overlay.classList.add('open');
+      document.body.classList.add('vp-lock');
+      document.getElementById('vpClose').focus();
+      return true;
+    }
+    function close() {
+      overlay.classList.remove('open');
+      document.body.classList.remove('vp-lock');
+      frame.innerHTML = '';
+      if (lastBtn) lastBtn.focus();
+    }
+    document.querySelectorAll('a.video-btn').forEach(function (btn) {
+      btn.removeAttribute('target');
+      btn.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (open(btn)) e.preventDefault();
+      });
+    });
+    document.getElementById('vpClose').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+  })();
+</script>
+<!-- /video-popup -->
 </body>
 
 
