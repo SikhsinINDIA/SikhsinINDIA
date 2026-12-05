@@ -103,22 +103,30 @@ export function computePosition(session, videoSequence, playbackSpeed) {
     const measured = durations[t.key];
     return measured && measured > 0 ? measured : DEFAULT_TRACK_DURATION_SECONDS;
   });
+  // A track may carry its own `speed` (e.g. a family's own recorded Ardas,
+  // which must play at normal 1x rather than the Path's PLAYBACK_SPEED), so
+  // the walk below runs in REAL (wall-clock) seconds: each track occupies
+  // durationSeconds / its speed of real time, and the offset inside the
+  // track is converted back to content seconds with that same speed.
+  const trackSpeeds = seq.map((t) => (t.speed && t.speed > 0 ? t.speed : speed));
+  const wallSeconds = trackSeconds.map((sec, i) => sec / trackSpeeds[i]);
   const loopTotalSeconds = trackSeconds.reduce((a, b) => a + b, 0);
+  const loopWallSeconds = wallSeconds.reduce((a, b) => a + b, 0);
 
-  // Content-seconds actually consumed, given real elapsed time at this speed —
-  // this (not raw elapsedMs) is what determines the track/offset to show.
-  const contentSeconds = (elapsedMs / 1000) * speed;
+  const elapsedSeconds = elapsedMs / 1000;
+  const contentSeconds = elapsedSeconds * speed;
 
-  let remaining = contentSeconds % loopTotalSeconds;
-  const loopNumber = Math.floor(contentSeconds / loopTotalSeconds);
+  let remaining = elapsedSeconds % loopWallSeconds;
+  const loopNumber = Math.floor(elapsedSeconds / loopWallSeconds);
 
   for (let i = 0; i < seq.length; i++) {
-    if (remaining < trackSeconds[i]) {
+    if (remaining < wallSeconds[i]) {
       return {
         phase: "live",
         trackIndex: i,
         track: seq[i],
-        offsetSeconds: remaining,
+        trackSpeed: trackSpeeds[i],
+        offsetSeconds: remaining * trackSpeeds[i],
         loopNumber,
         startMs,
         durationMs,
@@ -127,7 +135,7 @@ export function computePosition(session, videoSequence, playbackSpeed) {
         loopTotalSeconds
       };
     }
-    remaining -= trackSeconds[i];
+    remaining -= wallSeconds[i];
   }
 
   const lastIndex = seq.length - 1;
@@ -135,6 +143,7 @@ export function computePosition(session, videoSequence, playbackSpeed) {
     phase: "live",
     trackIndex: lastIndex,
     track: seq[lastIndex],
+    trackSpeed: trackSpeeds[lastIndex],
     offsetSeconds: 0,
     loopNumber,
     startMs,
@@ -220,7 +229,9 @@ export class AkhandPathSync {
       this.currentTrackIndex = pos.trackIndex;
       this.onTrackChange(pos);
       if (this.player && typeof this.player.loadVideoById === "function") {
-        this.player.loadVideoById({ videoId: pos.track.youtubeId, startSeconds: Math.floor(pos.offsetSeconds) });
+        // `track` rides along so a wrapper player can play a non-YouTube
+        // (MP4) track itself; the real YouTube player ignores the extra key.
+        this.player.loadVideoById({ videoId: pos.track.youtubeId, startSeconds: Math.floor(pos.offsetSeconds), track: pos.track });
       }
       return;
     }

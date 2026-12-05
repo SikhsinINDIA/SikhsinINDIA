@@ -87,12 +87,17 @@ function withinReminderWindow(targetTime, now) {
   return diff > TARGET_LEAD_MS - WINDOW_MS && diff <= TARGET_LEAD_MS + WINDOW_MS;
 }
 
-function formatFullDateTime(d) {
-  return d.toLocaleString('en-US', {
-    timeZone: 'Asia/Kolkata',
-    weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
-    hour: '2-digit', minute: '2-digit'
-  }) + ' IST';
+function formatFullDateTime(d, otherTimeZone) {
+  const opts = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+  const ist = d.toLocaleString('en-US', { ...opts, timeZone: 'Asia/Kolkata' }) + ' IST';
+  // The requester's own zone (saved by the request form) is added for
+  // sponsors abroad, e.g. "... IST (Mon, Dec 7, 2026, 07:57 AM EST)".
+  if (!otherTimeZone || otherTimeZone === 'Asia/Kolkata' || otherTimeZone === 'Asia/Calcutta') return ist;
+  try {
+    return `${ist} (${d.toLocaleString('en-US', { ...opts, timeZone: otherTimeZone, timeZoneName: 'short' })})`;
+  } catch (err) {
+    return ist;
+  }
 }
 
 async function sendEmail(to, subject, text) {
@@ -146,7 +151,7 @@ Waheguru ji ka Khalsa, Waheguru ji ki Fateh!
 
 This is a reminder that the Akhand Path Sahib Ji dedicated to ${session.name || ''}${session.purpose ? ' on occasion of ' + session.purpose : ''}, sponsored by ${session.sponsor || ''}, ${k.happens} in about 1 hour:
 
-${k.label}: ${formatFullDateTime(eventTime)}
+${k.label}: ${formatFullDateTime(eventTime, session.requester_timezone)}
 
 Session Link: ${link}
 ${kind === 'madh' ? `Watch Ang 705: ${MADH_VIDEO_LINK}
@@ -158,8 +163,8 @@ Email: ${ADMIN_EMAIL}`;
   const waTemplate = k.template;
   // akhand_path_reminder_madh has one more variable, {{5}}, the Ang 705 video link.
   const waParams = kind === 'madh'
-    ? [session.name || '', session.purpose || '', formatFullDateTime(eventTime), link, MADH_VIDEO_LINK, 'Sikhs In India']
-    : [session.name || '', session.purpose || '', formatFullDateTime(eventTime), link, 'Sikhs In India'];
+    ? [session.name || '', session.purpose || '', formatFullDateTime(eventTime, session.requester_timezone), link, MADH_VIDEO_LINK, 'Sikhs In India']
+    : [session.name || '', session.purpose || '', formatFullDateTime(eventTime, session.requester_timezone), link, 'Sikhs In India'];
 
   console.log(`Sending ${kind} reminder for session ${sessionId} (${session.name || 'untitled'})`);
 

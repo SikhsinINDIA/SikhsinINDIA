@@ -485,11 +485,20 @@
     };
 
     /* ---------------- EMAIL HELPERS (Cloudflare Worker -> Resend) ---------------- */
-    function formatFullDateTime(d) {
-      return d.toLocaleString(undefined, {
-        weekday: "short", year: "numeric", month: "short", day: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      });
+    function formatFullDateTime(d, otherTimeZone) {
+      /* Always IST, labelled, so a sponsor or invitee abroad never mistakes
+         the admin's local clock for their own; when the requester's own
+         time zone is known (requester_timezone, saved by the request form)
+         and differs, their local time is added after it. */
+      const opts = { weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" };
+      const ist = d.toLocaleString("en-IN", { ...opts, timeZone: "Asia/Kolkata" }) + " IST";
+      if (!otherTimeZone || otherTimeZone === "Asia/Kolkata" || otherTimeZone === "Asia/Calcutta") return ist;
+      try {
+        const local = d.toLocaleString("en-US", { ...opts, timeZone: otherTimeZone, timeZoneName: "short" });
+        return `${ist} (${local})`;
+      } catch (err) {
+        return ist;
+      }
     }
 
     function sessionLinkFor(sessionId) {
@@ -549,9 +558,9 @@ Path in the name of: ${session.name || ""} on occasion of ${session.purpose || "
 
 Email: ${session.email || ""} ; Mobile: ${session.mobie || ""}
 
-Aaramb / Start Date and Time: ${formatFullDateTime(start)}
+Aaramb / Start Date and Time: ${formatFullDateTime(start, session.requester_timezone)}
 
-Samapti / Planned Completion Date and Time: ${formatFullDateTime(samapti)}
+Samapti / Planned Completion Date and Time: ${formatFullDateTime(samapti, session.requester_timezone)}
 
 Invitees:
 ${buildInviteeLines(session)}
@@ -815,8 +824,8 @@ Email: ${ADMIN_EMAIL}`;
         session.sponsor || "",
         session.name || "",
         session.purpose || "",
-        formatFullDateTime(start),
-        formatFullDateTime(samapti),
+        formatFullDateTime(start, session.requester_timezone),
+        formatFullDateTime(samapti, session.requester_timezone),
         sessionLinkFor(sessionId)
       ];
       await sendWhatsAppTemplate(session.mobie, WHATSAPP_APPROVAL_TEMPLATE, params);
@@ -985,8 +994,8 @@ Email: ${ADMIN_EMAIL}`;
         invitee.gname || invitee.name || "",
         s.name || "",
         s.purpose || "",
-        formatFullDateTime(start),
-        formatFullDateTime(samapti),
+        formatFullDateTime(start, s.requester_timezone),
+        formatFullDateTime(samapti, s.requester_timezone),
         sessionLinkFor(activeSessionId)
       ];
       await sendWhatsAppTemplate(invitee.phone, WHATSAPP_INVITE_TEMPLATE, params);
@@ -1017,8 +1026,8 @@ Email: ${ADMIN_EMAIL}`;
           inv.gname || inv.name || "",
           session.name || "",
           session.purpose || "",
-          formatFullDateTime(start),
-          formatFullDateTime(samapti),
+          formatFullDateTime(start, session.requester_timezone),
+          formatFullDateTime(samapti, session.requester_timezone),
           link
         ];
         try {

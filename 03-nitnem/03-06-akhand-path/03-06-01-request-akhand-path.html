@@ -304,11 +304,24 @@
     // Best-effort notification to the admin that a request is waiting —
     // failure here must never block the sponsor's own confirmation, since
     // their request is already saved in Firestore regardless.
-    function formatFullDateTime(d) {
-      return d.toLocaleString(undefined, {
-        weekday: "short", year: "numeric", month: "short", day: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      });
+    function formatFullDateTime(d, otherTimeZone) {
+      /* Always IST, labelled, so a sponsor or invitee abroad never mistakes
+         the admin's local clock for their own; when the requester's own
+         time zone is known (requester_timezone, saved by the request form)
+         and differs, their local time is added after it. */
+      const opts = { weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" };
+      const ist = d.toLocaleString("en-IN", { ...opts, timeZone: "Asia/Kolkata" }) + " IST";
+      if (!otherTimeZone || otherTimeZone === "Asia/Kolkata" || otherTimeZone === "Asia/Calcutta") return ist;
+      try {
+        const local = d.toLocaleString("en-US", { ...opts, timeZone: otherTimeZone, timeZoneName: "short" });
+        return `${ist} (${local})`;
+      } catch (err) {
+        return ist;
+      }
+    }
+
+    function requesterTimeZone() {
+      try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (err) { return ""; }
     }
 
     // Reads the 10-row invitee table into the same "Name; Greeting Name;
@@ -352,9 +365,9 @@ Path in the name of: ${data.name} on occasion of ${data.purpose}, sponsored by: 
 
 Email: ${data.email} ; Mobile: ${data.mobie}
 
-Aaramb / Start Date and Time: ${formatFullDateTime(data.startAt)}
+Aaramb / Start Date and Time: ${formatFullDateTime(data.startAt, requesterTimeZone())}
 
-Samapti / Planned Completion Date and Time: ${formatFullDateTime(samapti)}
+Samapti / Planned Completion Date and Time: ${formatFullDateTime(samapti, requesterTimeZone())}
 
 Invitees:
 ${buildInviteeLines(data.inviteeEmails)}
@@ -400,8 +413,8 @@ ${data.sponsor}`;
         data.name,
         data.purpose,
         data.countryCity || "Not specified",
-        formatFullDateTime(data.startAt),
-        formatFullDateTime(samapti),
+        formatFullDateTime(data.startAt, requesterTimeZone()),
+        formatFullDateTime(samapti, requesterTimeZone()),
         buildInviteeSummary(data.inviteeEmails),
         data.message || "None",
         adminLink
@@ -545,6 +558,7 @@ ${data.sponsor}`;
           consent: true,
           duration_hours: durationHours,
           start_at: Timestamp.fromDate(startAt),
+          requester_timezone: requesterTimeZone(),
           durations: {},
           status: "pending_approval",
           requested_at: serverTimestamp()

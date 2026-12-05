@@ -134,6 +134,10 @@
 
       <div class="video-container" id="videoContainer">
         <div id="youtube-player"></div>
+        <!-- Plays a program's own closing Ardas (an MP4 on this site, not
+             YouTube) — see CLOSING_ARDAS_OVERRIDES. Hidden otherwise. -->
+        <video id="ardasVideo" hidden playsinline controls preload="none"
+          style="width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block;"></video>
         <div id="videoFallback" class="video-fallback" hidden>
           ⚠️ The video player could not load. This is usually caused by an ad blocker, browser extension, or
           network/firewall blocking YouTube — please check those, or try a different browser/network, then reload
@@ -319,6 +323,31 @@
                  { key: "video85", title: "Video 85", youtubeId: "XY9FDII1K4Q", durationSeconds: 30 }, 
     ];
 //Duration: 54.33 to 54:47
+
+    /* Per-program closing Ardas. Keyed by the program's Firestore doc id
+       (its akhand_path_id). For a listed program the standard closing
+       Ardas tracks (from `replaceFrom` onwards) are swapped for the family's
+       own recorded Ardas, an MP4 kept in ./media/ and played at normal 1x
+       speed (the Path itself stays at PLAYBACK_SPEED). After adding an entry,
+       set that program's duration_hours to
+       (Path content before replaceFrom ÷ PLAYBACK_SPEED + durationSeconds) ÷ 3600
+       so the Samapti lands right after this Ardas ends. */
+    const CLOSING_ARDAS_OVERRIDES = {
+      // #17 Blessings for Amaey (sponsor Poorvi), Dec 2026. Ardas 1 + Poorvi's
+      // own Ardas for Amaey + Ardas 3, replacing Videos 83-85.
+      // Videos 1-82 = 293,755s ÷ 1.5 + 340.1s = 54.4935h → duration_hours 54.5.
+      "17": {
+        replaceFrom: "video83",
+        track: { key: "ardas_amaey", title: "Ardas for Amaey from Poorvi", mp4: "media/ardas-for-amaey.mp4", durationSeconds: 340.1, speed: 1 }
+      }
+    };
+
+    function sequenceForSession(id) {
+      const o = id != null ? CLOSING_ARDAS_OVERRIDES[String(id)] : null;
+      if (!o) return VIDEO_SEQUENCE;
+      const cut = VIDEO_SEQUENCE.findIndex((t) => t.key === o.replaceFrom);
+      return [...(cut >= 0 ? VIDEO_SEQUENCE.slice(0, cut) : VIDEO_SEQUENCE), o.track];
+    }
     const params = new URLSearchParams(window.location.search);
     let sessionId = params.get("session");
 
@@ -671,6 +700,7 @@ function isUserInvited(sessionData, user) {
       if (hideVideo && ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === "function") {
         try { ytPlayer.pauseVideo(); } catch (err) { /* ignore */ }
       }
+      if (hideVideo && !ardasVideoEl.paused) ardasVideoEl.pause();
 
       if (pos.phase === "missing") {
         statusBar.textContent = "No Akhand Path session found.";
@@ -714,7 +744,7 @@ function isUserInvited(sessionData, user) {
 
     function tickStatus() {
       if (!latestSession) return;
-      const pos = computePosition(latestSession, VIDEO_SEQUENCE, PLAYBACK_SPEED);
+      const pos = computePosition(latestSession, sequenceForSession(sessionId), PLAYBACK_SPEED);
       renderStatus(pos);
       markEndedIfComplete(sessionId, latestSession, pos.phase); // fire-and-forget self-heal, see firebase.js
     }
@@ -750,8 +780,11 @@ function isUserInvited(sessionData, user) {
       // plain embed iframe has no rate control, so from this point on it
       // plays at 1x and gradually falls behind the synced position. Best
       // available compromise for a fallback that can't be rate-controlled.
-      const pos = latestSession ? computePosition(latestSession, VIDEO_SEQUENCE, PLAYBACK_SPEED) : null;
-      if (pos && pos.phase === "live" && pos.track) {
+      const pos = latestSession ? computePosition(latestSession, sequenceForSession(sessionId), PLAYBACK_SPEED) : null;
+      if (pos && pos.phase === "live" && pos.track && pos.track.mp4) {
+        // A program's own MP4 Ardas needs no YouTube script at all.
+        playerProxy.loadVideoById({ startSeconds: Math.floor(pos.offsetSeconds), track: pos.track });
+      } else if (pos && pos.phase === "live" && pos.track) {
         const src = `https://www.youtube.com/embed/${pos.track.youtubeId}` +
           `?start=${Math.floor(pos.offsetSeconds)}&autoplay=1&rel=0&modestbranding=1`;
         youtubePlayerEl.innerHTML = `<iframe src="${src}" width="100%" height="100%" style="width:100%;height:100%;border:0;display:block;" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
@@ -811,6 +844,79 @@ function isUserInvited(sessionData, user) {
       }
     }
 
+    /* What the sync engine actually drives: forwards to the YouTube player,
+       except for a track with an `mp4` (a program's own closing Ardas, see
+       CLOSING_ARDAS_OVERRIDES), which plays in the <video id="ardasVideo">
+       element at that track's own speed while the YouTube player is paused
+       and hidden. */
+    const ardasVideoEl = document.getElementById("ardasVideo");
+    let mp4Active = false;
+    function ytFrame() { return document.getElementById("youtube-player"); }
+    const playerProxy = {
+      loadVideoById(opts) {
+        const track = opts && opts.track;
+        if (track && track.mp4) {
+          mp4Active = true;
+          if (ytPlayer && ytPlayerReady) { try { ytPlayer.pauseVideo(); } catch (err) { /* ignore */ } }
+          if (ytFrame()) ytFrame().style.display = "none";
+          ardasVideoEl.hidden = false;
+          const src = new URL(track.mp4, window.location.href).href;
+          const start = () => {
+            try { ardasVideoEl.currentTime = opts.startSeconds || 0; } catch (err) { /* ignore */ }
+            ardasVideoEl.playbackRate = track.speed || 1;
+            ardasVideoEl.play().catch(() => {
+              // Autoplay with sound was blocked (no tap on the page yet) —
+              // the controls stay visible so the viewer can press play.
+            });
+          };
+          if (ardasVideoEl.src !== src) {
+            ardasVideoEl.preload = "auto";
+            ardasVideoEl.src = src;
+            ardasVideoEl.addEventListener("loadedmetadata", start, { once: true });
+            ardasVideoEl.load();
+          } else {
+            start();
+          }
+          return;
+        }
+        if (mp4Active) {
+          mp4Active = false;
+          ardasVideoEl.pause();
+          ardasVideoEl.hidden = true;
+          if (ytFrame()) ytFrame().style.display = "";
+        }
+        if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+          ytPlayer.loadVideoById({ videoId: opts.videoId, startSeconds: opts.startSeconds });
+        }
+      },
+      getCurrentTime() {
+        if (mp4Active) return ardasVideoEl.currentTime;
+        return ytPlayer && typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
+      },
+      seekTo(seconds, allowSeekAhead) {
+        if (mp4Active) {
+          // Only correct a playing video; a paused one is waiting for the
+          // viewer's tap, and seeking it would just fight them.
+          if (!ardasVideoEl.paused && ardasVideoEl.readyState >= 1) ardasVideoEl.currentTime = seconds;
+          return;
+        }
+        if (ytPlayer && typeof ytPlayer.seekTo === "function") ytPlayer.seekTo(seconds, allowSeekAhead);
+      },
+      getDuration() {
+        if (mp4Active) return ardasVideoEl.duration || 0;
+        return ytPlayer && typeof ytPlayer.getDuration === "function" ? ytPlayer.getDuration() : 0;
+      }
+    };
+    // When a viewer presses play on the Ardas themselves, jump to where
+    // everyone else is.
+    ardasVideoEl.addEventListener("play", () => {
+      if (!latestSession) return;
+      const pos = computePosition(latestSession, sequenceForSession(sessionId), PLAYBACK_SPEED);
+      if (pos.phase === "live" && pos.track && pos.track.mp4 && Math.abs(ardasVideoEl.currentTime - pos.offsetSeconds) > 3) {
+        ardasVideoEl.currentTime = pos.offsetSeconds;
+      }
+    });
+
     window.onYouTubeIframeAPIReady = function () {
       ytPlayer = new YT.Player("youtube-player", {
         height: "100%",
@@ -833,7 +939,7 @@ function isUserInvited(sessionData, user) {
             applyPlaybackRate();
 
             if (syncEngine) {
-              syncEngine.attachPlayer(ytPlayer);
+              syncEngine.attachPlayer(playerProxy);
               syncEngine.start();
 
               // The sync engine may load a new video immediately after
@@ -1067,7 +1173,7 @@ function isUserInvited(sessionData, user) {
             if (!syncEngine) {
               syncEngine = new AkhandPathSync({
                 sessionId,
-                videoSequence: VIDEO_SEQUENCE,
+                videoSequence: sequenceForSession(sessionId),
                 playbackSpeed: PLAYBACK_SPEED,
                 getSession: () => latestSession,
                 onPositionChange: renderStatus,
@@ -1075,7 +1181,7 @@ function isUserInvited(sessionData, user) {
               });
 
               if (ytPlayer && ytPlayerReady) {
-                syncEngine.attachPlayer(ytPlayer);
+                syncEngine.attachPlayer(playerProxy);
                 syncEngine.start();
               }
             }
