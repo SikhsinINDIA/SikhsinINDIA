@@ -144,7 +144,27 @@
               </div>
               <div class="form-row">
                 <label>Duration (hours)</label>
-                <input id="fDurationHours" type="number" step="0.01" min="0">
+                <input id="fDurationHours" type="number" step="any" min="0">
+              </div>
+              <div class="form-row">
+                <label>Sponsor Time Zone</label>
+                <select id="fRequesterTimezone">
+                  <option value="">IST only (sponsor in India)</option>
+                  <option value="America/New_York">US Eastern (New York, New Jersey)</option>
+                  <option value="America/Chicago">US Central (Chicago)</option>
+                  <option value="America/Denver">US Mountain (Denver)</option>
+                  <option value="America/Los_Angeles">US Pacific (California)</option>
+                  <option value="America/Toronto">Canada Eastern (Toronto)</option>
+                  <option value="America/Vancouver">Canada Pacific (Vancouver)</option>
+                  <option value="Europe/London">UK (London)</option>
+                  <option value="Europe/Berlin">Central Europe (Germany, Italy)</option>
+                  <option value="Asia/Dubai">UAE (Dubai)</option>
+                  <option value="Asia/Singapore">Singapore / Malaysia</option>
+                  <option value="Australia/Sydney">Australia Eastern (Sydney, Melbourne)</option>
+                  <option value="Australia/Perth">Australia Western (Perth)</option>
+                  <option value="Pacific/Auckland">New Zealand</option>
+                </select>
+                <p class="muted" style="margin-top:4px;">Approval, invite and reminder messages always show IST; when a zone is chosen here, the sponsor's own local time is added next to it. New requests fill this in automatically.</p>
               </div>
               <div class="form-row">
                 <label>Start At</label>
@@ -597,6 +617,7 @@
         "fApprovedBy", "fRejectReason", "fMessage"].forEach((id) => document.getElementById(id).value = "");
       ["fStartAt", "fApprovedAt", "fRequestedAt", "fEndedAt", "fRejectedAt"].forEach((id) => document.getElementById(id).value = "");
       document.getElementById("fDurationHours").value = "";
+      document.getElementById("fRequesterTimezone").value = "";
       document.getElementById("fConsent").checked = false;
       document.getElementById("fStatus").value = "scheduled";
       initPhotoAdjust({});
@@ -642,6 +663,7 @@
       document.getElementById("fPhotoUrl").value = s.photo_url || "";
       initPhotoAdjust(s);
       document.getElementById("fDurationHours").value = s.duration_hours != null ? s.duration_hours : "";
+      setRequesterTimezone(s.requester_timezone || "");
       document.getElementById("fStartAt").value = timestampToLocalInput(s.start_at);
       document.getElementById("fApprovedAt").value = timestampToLocalInput(s.approved_at);
       document.getElementById("fApprovedBy").value = s.approved_by || "";
@@ -662,6 +684,20 @@
 
       document.getElementById("editPanel").hidden = false;
       document.getElementById("editPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // A zone saved by the request form may not be in the list (e.g.
+    // "America/Phoenix") — add it as an option so it shows and is kept.
+    function setRequesterTimezone(tz) {
+      const sel = document.getElementById("fRequesterTimezone");
+      if (tz === "Asia/Calcutta" || tz === "Asia/Kolkata") tz = "";
+      if (tz && ![...sel.options].some((o) => o.value === tz)) {
+        const opt = document.createElement("option");
+        opt.value = tz;
+        opt.textContent = tz;
+        sel.appendChild(opt);
+      }
+      sel.value = tz;
     }
 
     function fieldOrNull(value) {
@@ -695,6 +731,7 @@
 
       const durationHours = document.getElementById("fDurationHours").value;
       if (durationHours !== "") data.duration_hours = Number(durationHours);
+      data.requester_timezone = document.getElementById("fRequesterTimezone").value;
 
       const photoX = document.getElementById("fPhotoOffsetX").value;
       const photoY = document.getElementById("fPhotoOffsetY").value;
