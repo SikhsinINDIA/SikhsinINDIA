@@ -320,6 +320,17 @@
       }
     }
 
+    /* Acknowledgement email to the sponsor. Best-effort: the Worker reads
+       the just-saved request from Firestore and sends its own fixed
+       wording to the email on it (see sendRequestAck in
+       cloudflare-worker/src/index.js), so a failure here never affects the
+       request itself. */
+    function sendSponsorAcknowledgement(sessionId) {
+      workerFetch({ action: "request_ack", requestId: sessionId })
+        .then(async (res) => { if (!res.ok) console.warn("Acknowledgement email not sent:", await res.text().catch(() => res.status)); })
+        .catch((err) => console.warn("Acknowledgement email not sent:", err));
+    }
+
     function requesterTimeZone() {
       try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (err) { return ""; }
     }
@@ -575,6 +586,7 @@ ${data.sponsor}`;
         };
         notifyAdminOfNewRequest(sessionId, requestData);
         notifyAdminOfNewRequestWhatsApp(requestData);
+        sendSponsorAcknowledgement(sessionId);
       } catch (err) {
         status.textContent = "Could not submit request: " + (err.message || err);
       }

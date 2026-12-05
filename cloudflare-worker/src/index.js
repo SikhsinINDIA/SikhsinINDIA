@@ -922,6 +922,128 @@ async function youtubeLive(env, { channel }) {
   return result;
 }
 
+
+/* ---------------- Akhand Path request acknowledgement ----------------
+   action "request_ack", field requestId. PUBLIC (the sponsor filling in
+   03-06-01-request-akhand-path.html isn't signed in), so it is fenced in
+   tightly to stop anyone using it to send mail to arbitrary people:
+   - the wording is fixed here; nothing typed by the caller is sent except
+     the program's own short fields (name, purpose, sponsor), trimmed and
+     with links removed;
+   - the recipient is read from Firestore (akhand_path/<requestId>), never
+     taken from the request body, and the doc must still be
+     "pending_approval" and created in the last 30 minutes;
+   - one acknowledgement per request, at most 3 per recipient a day and
+     ACK_DAILY_LIMIT in total a day (counted in the WA_STATUS KV). */
+const FIREBASE_WEB_API_KEY = "AIzaSyDq35pvLrPM_HwfJq6TEBbKVJqBapaweEU"; // public web key, same as firebase.js
+const ACK_DAILY_LIMIT = 30;
+const ACK_MAX_AGE_MS = 30 * 60 * 1000;
+
+function firestoreValue(v) {
+  if (!v) return null;
+  if ("stringValue" in v) return v.stringValue;
+  if ("integerValue" in v) return Number(v.integerValue);
+  if ("doubleValue" in v) return Number(v.doubleValue);
+  if ("timestampValue" in v) return new Date(v.timestampValue);
+  if ("booleanValue" in v) return v.booleanValue;
+  return null;
+}
+
+function ackFormatTime(d, otherTimeZone) {
+  const opts = { weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" };
+  const ist = d.toLocaleString("en-IN", { ...opts, timeZone: "Asia/Kolkata" }) + " IST";
+  if (!otherTimeZone || otherTimeZone === "Asia/Kolkata" || otherTimeZone === "Asia/Calcutta") return ist;
+  try {
+    return `${ist} (${d.toLocaleString("en-US", { ...opts, timeZone: otherTimeZone, timeZoneName: "short" })})`;
+  } catch (_) {
+    return ist;
+  }
+}
+
+function ackCleanText(value, max) {
+  return String(value || "")
+    .replace(/https?:\/\/\S+|www\.\S+/gi, "")
+    .replace(/[<>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+function ackEscapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+async function sendRequestAck(env, { requestId }) {
+  const id = String(requestId || "");
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(id)) throw Object.assign(new Error("Invalid requestId"), { status: 400 });
+  if (!env.WA_STATUS) throw new Error("Acknowledgements need the WA_STATUS KV namespace.");
+
+  const sentKey = `ack:req:${id}`;
+  if (await env.WA_STATUS.get(sentKey)) return { sent: false, reason: "already acknowledged" };
+
+  const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/akhand_path/${encodeURIComponent(id)}?key=${FIREBASE_WEB_API_KEY}`;
+  const res = await fetch(url);
+  if (!res.ok) throw Object.assign(new Error("Request not found"), { status: 404 });
+  const docJson = await res.json();
+  const f = docJson.fields || {};
+  const get = (k) => firestoreValue(f[k]);
+
+  if (get("status") !== "pending_approval") throw Object.assign(new Error("Request is not awaiting approval"), { status: 409 });
+  const created = new Date(docJson.createTime || 0).getTime();
+  if (!created || Date.now() - created > ACK_MAX_AGE_MS) throw Object.assign(new Error("Request is too old to acknowledge"), { status: 409 });
+
+  const to = String(get("email") || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) || to.length > 120) throw Object.assign(new Error("Request has no valid email"), { status: 400 });
+
+  const day = new Date().toISOString().slice(0, 10);
+  const dayKey = `ack:day:${day}`;
+  const toKey = `ack:to:${day}:${to}`;
+  const dayCount = parseInt((await env.WA_STATUS.get(dayKey)) || "0", 10) || 0;
+  const toCount = parseInt((await env.WA_STATUS.get(toKey)) || "0", 10) || 0;
+  if (dayCount >= ACK_DAILY_LIMIT || toCount >= 3) throw Object.assign(new Error("Acknowledgement limit reached for today"), { status: 429 });
+
+  // Claim it before sending, so a quick double-submit can't send twice.
+  await env.WA_STATUS.put(sentKey, "1", { expirationTtl: 30 * 86400 });
+  await env.WA_STATUS.put(dayKey, String(dayCount + 1), { expirationTtl: 2 * 86400 });
+  await env.WA_STATUS.put(toKey, String(toCount + 1), { expirationTtl: 2 * 86400 });
+
+  const sponsor = ackCleanText(get("sponsor"), 60);
+  const name = ackCleanText(get("name"), 80);
+  const purpose = ackCleanText(get("purpose"), 100);
+  const tz = ackCleanText(get("requester_timezone"), 50);
+  const start = get("start_at");
+  const hours = Number(get("duration_hours")) || 54.47;
+  const startLine = start instanceof Date && !isNaN(start) ? ackFormatTime(start, tz) : "to be confirmed";
+  const endLine = start instanceof Date && !isNaN(start) ? ackFormatTime(new Date(start.getTime() + hours * 3600 * 1000), tz) : "to be confirmed";
+
+  const lines = [
+    `Dear ${sponsor || "Sangat Ji"},`,
+    "",
+    "Sat Sri Akaal!",
+    "Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!",
+    "",
+    "Thank you. We have received your request for an Akhand Path Sahib Ji on SikhsinIndia.com.",
+    "",
+    `Path in the name of: ${name}${purpose ? " — " + purpose : ""}`,
+    `Requested Aarambh / Start: ${startLine}`,
+    `Planned Samapti / Completion: ${endLine}`,
+    `Request number: AP-${id}`,
+    "",
+    "Our team will review your request and send you a confirmation, with your program link and login details, once it is approved. The timings may be adjusted slightly when it is confirmed.",
+    "",
+    "If you have any questions, simply reply to this email.",
+    "",
+    "Best regards,",
+    "Team – SikhsinIndia.com"
+  ];
+  const text = lines.join("\n");
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#222;">${
+    text.split(/\n{2,}/).map((p) => `<p style="margin:0 0 16px;">${ackEscapeHtml(p).replace(/\n/g, "<br>")}</p>`).join("")
+  }</div>`;
+  await sendEmail(env, { to, subject: `We have received your Akhand Path request — ${name || "SikhsinIndia"}`, text, html });
+  return { sent: true };
+}
+
 export default {
   async fetch(request, env) {
     const corsHeaders = {
@@ -967,6 +1089,17 @@ export default {
     if (payload.action === "gurbani_guess") {
       try {
         return json(await guessGurbani(env, payload), 200);
+      } catch (err) {
+        return json({ error: String(err.message || err) }, err.status || 502);
+      }
+    }
+
+    // Public: acknowledgement to the sponsor of a just-submitted Akhand
+    // Path request. Recipient and wording come from Firestore and this
+    // file, never from the caller — see sendRequestAck.
+    if (payload.action === "request_ack") {
+      try {
+        return json(await sendRequestAck(env, payload), 200);
       } catch (err) {
         return json({ error: String(err.message || err) }, err.status || 502);
       }
