@@ -1,63 +1,99 @@
 {
-  "date": "2026-12-05",
-  "dateDisplay": "5 December 2026",
-  "ang": 696,
-  "raagGurmukhi": "ਰਾਗੁ ਜੈਤਸਰੀ",
-  "raagEnglish": "Raag Jaithsree",
-  "writerEnglish": "Guru Raam Daas Ji",
-  "titleGurmukhi": "ਜੈਤਸਰੀ ਮਹਲਾ ੪ ਘਰੁ ੧ ਚਉਪਦੇ",
-  "titleEnglish": "Jaitsree, Fourth Mehla, First House, Chau-Padhay:",
-  "verseGurmukhi": "ਮੇਰੈ ਹੀਅਰੈ ਰਤਨੁ ਨਾਮੁ ਹਰਿ ਬਸਿਆ ਗੁਰਿ ਹਾਥੁ ਧਰਿਓ ਮੇਰੈ ਮਾਥਾ ॥",
-  "verseTranslation": "The Jewel of the Lord's Name abides within my heart; the Guru has placed His hand on my forehead.",
+  "date": "2026-12-06",
+  "dateDisplay": "6 December 2026",
+  "ang": 722,
+  "raagGurmukhi": "ਰਾਗੁ ਤਿਲੰਗ",
+  "raagEnglish": "Raag Tilang",
+  "writerEnglish": "Guru Nanak Dev Ji",
+  "titleGurmukhi": "ਤਿਲੰਗ ਮਃ ੧ ॥",
+  "titleEnglish": "Tilang, First Mehla:",
+  "verseGurmukhi": "ਇਆਨੜੀਏ ਮਾਨੜਾ ਕਾਇ ਕਰੇਹਿ ॥",
+  "verseTranslation": "O foolish and ignorant soul-bride, why are you so proud?",
   "verses": [
     {
-      "gurmukhi": "ਜੈਤਸਰੀ ਮਹਲਾ ੪ ਘਰੁ ੧ ਚਉਪਦੇ",
-      "translation": "Jaitsree, Fourth Mehla, First House, Chau-Padhay:"
+      "gurmukhi": "ਤਿਲੰਗ ਮਃ ੧ ॥",
+      "translation": "Tilang, First Mehla:"
     },
     {
-      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
-      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
+      "gurmukhi": "ਇਆਨੜੀਏ ਮਾਨੜਾ ਕਾਇ ਕਰੇਹਿ ॥",
+      "translation": "O foolish and ignorant soul-bride, why are you so proud?"
     },
     {
-      "gurmukhi": "ਮੇਰੈ ਹੀਅਰੈ ਰਤਨੁ ਨਾਮੁ ਹਰਿ ਬਸਿਆ ਗੁਰਿ ਹਾਥੁ ਧਰਿਓ ਮੇਰੈ ਮਾਥਾ ॥",
-      "translation": "The Jewel of the Lord's Name abides within my heart; the Guru has placed His hand on my forehead."
+      "gurmukhi": "ਆਪਨੜੈ ਘਰਿ ਹਰਿ ਰੰਗੋ ਕੀ ਨ ਮਾਣੇਹਿ ॥",
+      "translation": "Within the home of your own self, why do you not enjoy the Love of your Lord?"
     },
     {
-      "gurmukhi": "ਜਨਮ ਜਨਮ ਕੇ ਕਿਲਬਿਖ ਦੁਖ ਉਤਰੇ ਗੁਰਿ ਨਾਮੁ ਦੀਓ ਰਿਨੁ ਲਾਥਾ ॥੧॥",
-      "translation": "The sins and pains of countless incarnations have been cast out. The Guru has blessed me with the Naam, the Name of the Lord, and my debt has been paid off. ||1||"
+      "gurmukhi": "ਸਹੁ ਨੇੜੈ ਧਨ ਕੰਮਲੀਏ ਬਾਹਰੁ ਕਿਆ ਢੂਢੇਹਿ ॥",
+      "translation": "Your Husband Lord is so very near, O foolish bride; why do you search for Him outside?"
     },
     {
-      "gurmukhi": "ਮੇਰੇ ਮਨ ਭਜੁ ਰਾਮ ਨਾਮੁ ਸਭਿ ਅਰਥਾ ॥",
-      "translation": "O my mind, vibrate the Lord's Name, and all your affairs shall be resolved."
+      "gurmukhi": "ਭੈ ਕੀਆ ਦੇਹਿ ਸਲਾਈਆ ਨੈਣੀ ਭਾਵ ਕਾ ਕਰਿ ਸੀਗਾਰੋ ॥",
+      "translation": "Apply the Fear of God as the maascara to adorn your eyes, and make the Love of the Lord your ornament."
     },
     {
-      "gurmukhi": "ਗੁਰਿ ਪੂਰੈ ਹਰਿ ਨਾਮੁ ਦ੍ਰਿੜਾਇਆ ਬਿਨੁ ਨਾਵੈ ਜੀਵਨੁ ਬਿਰਥਾ ॥ ਰਹਾਉ ॥",
-      "translation": "The Perfect Guru has implanted the Lord's Name within me; without the Name, life is useless. ||Pause||"
+      "gurmukhi": "ਤਾ ਸੋਹਾਗਣਿ ਜਾਣੀਐ ਲਾਗੀ ਜਾ ਸਹੁ ਧਰੇ ਪਿਆਰੋ ॥੧॥",
+      "translation": "Then, you shall be known as a devoted and committed soul-bride, when you enshrine love for your Husband Lord. ||1||"
     },
     {
-      "gurmukhi": "ਬਿਨੁ ਗੁਰ ਮੂੜ ਭਏ ਹੈ ਮਨਮੁਖ ਤੇ ਮੋਹ ਮਾਇਆ ਨਿਤ ਫਾਥਾ ॥",
-      "translation": "Without the Guru, the self-willed manmukhs are foolish and ignorant; they are forever entangled in emotional attachment to Maya."
+      "gurmukhi": "ਇਆਣੀ ਬਾਲੀ ਕਿਆ ਕਰੇ ਜਾ ਧਨ ਕੰਤ ਨ ਭਾਵੈ ॥",
+      "translation": "What can the silly young bride do, if she is not pleasing to her Husband Lord?"
     },
     {
-      "gurmukhi": "ਤਿਨ ਸਾਧੂ ਚਰਣ ਨ ਸੇਵੇ ਕਬਹੂ ਤਿਨ ਸਭੁ ਜਨਮੁ ਅਕਾਥਾ ॥੨॥",
-      "translation": "They never serve the feet of the Holy; their lives are totally useless. ||2||"
+      "gurmukhi": "ਕਰਣ ਪਲਾਹ ਕਰੇ ਬਹੁਤੇਰੇ ਸਾ ਧਨ ਮਹਲੁ ਨ ਪਾਵੈ ॥",
+      "translation": "She may plead and implore so many times, but still, such a bride shall not obtain the Mansion of the Lord's Presence."
     },
     {
-      "gurmukhi": "ਜਿਨ ਸਾਧੂ ਚਰਣ ਸਾਧ ਪਗ ਸੇਵੇ ਤਿਨ ਸਫਲਿਓ ਜਨਮੁ ਸਨਾਥਾ ॥",
-      "translation": "Those who serve at the feet of the Holy, the feet of the Holy, their lives are made fruitful, and they belong to the Lord."
+      "gurmukhi": "ਵਿਣੁ ਕਰਮਾ ਕਿਛੁ ਪਾਈਐ ਨਾਹੀ ਜੇ ਬਹੁਤੇਰਾ ਧਾਵੈ ॥",
+      "translation": "Without the karma of good deeds, nothing is obtained, although she may run around frantically."
     },
     {
-      "gurmukhi": "ਮੋ ਕਉ ਕੀਜੈ ਦਾਸੁ ਦਾਸ ਦਾਸਨ ਕੋ ਹਰਿ ਦਇਆ ਧਾਰਿ ਜਗੰਨਾਥਾ ॥੩॥",
-      "translation": "Make me the slave of the slave of the slaves of the Lord; bless me with Your Mercy, O Lord of the Universe. ||3||"
+      "gurmukhi": "ਲਬ ਲੋਭ ਅਹੰਕਾਰ ਕੀ ਮਾਤੀ ਮਾਇਆ ਮਾਹਿ ਸਮਾਣੀ ॥",
+      "translation": "She is intoxicated with greed, pride and egotism, and engrossed in Maya."
     },
     {
-      "gurmukhi": "ਹਮ ਅੰਧੁਲੇ ਗਿਆਨਹੀਨ ਅਗਿਆਨੀ ਕਿਉ ਚਾਲਹ ਮਾਰਗਿ ਪੰਥਾ ॥",
-      "translation": "I am blind, ignorant and totally without wisdom; how can I walk on the Path?"
+      "gurmukhi": "ਇਨੀ ਬਾਤੀ ਸਹੁ ਪਾਈਐ ਨਾਹੀ ਭਈ ਕਾਮਣਿ ਇਆਣੀ ॥੨॥",
+      "translation": "She cannot obtain her Husband Lord in these ways; the young bride is so foolish! ||2||"
     },
     {
-      "gurmukhi": "ਹਮ ਅੰਧੁਲੇ ਕਉ ਗੁਰ ਅੰਚਲੁ ਦੀਜੈ ਜਨ ਨਾਨਕ ਚਲਹ ਮਿਲੰਥਾ ॥੪॥੧॥",
-      "translation": "I am blind - O Guru, please let me grasp the hem of Your robe, so that servant Nanak may walk in harmony with You. ||4||1||"
+      "gurmukhi": "ਜਾਇ ਪੁਛਹੁ ਸੋਹਾਗਣੀ ਵਾਹੈ ਕਿਨੀ ਬਾਤੀ ਸਹੁ ਪਾਈਐ ॥",
+      "translation": "Go and ask the happy, pure soul-brides, how did they obtain their Husband Lord?"
+    },
+    {
+      "gurmukhi": "ਜੋ ਕਿਛੁ ਕਰੇ ਸੋ ਭਲਾ ਕਰਿ ਮਾਨੀਐ ਹਿਕਮਤਿ ਹੁਕਮੁ ਚੁਕਾਈਐ ॥",
+      "translation": "Whatever the Lord does, accept that as good; do away with your own cleverness and self-will."
+    },
+    {
+      "gurmukhi": "ਜਾ ਕੈ ਪ੍ਰੇਮਿ ਪਦਾਰਥੁ ਪਾਈਐ ਤਉ ਚਰਣੀ ਚਿਤੁ ਲਾਈਐ ॥",
+      "translation": "By His Love, true wealth is obtained; link your consciousness to His lotus feet."
+    },
+    {
+      "gurmukhi": "ਸਹੁ ਕਹੈ ਸੋ ਕੀਜੈ ਤਨੁ ਮਨੋ ਦੀਜੈ ਐਸਾ ਪਰਮਲੁ ਲਾਈਐ ॥",
+      "translation": "As your Husband Lord directs, so you must act; surrender your body and mind to Him, and apply this perfume to yourself."
+    },
+    {
+      "gurmukhi": "ਏਵ ਕਹਹਿ ਸੋਹਾਗਣੀ ਭੈਣੇ ਇਨੀ ਬਾਤੀ ਸਹੁ ਪਾਈਐ ॥੩॥",
+      "translation": "So speaks the happy soul-bride, O sister; in this way, the Husband Lord is obtained. ||3||"
+    },
+    {
+      "gurmukhi": "ਆਪੁ ਗਵਾਈਐ ਤਾ ਸਹੁ ਪਾਈਐ ਅਉਰੁ ਕੈਸੀ ਚਤੁਰਾਈ ॥",
+      "translation": "Give up your selfhood, and so obtain your Husband Lord; what other clever tricks are of any use?"
+    },
+    {
+      "gurmukhi": "ਸਹੁ ਨਦਰਿ ਕਰਿ ਦੇਖੈ ਸੋ ਦਿਨੁ ਲੇਖੈ ਕਾਮਣਿ ਨਉ ਨਿਧਿ ਪਾਈ ॥",
+      "translation": "When the Husband Lord looks upon the soul-bride with His Gracious Glance, that day is historic - the bride obtains the nine treasures."
+    },
+    {
+      "gurmukhi": "ਆਪਣੇ ਕੰਤ ਪਿਆਰੀ ਸਾ ਸੋਹਾਗਣਿ ਨਾਨਕ ਸਾ ਸਭਰਾਈ ॥",
+      "translation": "She who is loved by her Husband Lord, is the true soul-bride; O Nanak, she is the queen of all."
+    },
+    {
+      "gurmukhi": "ਐਸੈ ਰੰਗਿ ਰਾਤੀ ਸਹਜ ਕੀ ਮਾਤੀ ਅਹਿਨਿਸਿ ਭਾਇ ਸਮਾਣੀ ॥",
+      "translation": "Thus she is imbued with His Love, intoxicated with delight; day and night, she is absorbed in His Love."
+    },
+    {
+      "gurmukhi": "ਸੁੰਦਰਿ ਸਾਇ ਸਰੂਪ ਬਿਚਖਣਿ ਕਹੀਐ ਸਾ ਸਿਆਣੀ ॥੪॥੨॥੪॥",
+      "translation": "She is beautiful, glorious and brilliant; she is known as truly wise. ||4||2||4||"
     }
   ],
-  "updated": "2026-12-05T09:24:22.683Z"
+  "updated": "2026-12-06T09:05:04.839Z"
 }
