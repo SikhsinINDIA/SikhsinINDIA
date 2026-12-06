@@ -525,6 +525,24 @@
           </thead>
           <tbody>
 
+            <!-- MOOL MANTAR -->
+            <tr>
+              <td>
+                <div class="path-title">
+                  मूल मंत्र जी
+                  <span class="path-timing">गुरबाणी का आधार</span>
+                </div>
+              </td>
+              <td>
+                <p class="importance-text">
+                  मूल मंत्र श्री गुरु ग्रंथ साहिब जी की पहली वाणी है, जिसे गुरु नानक देव जी ने रचा। कुछ ही शब्दों में यह सिख विश्वास का सार बताता है: एक करतार, जिसका नाम सत्य है, निर्भय, निर्वैर, अकाल, अजूनी और स्वयंभू, जो गुरु की कृपा से जाना जाता है। इसका पाठ दिन की शुरुआत में और जपुजी साहिब से पहले किया जाता है।
+                </p>
+                <div class="pdf-links">
+                  <a href="./03-01-mool-mantra.html" class="pdf-btn read-more">📖 मूल मंत्र के बारे में पढ़ें →</a>
+                </div>
+              </td>
+            </tr>
+
             <!-- JAPJI SAHIB -->
             <tr>
               <td>
@@ -701,6 +719,30 @@
                 </p>
                 <div class="pdf-links">
                   <a href="./03-02-ardaas.html" class="pdf-btn read-more">📖 अरदास के बारे में पढ़ें →</a>
+                </div>
+                <!-- Relevance of Ardaas slides (same as the Ardaas page) -->
+                <div class="ard-show" id="ardShow" aria-label="अरदास का महत्व">
+                  <style>.ard-show{max-width:440px;margin:14px 0 6px;border:2px solid #F7941D;border-radius:10px;overflow:hidden;background:#fff}.ard-show img{display:block;width:100%;height:auto}.ard-show .ard-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#0d1b3e;color:#fff;font:600 14px/1.3 Arial,sans-serif}.ard-show button{border:2px solid #F7941D;background:#fff;color:#0d1b3e;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer}.ard-show button:hover{background:#F7941D}</style>
+                  <img id="ardImg" loading="lazy" src="/pictures/03-nitnem/ardaas/ardaas-01.jpg" alt="अरदास का महत्व - भाग 1">
+                  <div class="ard-bar">
+                    <button type="button" id="ardPrev" aria-label="पिछला">◀ पिछला</button>
+                    <span id="ardCap">अरदास का महत्व - भाग 1 / 6</span>
+                    <button type="button" id="ardNext" aria-label="अगला">अगला ▶</button>
+                  </div>
+                  <script>
+                    (function () {
+                      var i = 0, n = 6, img = document.getElementById('ardImg'), cap = document.getElementById('ardCap');
+                      function show(k) {
+                        i = (k + n) % n;
+                        var no = i + 1;
+                        img.src = '/pictures/03-nitnem/ardaas/ardaas-0' + no + '.jpg';
+                        img.alt = 'अरदास का महत्व - भाग ' + no;
+                        cap.textContent = 'अरदास का महत्व - भाग ' + no + ' / ' + n;
+                      }
+                      document.getElementById('ardPrev').addEventListener('click', function () { show(i - 1); });
+                      document.getElementById('ardNext').addEventListener('click', function () { show(i + 1); });
+                    })();
+                  </script>
                 </div>
               </td>
             </tr>
