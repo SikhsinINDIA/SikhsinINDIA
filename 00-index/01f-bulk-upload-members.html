@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHNTFNW14H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-LHNTFNW14H');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bulk Upload Members | SikhsInIndia.com</title>
+
+  <link rel="canonical" href="https://sikhsinindia.com/00-index/01f-bulk-upload-members.html">
+
+  <!-- Meta description -->
+  <meta name="description" content="Bulk Upload Members - Sikh history, heritage and traditions on SikhsInIndia.com.">
+
+  <!-- Meta keywords -->
+  <meta name="keywords" content="Sikhs in India, Sikh Heritage, traditions, Gurdwaras, Guru Nanak, Guru Gobind, Guru Tegh, Japji Sahib, Rehras Sahib, Guru Granth Sahib Ji, Waheguru">
+
+  <!-- Author -->
+  <meta name="author" content="Sikhs in India">
+
+  <!-- Robots -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Open Graph meta tags for social media -->
+  <meta property="og:title" content="Bulk Upload Members | SikhsInIndia.com">
+  <meta property="og:description" content="Bulk Upload Members - Sikh history, heritage and traditions on SikhsInIndia.com.">
+  <meta property="og:image" content="https://sikhsinindia.com/sikhsinindia.jpg">
+  <meta property="og:url" content="https://sikhsinindia.com/00-index/01f-bulk-upload-members.html">
+  <meta property="og:type" content="sikhsinindia.com">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bulk Upload Members | SikhsInIndia.com">
+  <meta name="twitter:description" content="Bulk Upload Members - Sikh history, heritage and traditions on SikhsInIndia.com.">
+  <meta name="twitter:image" content="https://sikhsinindia.com/sikhsinindia.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Firebase Legacy Compatibility SDK Infrastructure -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="/js/admin-gate.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0d1b3e;
+      --navy-mid: #162147;
+      --gold: #F7941D;
+      --cream: #f5f0e8;
+      --gold-light: #F7941D;
+      --white: #ffffff;
+    }
+
+    /* PAGE BACKGROUND CONTAINER */
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      padding: 20px 8px;
+    }
+
+    /* MAIN CONTAINER POSTER SHEET */
+    .poster {
+      width: 100%;
+      max-width: 1150px;
+      background: var(--cream);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* BRAND HEADER WINDOW */
+    .header {
+      display: flex;
+      background: var(--navy);
+      position: relative;
+    }
+
+    .logo-wrap {
+      padding: 16px 20px;
+    }
+
+    .logo-img {
+      height: 90px;
+      background: #fff;
+      padding: 4px;
+      border-radius: 6px;
+    }
+
+    .hero {
+      flex: 1;
+      text-align: center;
+      padding: 28px;
+      background: linear-gradient(160deg, var(--navy), #1a2a5e);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 4vw, 32px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    /* ACCENT METRIC STRIP */
+    .intro {
+      background: linear-gradient(90deg, var(--gold), #ffb347, var(--gold));
+      padding: 14px 20px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* LAYOUT WRAPPER BODY */
+    .wrapper {
+      padding: 28px 36px;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy-mid);
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    /* NAME SEARCH BAR */
+    .search-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; padding: 12px 14px; background: #fff; border: 2px solid var(--gold); border-radius: 8px; }
+    .search-bar input { flex: 1 1 260px; font-family: 'Lato', sans-serif; font-size: 16px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; }
+    .search-bar input:focus { outline: none; border-color: var(--navy); }
+    .search-bar .search-count { font-size: 14px; color: var(--navy-mid); font-weight: 700; }
+    .search-bar .search-clear { margin-bottom: 0; }
+
+    /* CONTROL PANEL BUTTON STYLES */
+    .btn-alt {
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #444;
+      background: #e0e0e0;
+      border: 2px solid #e0e0e0;
+      padding: 10px 18px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+      margin-bottom: 14px;
+    }
+
+    .btn-alt:hover {
+      background: #ccc;
+      border-color: #ccc;
+    }
+
+    /* ALWAYS-VISIBLE HORIZONTAL SCROLLBAR TABLE WRAPPER */
+    .table-responsive {
+      width: 100%;
+      max-height: 640px;
+      overflow-x: scroll;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+
+    /* STICKY TABLE HEADER FOR SMOOTH VERTICAL SCROLLING */
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background-color: var(--navy);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      padding: 12px 10px;
+    }
+
+    tr:hover td {
+      background-color: #fcfbfa;
+    }
+
+    tr.add-row {
+      background-color: #fff6e6;
+    }
+
+    tr.add-row:hover td {
+      background-color: #fff2d9;
+    }
+
+    tr.add-row td {
+      border-bottom: 2px solid var(--gold);
+    }
+
+    /* INLINE ROW-EDITABLE INPUT CONTROLS */
+    .cell-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .row-input {
+      padding: 7px 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #fafafa;
+      color: #333;
+      font-family: 'Lato', sans-serif;
+      font-size: 12.5px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      min-width: 130px;
+    }
+
+    .row-input.country-code {
+      min-width: 70px;
+    }
+
+    .row-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(247, 148, 29, 0.15);
+      background-color: #fff;
+    }
+
+    .row-input.has-error {
+      border-color: #d93838;
+      background-color: #fdf1f1;
+    }
+
+    .row-input.has-error:focus {
+      box-shadow: 0 0 0 3px rgba(217, 56, 56, 0.15);
+    }
+
+    .field-error {
+      color: #d93838;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+      min-height: 0;
+    }
+
+    td.sno-cell {
+      min-width: 40px;
+    }
+
+    /* CHECKBOX CELLS FOR *_CORRECT FIELDS */
+    .checkbox-cell {
+      text-align: center;
+      min-width: 60px;
+    }
+
+    .row-checkbox {
+      width: 19px;
+      height: 19px;
+      cursor: pointer;
+      accent-color: var(--navy);
+    }
+
+    /* INTERACTIVE INLINE TABLE CONTROLS */
+    .btn-action {
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid var(--navy);
+      border-radius: 4px;
+      cursor: pointer;
+      background: var(--navy);
+      color: #fff;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-action:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-action:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .btn-action.saved {
+      background: #1e8a3c;
+      border-color: #1e8a3c;
+      color: #fff;
+    }
+
+    .btn-action.add-btn {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-action.add-btn:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .btn-action.delete-btn {
+      background: #fff;
+      border-color: #d93838;
+      color: #d93838;
+    }
+
+    .btn-action.delete-btn:hover {
+      background: #d93838;
+      border-color: #d93838;
+      color: #fff;
+    }
+
+    /* LIVE Email_Correct / Mobile_Correct TALLY */
+    .counts-bar {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+    }
+
+    .counts-bar strong {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    /* BULK SAVE CONTROL */
+    .bulk-save-row {
+      text-align: center;
+    }
+
+    .btn-main {
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--navy);
+      border: 2px solid var(--navy);
+      padding: 14px 36px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-main:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-main:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    #bulkStatus {
+      margin-top: 14px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    .footer {
+      background: var(--navy-mid);
+      padding: 16px 36px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 550px;
+      line-height: 1.4;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Lato', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--navy);
+      background: linear-gradient(135deg, var(--gold-light) 0%, #e8830a 100%);
+      border: none;
+      border-radius: 5px;
+      padding: 9px 18px;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 220, 120, 0.5),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+        0 0 0 2px #9a5800,
+        0 0 0 3.5px var(--gold);
+      transition: filter 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+
+    .btn-back:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-back:active {
+      transform: scale(0.97);
+    }
+
+    .btn-back svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    @media(max-width:768px) {
+      .header {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .logo-wrap {
+        padding: 16px 20px 4px 20px;
+      }
+
+      .hero {
+        padding: 18px;
+        width: 100%;
+      }
+
+      .wrapper {
+        padding: 18px 12px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .table-responsive {
+        max-height: 480px;
+      }
+    }
+
+    /* BULK UPLOAD PAGE */
+    .panel { background: #fff; padding: 20px 22px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.08); margin-bottom: 22px; }
+    .panel p, .panel li { font-size: 14px; color: #333; line-height: 1.55; }
+    .panel ul { margin: 8px 0 0 20px; }
+    .panel code { background: #f3efe6; padding: 1px 5px; border-radius: 3px; font-size: 13px; }
+    .upload-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+    .upload-row input[type="file"] { font-family: 'Lato', sans-serif; font-size: 14px; }
+    .opt-label { font-size: 14px; color: var(--navy); display: flex; gap: 8px; align-items: center; cursor: pointer; }
+    .summary { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .pill { padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; background: #eee; color: #333; }
+    .pill.new { background: #e3f4e8; color: #1e6b34; }
+    .pill.update { background: #e6eefc; color: #1d4fa3; }
+    .pill.skip { background: #f1f1f1; color: #666; }
+    .pill.error { background: #fde8e8; color: #b3261e; }
+    .pill.gen { background: #fff2d9; color: #8a5300; }
+    td.act { font-weight: 700; white-space: nowrap; }
+    td.act.new { color: #1e6b34; } td.act.update { color: #1d4fa3; } td.act.skip { color: #777; } td.act.error { color: #b3261e; }
+    td.generated { background: #fff6e6; font-style: italic; }
+    td.notes { font-size: 12px; color: #555; min-width: 220px; }
+    td.yes { color: #1e6b34; font-weight: 700; } td.no { color: #b3261e; font-weight: 700; }
+    #uploadStatus { margin-top: 14px; font-weight: 700; text-align: center; font-size: 14px; color: var(--gold); }
+    .hidden { display: none; }
+  </style>
+  <script src="/pw-toggle.js" defer></script>
+  <!-- seo:icons -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- /seo:icons -->
+<style id="back-btn-blue">.btn-back,.hn-back,.sh-back,.back-button{background:linear-gradient(135deg,#1a3a7a 0%,#0d1b3e 100%)!important;color:#fff!important;font-weight:900!important;border:none!important;text-shadow:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px #0d1b3e,0 0 0 3.5px #4a6fb5!important}.btn-back svg,.hn-back svg,.sh-back svg,.back-button svg{color:#fff!important;stroke:#fff!important}.btn-back:hover,.hn-back:hover,.sh-back:hover,.back-button:hover{color:#fff!important;filter:brightness(1.25)!important}</style>
+  <!-- Reads .xlsx / .xls / .csv files in the browser -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="/js/member-bulk-import.js"></script>
+</head>
+
+<body>
+
+  <div class="poster">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-wrap">
+        <a href="/" title="SikhsInIndia.com home page" aria-label="SikhsInIndia.com home page"><img class="logo-img" src="../pictures/00-index/sikhsinindia.png" alt="Sikhs In India Logo"></a>
+      </div>
+      <div class="hero">
+        <div class="hero-title">Bulk Upload <span>Members</span></div>
+      </div>
+    </div>
+
+    <div class="intro">
+      Administrative Terminal &bull; Add many members at once from an Excel file
+    </div>
+
+    <div class="wrapper">
+
+      <!-- STEP 1: CHOOSE FILE -->
+      <div class="panel">
+        <h3>1. Choose the Excel file</h3>
+        <p>The first sheet must have a header row with these columns (any order; extra columns are ignored):
+          <code>Name</code>, <code>GName</code>, <code>Email</code>, <code>Email_Correct</code>,
+          <code>Country_Code</code>, <code>Mobile</code>, <code>Mobile_Correct</code>.</p>
+        <ul>
+          <li><strong>Blank Email</strong> &rarr; a random placeholder email (<code>noemail.&hellip;@sikhsinindia.invalid</code>) is generated and <code>Email_Correct</code> is set to <strong>No</strong>.</li>
+          <li><strong>Blank Mobile</strong> &rarr; a random 10-digit placeholder number starting with 1 is generated and <code>Mobile_Correct</code> is set to <strong>No</strong>.</li>
+          <li><code>Email_Correct</code> / <code>Mobile_Correct</code> accept Yes/No, Y/N, True/False or 1/0. A blank cell counts as No.</li>
+          <li>Blank <code>Country_Code</code> becomes <code>+91</code>. Blank GName uses Name (and the other way round).</li>
+          <li>Emails or mobiles repeated in the file, or a mobile already used by another member, are shown as errors and not uploaded.</li>
+        </ul>
+        <div class="upload-row">
+          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+          <button type="button" class="btn-alt" style="margin-bottom:0" onclick="downloadTemplate()">Download Blank Template</button>
+        </div>
+        <div class="upload-row">
+          <label class="opt-label"><input type="checkbox" id="updateExisting" onchange="rebuildPlan()">
+            If the email already belongs to a member, update their 7 fields (otherwise those rows are skipped)</label>
+        </div>
+      </div>
+
+      <!-- STEP 2: PREVIEW -->
+      <div id="previewPanel" class="hidden">
+        <h3>2. Check the preview, then upload</h3>
+        <div id="summary" class="summary"></div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>Action</th>
+                <th>Name</th>
+                <th>GName</th>
+                <th>Email</th>
+                <th>Email_Correct</th>
+                <th>Country_Code</th>
+                <th>Mobile</th>
+                <th>Mobile_Correct</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="previewBody"></tbody>
+          </table>
+        </div>
+        <div class="bulk-save-row">
+          <button type="button" id="uploadBtn" class="btn-main" onclick="uploadPlan()">Upload Members</button>
+          <button type="button" id="errorsBtn" class="btn-alt hidden" style="margin-left:10px" onclick="downloadErrorRows()">Download Error Rows</button>
+          <p id="uploadStatus"></p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-content">
+        <a href="./01d-edit.html" class="btn-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 12H5M5 12l7-7M5 12l7 7" />
+          </svg>
+          Back
+        </a>
+        <div class="footer-note">
+          Nothing is written until you press Upload Members. New members are stored in the <strong>sikhdatabaseindia</strong> directory under their email, exactly as the Quick Field Editor stores them. When updating existing members only Name, GName, Email, Email_Correct, Country_Code, Mobile and Mobile_Correct are changed; every other stored field is left as it is.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDq35pvLrPM_HwfJq6TEBbKVJqBapaweEU",
+      authDomain: "sikhsinindia-67a6b.firebaseapp.com",
+      projectId: "sikhsinindia-67a6b",
+      storageBucket: "sikhsinindia-67a6b.appspot.com",
+      messagingSenderId: "622603668882",
+      appId: "1:622603668882:web:953c6a07864b235fdd054b",
+      measurementId: "G-LHNTFNW14H"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const MEMBERS_COLLECTION = "sikhdatabaseindia";
+
+    let sheetRows = [];      // rows of the chosen file, keyed by its own headers
+    let existingMembers = null; // [{docId, Email, Mobile}] loaded once per file pick
+    let plan = [];
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function setStatus(text, color) {
+      const el = document.getElementById('uploadStatus');
+      el.style.color = color || 'var(--gold)';
+      el.innerHTML = text;
+    }
+
+    function downloadTemplate() {
+      const ws = XLSX.utils.aoa_to_sheet([
+        MemberBulkImport.FIELDS,
+        ['Harpreet Singh', 'Harpreet Ji', 'harpreet@example.com', 'Yes', '+91', '9876543210', 'Yes'],
+        ['Simran Kaur', 'Simran Ji', '', 'No', '+91', '', 'No']
+      ]);
+      ws['!cols'] = MemberBulkImport.FIELDS.map(() => ({ wch: 18 }));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Members');
+      XLSX.writeFile(wb, 'members-bulk-upload-template.xlsx');
+    }
+
+    async function loadExistingMembers() {
+      const snap = await db.collection(MEMBERS_COLLECTION).get();
+      return snap.docs.map(d => {
+        const x = d.data();
+        return { docId: d.id, Email: x.Email, Mobile: x.Mobile };
+      });
+    }
+
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      document.getElementById('previewPanel').classList.add('hidden');
+      if (!file) return;
+      setStatus('');
+      try {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        sheetRows = XLSX.utils.sheet_to_json(ws, { defval: '', raw: true });
+        newSeed();
+        const headers = (XLSX.utils.sheet_to_json(ws, { header: 1, blankrows: false })[0] || []).map(String);
+        const { missing } = MemberBulkImport.mapHeaders(headers);
+        if (missing.length) {
+          alert('These columns were not found in the first sheet: ' + missing.join(', ') +
+            '\n\nThe header row must contain Name, GName, Email, Email_Correct, Country_Code, Mobile and Mobile_Correct. Missing columns are treated as blank.');
+        }
+        if (!sheetRows.length) { alert('The first sheet has no data rows.'); return; }
+        document.getElementById('previewPanel').classList.remove('hidden');
+        document.getElementById('previewBody').innerHTML = '<tr><td colspan="10" style="text-align:center;padding:18px;color:var(--gold);font-weight:700">Checking against existing members...</td></tr>';
+        existingMembers = await loadExistingMembers();
+        rebuildPlan();
+      } catch (err) {
+        console.error(err);
+        alert('Could not read the file: ' + err.message);
+      }
+    });
+
+    function rebuildPlan() {
+      if (!sheetRows.length || !existingMembers) return;
+      plan = MemberBulkImport.buildPlan(sheetRows, existingMembers, {
+        updateExisting: document.getElementById('updateExisting').checked,
+        rng: seededRandom(rngSeed)
+      });
+      renderPlan();
+    }
+
+    // Placeholders come from a generator seeded once per chosen file, so
+    // re-building the preview (ticking "update", the re-check before upload)
+    // gives the same random emails/mobiles that the preview showed.
+    let rngSeed = 0;
+    function newSeed() {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      rngSeed = a[0];
+    }
+    function seededRandom(seed) { // mulberry32
+      return function () {
+        seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function boolCell(v, generated) {
+      if (v === undefined) return '<td>(kept)</td>';
+      return `<td class="${v ? 'yes' : 'no'}${generated ? ' generated' : ''}">${v ? 'Yes' : 'No'}</td>`;
+    }
+
+    function renderPlan() {
+      const counts = { new: 0, update: 0, skip: 0, error: 0 };
+      let genEmail = 0, genMobile = 0;
+      const html = plan.map(p => {
+        counts[p.action]++;
+        const d = p.data || {};
+        const emailGen = p.notes.some(n => n.startsWith('Email blank'));
+        const mobileGen = p.notes.some(n => n.startsWith('Mobile blank — random'));
+        if (p.action === 'new' || p.action === 'update') { if (emailGen) genEmail++; if (mobileGen) genMobile++; }
+        const label = { new: 'Add', update: 'Update', skip: 'Skip', error: 'Error' }[p.action];
+        if (!p.data) {
+          return `<tr><td>${p.rowNumber}</td><td class="act ${p.action}">${label}</td><td colspan="7"></td><td class="notes">${escapeHtml(p.notes.join('; '))}</td></tr>`;
+        }
+        return `<tr>
+          <td>${p.rowNumber}</td>
+          <td class="act ${p.action}">${label}</td>
+          <td>${escapeHtml(d.Name)}</td>
+          <td>${escapeHtml(d.GName)}</td>
+          <td class="${emailGen ? 'generated' : ''}">${escapeHtml(d.Email)}</td>
+          ${boolCell(d.Email_Correct, emailGen)}
+          <td>${escapeHtml(d.Country_Code)}</td>
+          <td class="${mobileGen ? 'generated' : ''}">${d.Mobile === undefined ? '(kept)' : escapeHtml(d.Mobile)}</td>
+          ${boolCell(d.Mobile_Correct, mobileGen)}
+          <td class="notes">${escapeHtml(p.notes.join('; '))}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('previewBody').innerHTML = html;
+      document.getElementById('summary').innerHTML =
+        `<span class="pill">${plan.length} rows</span>` +
+        `<span class="pill new">${counts.new} to add</span>` +
+        `<span class="pill update">${counts.update} to update</span>` +
+        `<span class="pill skip">${counts.skip} skipped</span>` +
+        `<span class="pill error">${counts.error} errors</span>` +
+        `<span class="pill gen">${genEmail} random emails &bull; ${genMobile} random mobiles</span>`;
+      const writes = counts.new + counts.update;
+      const btn = document.getElementById('uploadBtn');
+      btn.disabled = writes === 0;
+      btn.textContent = writes ? `Upload ${writes} Member${writes === 1 ? '' : 's'}` : 'Nothing to Upload';
+      document.getElementById('errorsBtn').classList.toggle('hidden', counts.error === 0);
+      setStatus(counts.error ? 'Rows marked Error will not be uploaded. Fix them in the file and upload it again, or download them with the button above.' : '');
+    }
+
+    async function uploadPlan() {
+      const todo = plan.filter(p => p.action === 'new' || p.action === 'update');
+      if (!todo.length) return;
+      if (!confirm(`Upload ${todo.length} member record(s) to the directory now?`)) return;
+
+      const btn = document.getElementById('uploadBtn');
+      btn.disabled = true;
+      setStatus('Re-checking for members added since the preview...');
+
+      try {
+        // Another admin may have added members since the preview: re-plan
+        // against the current directory so no record is overwritten by surprise.
+        existingMembers = await loadExistingMembers();
+        const before = todo.length;
+        rebuildPlan();
+        const fresh = plan.filter(p => p.action === 'new' || p.action === 'update');
+        if (fresh.length !== before) {
+          setStatus('The directory changed while you were previewing. The preview has been refreshed &mdash; please check it and press Upload again.', '#d93838');
+          return;
+        }
+
+        const chunkSize = 450; // under Firestore's 500-write batch limit
+        let done = 0;
+        for (let i = 0; i < fresh.length; i += chunkSize) {
+          const batch = db.batch();
+          fresh.slice(i, i + chunkSize).forEach(p => {
+            const ref = db.collection(MEMBERS_COLLECTION).doc(p.docId);
+            if (p.action === 'new') {
+              batch.set(ref, Object.assign({}, p.data, { Date_created: firebase.firestore.FieldValue.serverTimestamp() }));
+            } else {
+              batch.set(ref, p.data, { merge: true });
+            }
+          });
+          await batch.commit();
+          done += Math.min(chunkSize, fresh.length - i);
+          setStatus(`Uploaded ${done} of ${fresh.length}...`);
+        }
+
+        const added = fresh.filter(p => p.action === 'new').length;
+        const updated = fresh.length - added;
+        existingMembers = await loadExistingMembers();
+        rebuildPlan(); // uploaded rows now show as existing members
+        setStatus(`Done: ${added} member(s) added, ${updated} updated.`, '#1e8a3c');
+      } catch (err) {
+        console.error(err);
+        setStatus('Upload failed: ' + escapeHtml(err.message) + '. Records in batches already committed are saved; re-open the file to see what is left.', '#d93838');
+      } finally {
+        btn.disabled = !plan.some(p => p.action === 'new' || p.action === 'update');
+      }
+    }
+
+    function downloadErrorRows() {
+      const errs = plan.filter(p => p.action === 'error');
+      if (!errs.length) return;
+      const rows = errs.map(p => Object.assign({ 'Sheet Row': p.rowNumber, 'Error': p.notes.join('; ') }, p.source));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Errors');
+      XLSX.writeFile(wb, 'members-upload-errors.xlsx');
+    }
+  </script>
+</body>
+
+</html>
