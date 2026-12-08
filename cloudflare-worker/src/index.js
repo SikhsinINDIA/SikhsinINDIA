@@ -1152,6 +1152,8 @@ async function runAkhandPathReminders(env) {
   const log = [];
   if (!env.WA_STATUS) return ["WA_STATUS KV missing — reminders skipped"];
   const now = Date.now();
+  // Heartbeat, read back by the public "reminder_status" action.
+  await env.WA_STATUS.put("rem:lastrun", new Date(now).toISOString());
   const sessions = await fsScheduledSessions();
   for (const s of sessions) {
     const start = s.start_at instanceof Date ? s.start_at.getTime() : NaN;
@@ -1169,6 +1171,29 @@ async function runAkhandPathReminders(env) {
     }
   }
   return log;
+}
+
+/* Public, read-only health check for the reminders (action "reminder_status"):
+   when the cron last ran, and for each scheduled program its start, Madh and
+   Samapti times and which reminders have gone out. No names, emails or
+   phone numbers. */
+async function akhandPathReminderStatus(env) {
+  const lastRun = env.WA_STATUS ? await env.WA_STATUS.get("rem:lastrun") : null;
+  const sessions = await fsScheduledSessions();
+  const out = [];
+  for (const s of sessions) {
+    const start = s.start_at instanceof Date ? s.start_at.getTime() : NaN;
+    if (!isFinite(start)) continue;
+    const end = start + (Number(s.duration_hours) || REM_DEFAULT_DURATION_HOURS) * 3600 * 1000;
+    const times = { start, madh: start + REM_MADH_OFFSET_MS, end };
+    const row = { id: s.id };
+    for (const kind of ["start", "madh", "end"]) {
+      const sentAt = env.WA_STATUS ? await env.WA_STATUS.get(`rem:${s.id}:${kind}`) : null;
+      row[kind] = { at: new Date(times[kind]).toISOString(), reminder_sent: sentAt || (s[REM_KINDS[kind].flag] ? "yes (old GitHub job)" : null) };
+    }
+    out.push(row);
+  }
+  return { now: new Date().toISOString(), cron_last_run: lastRun, sessions: out };
 }
 
 export default {
@@ -1227,6 +1252,14 @@ export default {
     // Public: acknowledgement to the sponsor of a just-submitted Akhand
     // Path request. Recipient and wording come from Firestore and this
     // file, never from the caller — see sendRequestAck.
+    if (payload.action === "reminder_status") {
+      try {
+        return json(await akhandPathReminderStatus(env), 200);
+      } catch (err) {
+        return json({ error: String(err.message || err) }, 502);
+      }
+    }
+
     if (payload.action === "request_ack") {
       try {
         return json(await sendRequestAck(env, payload), 200);
