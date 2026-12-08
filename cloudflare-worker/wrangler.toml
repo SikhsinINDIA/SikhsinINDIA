@@ -46,3 +46,8 @@ ADMIN_NOTIFY_WHATSAPP = "+971521821108"
 [[kv_namespaces]]
 binding = "WA_STATUS"
 id = "18ccfcd5226744e6a90d6a0df77e9980"
+
+# Cron trigger: every 5 minutes the Worker's scheduled() handler sends the
+# Akhand Path start / Madh / Samapti reminders (see runAkhandPathReminders).
+[triggers]
+crons = ["*/5 * * * *"]

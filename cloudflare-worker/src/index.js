@@ -1044,7 +1044,137 @@ async function sendRequestAck(env, { requestId }) {
   return { sent: true };
 }
 
+/* ---------------- Akhand Path reminders (Cloudflare cron) ----------------
+   Runs every 5 minutes from the Worker's cron trigger (wrangler.toml
+   [triggers]). GitHub's own schedule for scripts/send-akhand-path-reminders.js
+   proved unreliable (in Dec 2026 it ran only 3 times in 38 hours and missed
+   program #17's start reminder), so the reminders moved here.
+
+   For every "scheduled" program it sends a reminder about 1 hour before the
+   start, the Madh (Ang 705) and the Samapti to the admin, the sponsor and
+   every invitee, by email and WhatsApp, exactly like the old script.
+   Firestore is read with the public web key (the akhand_path docs and their
+   invitees are publicly readable). "Sent" marks live in the WA_STATUS KV as
+   rem:<id>:<kind>; a session already marked start_reminder_sent /
+   madh_reminder_sent / end_reminder_sent in Firestore by the old script is
+   never sent again either. */
+const REM_ADMIN_EMAIL = "sikhsinindia@gmail.com";
+const REM_ADMIN_WHATSAPP = "+971521821108";
+const REM_DEFAULT_DURATION_HOURS = 54.47;
+// The Madh (Ang 705) is 1:21 into Video 43: (150840 + 81) / 1.5 s after the start.
+const REM_MADH_OFFSET_MS = ((150840 + 81) / 1.5) * 1000;
+const REM_MADH_VIDEO_LINK = "https://youtu.be/rhFmz9Iw2N4?t=81";
+const REM_KINDS = {
+  start: { flag: "start_reminder_sent", label: "Start", happens: "begins", subject: "begins in about 1 hour", template: "akhand_path_reminder_start" },
+  madh: { flag: "madh_reminder_sent", label: "Madh (Ang 705)", happens: "reaches the Madh (Ang 705)", subject: "reaches the Madh (Ang 705) in about 1 hour", template: "akhand_path_reminder_madh" },
+  end: { flag: "end_reminder_sent", label: "Samapti", happens: "concludes (Samapti)", subject: "concludes in about 1 hour", template: "akhand_path_reminder_end" }
+};
+// Send when the event is between 40 and 65 minutes away (the cron runs
+// every 5 minutes, so every reminder gets several chances).
+const REM_EARLIEST_MS = 65 * 60 * 1000;
+const REM_LATEST_MS = 40 * 60 * 1000;
+const FS_BASE = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+
+function fsFields(fields) {
+  const o = {};
+  for (const [k, v] of Object.entries(fields || {})) o[k] = firestoreValue(v);
+  return o;
+}
+
+async function fsScheduledSessions() {
+  const res = await fetch(`${FS_BASE()}:runQuery?key=${FIREBASE_WEB_API_KEY}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "akhand_path" }], where: { fieldFilter: { field: { fieldPath: "status" }, op: "EQUAL", value: { stringValue: "scheduled" } } } } })
+  });
+  if (!res.ok) throw new Error(`Firestore query failed (HTTP ${res.status})`);
+  const rows = await res.json();
+  return rows.filter((r) => r.document).map((r) => ({ id: r.document.name.split("/").pop(), ...fsFields(r.document.fields) }));
+}
+
+async function fsInvitees(sessionId) {
+  const out = [];
+  let pageToken = "";
+  do {
+    const res = await fetch(`${FS_BASE()}/akhand_path/${encodeURIComponent(sessionId)}/invitees?key=${FIREBASE_WEB_API_KEY}&pageSize=300${pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : ""}`);
+    if (!res.ok) throw new Error(`Invitee list failed (HTTP ${res.status})`);
+    const j = await res.json();
+    for (const d of j.documents || []) out.push({ id: d.name.split("/").pop(), ...fsFields(d.fields) });
+    pageToken = j.nextPageToken || "";
+  } while (pageToken);
+  return out;
+}
+
+async function remSafe(label, fn, log) {
+  try { await fn(); log.push("OK " + label); } catch (err) { log.push("FAILED " + label + ": " + (err.message || err)); }
+}
+
+async function sendAkhandPathReminder(env, session, kind, eventTime, log) {
+  const k = REM_KINDS[kind];
+  const link = `https://sikhsinindia.com/03-nitnem/03-06-akhand-path/index.html?session=${session.id}`;
+  const when = ackFormatTime(eventTime, session.requester_timezone);
+  const subject = `Reminder: Akhand Path ${k.subject} — ${session.name || ""}`;
+  const body = (greeting) => `Dear ${greeting},
+
+Sat Sri Akaal!
+Waheguru ji ka Khalsa, Waheguru ji ki Fateh!
+
+This is a reminder that the Akhand Path Sahib Ji dedicated to ${session.name || ""}${session.purpose ? " on occasion of " + session.purpose : ""}, sponsored by ${session.sponsor || ""}, ${k.happens} in about 1 hour:
+
+${k.label}: ${when}
+
+Session Link: ${link}
+${kind === "madh" ? `Watch Ang 705: ${REM_MADH_VIDEO_LINK}
+` : ""}
+Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!
+Team – SikhsinIndia.com
+Email: ${REM_ADMIN_EMAIL}`;
+  const params = kind === "madh"
+    ? [session.name || "", session.purpose || "", when, link, REM_MADH_VIDEO_LINK, "Sikhs In India"]
+    : [session.name || "", session.purpose || "", when, link, "Sikhs In India"];
+  const wa = (to) => sendWhatsAppTemplate(env, { to, templateName: k.template, languageCode: "en", params });
+  const mail = (to, greeting) => sendEmail(env, { to, subject, text: body(greeting) });
+
+  log.push(`Sending ${kind} reminder for #${session.id} (${session.name || "untitled"})`);
+  await remSafe("admin email", () => mail(REM_ADMIN_EMAIL, "Admin"), log);
+  await remSafe("admin WhatsApp", () => wa(REM_ADMIN_WHATSAPP), log);
+  if (session.email) await remSafe("sponsor email", () => mail(session.email, session.sponsor || "Sponsor"), log);
+  if (session.mobie) await remSafe("sponsor WhatsApp", () => wa(session.mobie), log);
+  let invitees = [];
+  await remSafe("invitee list", async () => { invitees = await fsInvitees(session.id); }, log);
+  for (const inv of invitees) {
+    if (inv.mail) await remSafe(`invitee email (${inv.mail})`, () => mail(inv.mail, inv.gname || inv.name || "Sangat Ji"), log);
+    if (inv.phone && inv.wa_consent) await remSafe(`invitee WhatsApp (${inv.mail || inv.id})`, () => wa(inv.phone), log);
+  }
+}
+
+async function runAkhandPathReminders(env) {
+  const log = [];
+  if (!env.WA_STATUS) return ["WA_STATUS KV missing — reminders skipped"];
+  const now = Date.now();
+  const sessions = await fsScheduledSessions();
+  for (const s of sessions) {
+    const start = s.start_at instanceof Date ? s.start_at.getTime() : NaN;
+    if (!isFinite(start)) continue;
+    const end = start + (Number(s.duration_hours) || REM_DEFAULT_DURATION_HOURS) * 3600 * 1000;
+    const times = { start, madh: start + REM_MADH_OFFSET_MS, end };
+    for (const kind of ["start", "madh", "end"]) {
+      if (kind === "madh" && times.madh >= times.end) continue;
+      const lead = times[kind] - now;
+      if (lead > REM_EARLIEST_MS || lead <= REM_LATEST_MS) continue;
+      const key = `rem:${s.id}:${kind}`;
+      if (s[REM_KINDS[kind].flag] || (await env.WA_STATUS.get(key))) continue;
+      await env.WA_STATUS.put(key, new Date(now).toISOString(), { expirationTtl: 30 * 86400 });
+      await sendAkhandPathReminder(env, s, kind, new Date(times[kind]), log);
+    }
+  }
+  return log;
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runAkhandPathReminders(env).then((log) => { if (log.length) console.log(log.join("\n")); }).catch((err) => console.error("Akhand Path reminders failed:", err)));
+  },
   async fetch(request, env) {
     const corsHeaders = {
       "Access-Control-Allow-Origin": "*",
