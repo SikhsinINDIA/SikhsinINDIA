@@ -1,0 +1,20 @@
+name: Akhand Path Reminder Status
+
+# Read-only check: asks the Cloudflare Worker's public "reminder_status"
+# action when its 5-minute cron last ran and, for every scheduled Akhand
+# Path program, when the Start / Madh / Samapti reminders went out.
+# Sends nothing. Run it from the Actions tab (Run workflow) and read the
+# "Show reminder status" step's log.
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show reminder status
+        run: |
+          curl -sS -X POST https://sikhsinindia-email.sikhsinindia.workers.dev \
+            -H 'Content-Type: application/json' \
+            -d '{"action":"reminder_status"}' | python3 -m json.tool
