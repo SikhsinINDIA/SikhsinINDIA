@@ -1,36 +1,56 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-10",
-  "dateDisplay": "10 December 2026",
-  "ang": 708,
-  "raagGurmukhi": "ਰਾਗੁ ਜੈਤਸਰੀ",
-  "raagEnglish": "Raag Jaithsree",
-  "writerEnglish": "Guru Arjan Dev Ji",
-  "titleGurmukhi": "ਸਲੋਕ ॥",
-  "titleEnglish": "Shalok:",
-  "verseGurmukhi": "ਰਾਜ ਕਪਟੰ ਰੂਪ ਕਪਟੰ ਧਨ ਕਪਟੰ ਕੁਲ ਗਰਬਤਹ ॥",
-  "verseTranslation": "Power is fraudulent, beauty is fraudulent, and wealth is fraudulent, as is pride of ancestry.",
+  "date": "2026-12-11",
+  "dateDisplay": "11 December 2026",
+  "ang": 666,
+  "raagGurmukhi": "ਰਾਗੁ ਧਨਾਸਰੀ",
+  "raagEnglish": "Raag Dhanaasree",
+  "writerEnglish": "Guru Amar Daas Ji",
+  "titleGurmukhi": "ਰਾਗੁ ਧਨਾਸਿਰੀ ਮਹਲਾ ੩ ਘਰੁ ੪",
+  "titleEnglish": "Raag Dhanaasaree, Third Mehla, Fourth House:",
+  "verseGurmukhi": "ਹਮ ਭੀਖਕ ਭੇਖਾਰੀ ਤੇਰੇ ਤੂ ਨਿਜ ਪਤਿ ਹੈ ਦਾਤਾ ॥",
+  "verseTranslation": "I am just a poor beggar of Yours; You are Your Own Lord Master, You are the Great Giver.",
   "verses": [
     {
-      "gurmukhi": "ਸਲੋਕ ॥",
-      "translation": "Shalok:"
+      "gurmukhi": "ਰਾਗੁ ਧਨਾਸਿਰੀ ਮਹਲਾ ੩ ਘਰੁ ੪",
+      "translation": "Raag Dhanaasaree, Third Mehla, Fourth House:"
     },
     {
-      "gurmukhi": "ਰਾਜ ਕਪਟੰ ਰੂਪ ਕਪਟੰ ਧਨ ਕਪਟੰ ਕੁਲ ਗਰਬਤਹ ॥",
-      "translation": "Power is fraudulent, beauty is fraudulent, and wealth is fraudulent, as is pride of ancestry."
+      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
     },
     {
-      "gurmukhi": "ਸੰਚੰਤਿ ਬਿਖਿਆ ਛਲੰ ਛਿਦ੍ਰੰ ਨਾਨਕ ਬਿਨੁ ਹਰਿ ਸੰਗਿ ਨ ਚਾਲਤੇ ॥੧॥",
-      "translation": "One may gather poison through deception and fraud, O Nanak, but without the Lord, nothing shall go along with him in the end. ||1||"
+      "gurmukhi": "ਹਮ ਭੀਖਕ ਭੇਖਾਰੀ ਤੇਰੇ ਤੂ ਨਿਜ ਪਤਿ ਹੈ ਦਾਤਾ ॥",
+      "translation": "I am just a poor beggar of Yours; You are Your Own Lord Master, You are the Great Giver."
     },
     {
-      "gurmukhi": "ਪੇਖੰਦੜੋ ਕੀ ਭੁਲੁ ਤੁੰਮਾ ਦਿਸਮੁ ਸੋਹਣਾ ॥",
-      "translation": "Beholding the bitter melon, he is deceived, since it appears so pretty"
+      "gurmukhi": "ਹੋਹੁ ਦੈਆਲ ਨਾਮੁ ਦੇਹੁ ਮੰਗਤ ਜਨ ਕੰਉ ਸਦਾ ਰਹਉ ਰੰਗਿ ਰਾਤਾ ॥੧॥",
+      "translation": "Be Merciful, and bless me, a humble beggar, with Your Name, so that I may forever remain imbued with Your Love. ||1||"
     },
     {
-      "gurmukhi": "ਅਢੁ ਨ ਲਹੰਦੜੋ ਮੁਲੁ ਨਾਨਕ ਸਾਥਿ ਨ ਜੁਲਈ ਮਾਇਆ ॥੨॥",
-      "translation": "But it is not worth even a shell, O Nanak; the riches of Maya will not go along with anyone. ||2||"
+      "gurmukhi": "ਹੰਉ ਬਲਿਹਾਰੈ ਜਾਉ ਸਾਚੇ ਤੇਰੇ ਨਾਮ ਵਿਟਹੁ ॥",
+      "translation": "I am a sacrifice to Your Name, O True Lord."
+    },
+    {
+      "gurmukhi": "ਕਰਣ ਕਾਰਣ ਸਭਨਾ ਕਾ ਏਕੋ ਅਵਰੁ ਨ ਦੂਜਾ ਕੋਈ ॥੧॥ ਰਹਾਉ ॥",
+      "translation": "The One Lord is the Cause of causes; there is no other at all. ||1||Pause||"
+    },
+    {
+      "gurmukhi": "ਬਹੁਤੇ ਫੇਰ ਪਏ ਕਿਰਪਨ ਕਉ ਅਬ ਕਿਛੁ ਕਿਰਪਾ ਕੀਜੈ ॥",
+      "translation": "I was wretched; I wandered through so many cycles of reincarnation. Now, Lord, please bless me with Your Grace."
+    },
+    {
+      "gurmukhi": "ਹੋਹੁ ਦਇਆਲ ਦਰਸਨੁ ਦੇਹੁ ਅਪੁਨਾ ਐਸੀ ਬਖਸ ਕਰੀਜੈ ॥੨॥",
+      "translation": "Be merciful, and grant me the Blessed Vision of Your Darshan; please grant me such a gift. ||2||"
+    },
+    {
+      "gurmukhi": "ਭਨਤਿ ਨਾਨਕ ਭਰਮ ਪਟ ਖੂਲੑੇ ਗੁਰ ਪਰਸਾਦੀ ਜਾਨਿਆ ॥",
+      "translation": "Prays Nanak, the shutters of doubt have been opened wide; by Guru's Grace, I have come to know the Lord."
+    },
+    {
+      "gurmukhi": "ਸਾਚੀ ਲਿਵ ਲਾਗੀ ਹੈ ਭੀਤਰਿ ਸਤਿਗੁਰ ਸਿਉ ਮਨੁ ਮਾਨਿਆ ॥੩॥੧॥੯॥",
+      "translation": "I am filled to overflowing with true love; my mind is pleased and appeased by the True Guru. ||3||1||9||"
     }
   ],
-  "updated": "2026-12-10T15:36:15.736Z"
+  "updated": "2026-12-11T16:44:17.105Z"
 };
