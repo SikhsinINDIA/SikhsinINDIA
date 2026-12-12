@@ -1,56 +1,84 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-11",
-  "dateDisplay": "11 December 2026",
-  "ang": 666,
-  "raagGurmukhi": "ਰਾਗੁ ਧਨਾਸਰੀ",
-  "raagEnglish": "Raag Dhanaasree",
-  "writerEnglish": "Guru Amar Daas Ji",
-  "titleGurmukhi": "ਰਾਗੁ ਧਨਾਸਿਰੀ ਮਹਲਾ ੩ ਘਰੁ ੪",
-  "titleEnglish": "Raag Dhanaasaree, Third Mehla, Fourth House:",
-  "verseGurmukhi": "ਹਮ ਭੀਖਕ ਭੇਖਾਰੀ ਤੇਰੇ ਤੂ ਨਿਜ ਪਤਿ ਹੈ ਦਾਤਾ ॥",
-  "verseTranslation": "I am just a poor beggar of Yours; You are Your Own Lord Master, You are the Great Giver.",
+  "date": "2026-12-12",
+  "dateDisplay": "12 December 2026",
+  "ang": 723,
+  "raagGurmukhi": "ਰਾਗੁ ਤਿਲੰਗ",
+  "raagEnglish": "Raag Tilang",
+  "writerEnglish": "Guru Arjan Dev Ji",
+  "titleGurmukhi": "ਤਿਲੰਗ ਘਰੁ ੨ ਮਹਲਾ ੫ ॥",
+  "titleEnglish": "Tilang, Second House, Fifth Mehla:",
+  "verseGurmukhi": "ਤੁਧੁ ਬਿਨੁ ਦੂਜਾ ਨਾਹੀ ਕੋਇ ॥",
+  "verseTranslation": "There is no other than You, Lord.",
   "verses": [
     {
-      "gurmukhi": "ਰਾਗੁ ਧਨਾਸਿਰੀ ਮਹਲਾ ੩ ਘਰੁ ੪",
-      "translation": "Raag Dhanaasaree, Third Mehla, Fourth House:"
+      "gurmukhi": "ਤਿਲੰਗ ਘਰੁ ੨ ਮਹਲਾ ੫ ॥",
+      "translation": "Tilang, Second House, Fifth Mehla:"
     },
     {
-      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
-      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
+      "gurmukhi": "ਤੁਧੁ ਬਿਨੁ ਦੂਜਾ ਨਾਹੀ ਕੋਇ ॥",
+      "translation": "There is no other than You, Lord."
     },
     {
-      "gurmukhi": "ਹਮ ਭੀਖਕ ਭੇਖਾਰੀ ਤੇਰੇ ਤੂ ਨਿਜ ਪਤਿ ਹੈ ਦਾਤਾ ॥",
-      "translation": "I am just a poor beggar of Yours; You are Your Own Lord Master, You are the Great Giver."
+      "gurmukhi": "ਤੂ ਕਰਤਾਰੁ ਕਰਹਿ ਸੋ ਹੋਇ ॥",
+      "translation": "You are the Creator; whatever You do, that alone happens."
     },
     {
-      "gurmukhi": "ਹੋਹੁ ਦੈਆਲ ਨਾਮੁ ਦੇਹੁ ਮੰਗਤ ਜਨ ਕੰਉ ਸਦਾ ਰਹਉ ਰੰਗਿ ਰਾਤਾ ॥੧॥",
-      "translation": "Be Merciful, and bless me, a humble beggar, with Your Name, so that I may forever remain imbued with Your Love. ||1||"
+      "gurmukhi": "ਤੇਰਾ ਜੋਰੁ ਤੇਰੀ ਮਨਿ ਟੇਕ ॥",
+      "translation": "You are the strength, and You are the support of the mind."
     },
     {
-      "gurmukhi": "ਹੰਉ ਬਲਿਹਾਰੈ ਜਾਉ ਸਾਚੇ ਤੇਰੇ ਨਾਮ ਵਿਟਹੁ ॥",
-      "translation": "I am a sacrifice to Your Name, O True Lord."
+      "gurmukhi": "ਸਦਾ ਸਦਾ ਜਪਿ ਨਾਨਕ ਏਕ ॥੧॥",
+      "translation": "Forever and ever, meditate, O Nanak, on the One. ||1||"
     },
     {
-      "gurmukhi": "ਕਰਣ ਕਾਰਣ ਸਭਨਾ ਕਾ ਏਕੋ ਅਵਰੁ ਨ ਦੂਜਾ ਕੋਈ ॥੧॥ ਰਹਾਉ ॥",
-      "translation": "The One Lord is the Cause of causes; there is no other at all. ||1||Pause||"
+      "gurmukhi": "ਸਭ ਊਪਰਿ ਪਾਰਬ੍ਰਹਮੁ ਦਾਤਾਰੁ ॥",
+      "translation": "The Great Giver is the Supreme Lord God over all."
     },
     {
-      "gurmukhi": "ਬਹੁਤੇ ਫੇਰ ਪਏ ਕਿਰਪਨ ਕਉ ਅਬ ਕਿਛੁ ਕਿਰਪਾ ਕੀਜੈ ॥",
-      "translation": "I was wretched; I wandered through so many cycles of reincarnation. Now, Lord, please bless me with Your Grace."
+      "gurmukhi": "ਤੇਰੀ ਟੇਕ ਤੇਰਾ ਆਧਾਰੁ ॥ ਰਹਾਉ ॥",
+      "translation": "You are our support, You are our sustainer. ||Pause||"
     },
     {
-      "gurmukhi": "ਹੋਹੁ ਦਇਆਲ ਦਰਸਨੁ ਦੇਹੁ ਅਪੁਨਾ ਐਸੀ ਬਖਸ ਕਰੀਜੈ ॥੨॥",
-      "translation": "Be merciful, and grant me the Blessed Vision of Your Darshan; please grant me such a gift. ||2||"
+      "gurmukhi": "ਹੈ ਤੂਹੈ ਤੂ ਹੋਵਨਹਾਰ ॥ ਅਗਮ ਅਗਾਧਿ ਊਚ ਆਪਾਰ ॥",
+      "translation": "You are, You are, and You shall ever be, O inaccessible, unfathomable, lofty and infinite Lord."
     },
     {
-      "gurmukhi": "ਭਨਤਿ ਨਾਨਕ ਭਰਮ ਪਟ ਖੂਲੑੇ ਗੁਰ ਪਰਸਾਦੀ ਜਾਨਿਆ ॥",
-      "translation": "Prays Nanak, the shutters of doubt have been opened wide; by Guru's Grace, I have come to know the Lord."
+      "gurmukhi": "ਜੋ ਤੁਧੁ ਸੇਵਹਿ ਤਿਨ ਭਉ ਦੁਖੁ ਨਾਹਿ ॥",
+      "translation": "Those who serve You, are not touched by fear or suffering."
     },
     {
-      "gurmukhi": "ਸਾਚੀ ਲਿਵ ਲਾਗੀ ਹੈ ਭੀਤਰਿ ਸਤਿਗੁਰ ਸਿਉ ਮਨੁ ਮਾਨਿਆ ॥੩॥੧॥੯॥",
-      "translation": "I am filled to overflowing with true love; my mind is pleased and appeased by the True Guru. ||3||1||9||"
+      "gurmukhi": "ਗੁਰ ਪਰਸਾਦਿ ਨਾਨਕ ਗੁਣ ਗਾਹਿ ॥੨॥",
+      "translation": "By Guru's Grace, O Nanak, sing the Glorious Praises of the Lord. ||2||"
+    },
+    {
+      "gurmukhi": "ਜੋ ਦੀਸੈ ਸੋ ਤੇਰਾ ਰੂਪੁ ॥ ਗੁਣ ਨਿਧਾਨ ਗੋਵਿੰਦ ਅਨੂਪ ॥",
+      "translation": "Whatever is seen, is Your form, O treasure of virtue, O Lord of the Universe, O Lord of incomparable beauty."
+    },
+    {
+      "gurmukhi": "ਸਿਮਰਿ ਸਿਮਰਿ ਸਿਮਰਿ ਜਨ ਸੋਇ ॥",
+      "translation": "Remembering, remembering, remembering the Lord in meditation, His humble servant becomes like Him."
+    },
+    {
+      "gurmukhi": "ਨਾਨਕ ਕਰਮਿ ਪਰਾਪਤਿ ਹੋਇ ॥੩॥",
+      "translation": "O Nanak, by His Grace, we obtain Him. ||3||"
+    },
+    {
+      "gurmukhi": "ਜਿਨਿ ਜਪਿਆ ਤਿਸ ਕਉ ਬਲਿਹਾਰ ॥",
+      "translation": "I am a sacrifice to those who meditate on the Lord."
+    },
+    {
+      "gurmukhi": "ਤਿਸ ਕੈ ਸੰਗਿ ਤਰੈ ਸੰਸਾਰ ॥",
+      "translation": "Associating with them, the whole world is saved."
+    },
+    {
+      "gurmukhi": "ਕਹੁ ਨਾਨਕ ਪ੍ਰਭ ਲੋਚਾ ਪੂਰਿ ॥",
+      "translation": "Says Nanak, God fulfills our hopes and aspirations."
+    },
+    {
+      "gurmukhi": "ਸੰਤ ਜਨਾ ਕੀ ਬਾਛਉ ਧੂਰਿ ॥੪॥੨॥",
+      "translation": "I long for the dust of the feet of the Saints. ||4||2||"
     }
   ],
-  "updated": "2026-12-11T16:44:17.105Z"
+  "updated": "2026-12-12T15:45:55.166Z"
 };
