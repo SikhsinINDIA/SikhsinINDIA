@@ -610,7 +610,7 @@ for (const p of pages) {
       const at = withWorld.indexOf("\n<!-- seo:push -->");
       if (at >= 0) {
         withWorld = withWorld.slice(0, at) +
-          `\n<!-- seo:world --><style>@media (max-width:600px){.siw-world{font-size:12px!important;padding:6px 10px!important}}</style>` +
+          `\n<!-- seo:world --><style>@media (max-width:600px){.siw-world{top:auto!important;bottom:14px!important;right:10px!important;width:44px;height:44px;padding:0!important;font-size:0!important;display:inline-flex!important;align-items:center;justify-content:center}.siw-world::before{content:"\\1F30D";font-size:22px;line-height:1}body{padding-bottom:64px}}</style>` +
           `<a class="siw-world" href="https://sikhsinworld.com/" title="Sikhs in World: ${text}" ` +
           `style="position:fixed;right:10px;top:52px;z-index:9990;background:#F7941D;color:#0d1b3e;border:2px solid #ffffff;` +
           `border-radius:999px;padding:8px 14px;font:bold 14px/1.2 Arial,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);">` +

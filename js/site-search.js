@@ -31,7 +31,9 @@
       'font:bold 14px/1.2 Arial,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);';
     var style = document.createElement('style');
     style.textContent = '#sii-search-btn:hover{background:#F7941D!important;color:#0d1b3e!important}' +
-      '@media (max-width:600px){#sii-search-btn{top:86px!important;font-size:12px!important;padding:5px 10px!important}}' +
+      '@media (max-width:600px){#sii-search-btn{top:auto!important;bottom:66px!important;right:10px!important;' +
+      'width:44px;height:44px!important;padding:0!important;justify-content:center}' +
+      '#sii-search-btn span{display:none}#sii-search-btn svg{width:20px;height:20px}}' +
       '@media print{#sii-search-btn{display:none!important}}';
     document.head.appendChild(style);
     document.body.appendChild(a);
