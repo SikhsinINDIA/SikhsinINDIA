@@ -808,10 +808,26 @@
     .brand-col .join-community-img { width: 62px; }
     .hero { margin-left: 6px; padding-right: 12px !important; }
     /* on phones the floating buttons sit at the bottom right, off the heading */
-    .siw-world { top: auto !important; bottom: 14px !important; right: 12px !important; }
+    /* as small round icon buttons, so they no longer cover the share
+       buttons or other content; the label stays in title/aria-label */
+    body .siw-world { top: auto !important; bottom: 14px !important; right: 10px !important;
+      width: 44px; height: 44px; padding: 0 !important; font-size: 0 !important;
+      display: inline-flex !important; align-items: center; justify-content: center; }
+    body .siw-world::before { content: "\1F30D"; font-size: 22px; line-height: 1; }
     /* "body" makes this outrank the phone rule js/site-search.js adds (top:86px),
        which otherwise pins the button top and bottom and stretches it */
-    body #sii-search-btn { top: auto !important; bottom: 58px !important; right: 12px !important; height: auto !important; }
+    body #sii-search-btn { top: auto !important; bottom: 66px !important; right: 10px !important;
+      width: 44px; height: 44px !important; padding: 0 !important; justify-content: center; }
+    body #sii-search-btn span { display: none; }
+    body #sii-search-btn svg { width: 20px; height: 20px; }
+    /* room at the end of the page so the last lines scroll clear of the buttons */
+    body { padding-bottom: 64px; }
+    /* community boxes: less empty space top and bottom */
+    .community-section .row { --bs-gutter-y: .4rem; }
+    .community-card { padding: 8px 12px !important; border-top-width: 4px; }
+    .community-card .community-link { margin-bottom: 0 !important; gap: 10px !important; }
+    .community-card .community-link a:not(.community-pill) { padding: 2px 0 !important; }
+    .community-card .community-link a p { line-height: 1.3; }
   }
   /* header: keep the text on blue (the orange end of the old gradient hid
      the orange tagline), with an orange edge on the right */
