@@ -417,6 +417,10 @@ async function handleWhatsAppWebhook(request, env) {
   }
   for (const st of statuses) {
     if (!st.id || !(st.status in WA_STATUS_RANK)) continue;
+    // "sent" (reached WhatsApp's servers) is skipped to save a KV write per
+    // message (free tier: 1,000 writes a day); "delivered", "read" and
+    // "failed" still update the Delivery Report.
+    if (st.status === "sent") continue;
     const key = `msg:${st.id}`;
     const existing = await env.WA_STATUS.getWithMetadata(key);
     const meta = (existing && existing.metadata) || { to: normalizePhone(st.recipient_id), t: "", at: Number(st.timestamp) * 1000 || Date.now(), s: "accepted" };
@@ -1152,8 +1156,10 @@ async function runAkhandPathReminders(env) {
   const log = [];
   if (!env.WA_STATUS) return ["WA_STATUS KV missing — reminders skipped"];
   const now = Date.now();
-  // Heartbeat, read back by the public "reminder_status" action.
-  await env.WA_STATUS.put("rem:lastrun", new Date(now).toISOString());
+  // Heartbeat, read back by the public "reminder_status" action. Written
+  // once an hour, not on every 5-minute run: 288 writes a day was about a
+  // third of the Workers KV free tier's 1,000 daily writes on its own.
+  if (new Date(now).getUTCMinutes() < 5) await env.WA_STATUS.put("rem:lastrun", new Date(now).toISOString());
   const sessions = await fsScheduledSessions();
   for (const s of sessions) {
     const start = s.start_at instanceof Date ? s.start_at.getTime() : NaN;

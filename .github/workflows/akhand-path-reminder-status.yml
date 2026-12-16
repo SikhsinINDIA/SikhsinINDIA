@@ -1,7 +1,8 @@
 name: Akhand Path Reminder Status
 
 # Read-only check: asks the Cloudflare Worker's public "reminder_status"
-# action when its 5-minute cron last ran and, for every scheduled Akhand
+# action when its 5-minute cron last ran (recorded once an hour, so up to
+# an hour old) and, for every scheduled Akhand
 # Path program, when the Start / Madh / Samapti reminders went out.
 # Sends nothing. Run it from the Actions tab (Run workflow) and read the
 # "Show reminder status" step's log.
