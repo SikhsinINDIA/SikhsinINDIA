@@ -1,60 +1,80 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-15",
-  "dateDisplay": "15 December 2026",
-  "ang": 614,
+  "date": "2026-12-16",
+  "dateDisplay": "16 December 2026",
+  "ang": 608,
   "raagGurmukhi": "ਰਾਗੁ ਸੋਰਠਿ",
   "raagEnglish": "Raag Sorath",
   "writerEnglish": "Guru Arjan Dev Ji",
-  "titleGurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥",
-  "titleEnglish": "Sorat'h, Fifth Mehla:",
-  "verseGurmukhi": "ਮਿਰਤਕ ਕਉ ਪਾਇਓ ਤਨਿ ਸਾਸਾ ਬਿਛੁਰਤ ਆਨਿ ਮਿਲਾਇਆ ॥",
-  "verseTranslation": "He infuses the breath into the dead bodies, and he reunited the separated ones.",
+  "titleGurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ਘਰੁ ੧ ਤਿਤੁਕੇ",
+  "titleEnglish": "Sorat'h, Fifth Mehla, First House, Thi-Thukay:",
+  "verseGurmukhi": "ਕਿਸ ਹਉ ਜਾਚੀ ਕਿਸ ਆਰਾਧੀ ਜਾ ਸਭੁ ਕੋ ਕੀਤਾ ਹੋਸੀ ॥",
+  "verseTranslation": "Who should I ask? Who should I worship? All were created by Him.",
   "verses": [
     {
-      "gurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ॥",
-      "translation": "Sorat'h, Fifth Mehla:"
+      "gurmukhi": "ਸੋਰਠਿ ਮਹਲਾ ੫ ਘਰੁ ੧ ਤਿਤੁਕੇ",
+      "translation": "Sorat'h, Fifth Mehla, First House, Thi-Thukay:"
     },
     {
-      "gurmukhi": "ਮਿਰਤਕ ਕਉ ਪਾਇਓ ਤਨਿ ਸਾਸਾ ਬਿਛੁਰਤ ਆਨਿ ਮਿਲਾਇਆ ॥",
-      "translation": "He infuses the breath into the dead bodies, and he reunited the separated ones."
+      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
     },
     {
-      "gurmukhi": "ਪਸੂ ਪਰੇਤ ਮੁਗਧ ਭਏ ਸ੍ਰੋਤੇ ਹਰਿ ਨਾਮਾ ਮੁਖਿ ਗਾਇਆ ॥੧॥",
-      "translation": "Even beasts, demons and fools become attentive listeners, when He sings the Praises of the Lord's Name. ||1||"
+      "gurmukhi": "ਕਿਸ ਹਉ ਜਾਚੀ ਕਿਸ ਆਰਾਧੀ ਜਾ ਸਭੁ ਕੋ ਕੀਤਾ ਹੋਸੀ ॥",
+      "translation": "Who should I ask? Who should I worship? All were created by Him."
     },
     {
-      "gurmukhi": "ਪੂਰੇ ਗੁਰ ਕੀ ਦੇਖੁ ਵਡਾਈ ॥",
-      "translation": "Behold the glorious greatness of the Perfect Guru."
+      "gurmukhi": "ਜੋ ਜੋ ਦੀਸੈ ਵਡਾ ਵਡੇਰਾ ਸੋ ਸੋ ਖਾਕੂ ਰਲਸੀ ॥",
+      "translation": "Whoever appears to be the greatest of the great, shall ultimately be mixed with the dust."
     },
     {
-      "gurmukhi": "ਤਾ ਕੀ ਕੀਮਤਿ ਕਹਣੁ ਨ ਜਾਈ ॥ ਰਹਾਉ ॥",
-      "translation": "His worth cannot be described. ||Pause||"
+      "gurmukhi": "ਨਿਰਭਉ ਨਿਰੰਕਾਰੁ ਭਵ ਖੰਡਨੁ ਸਭਿ ਸੁਖ ਨਵ ਨਿਧਿ ਦੇਸੀ ॥੧॥",
+      "translation": "The Fearless, Formless Lord, the Destroyer of Fear bestows all comforts, and the nine treasures. ||1||"
     },
     {
-      "gurmukhi": "ਦੂਖ ਸੋਗ ਕਾ ਢਾਹਿਓ ਡੇਰਾ ਅਨਦ ਮੰਗਲ ਬਿਸਰਾਮਾ ॥",
-      "translation": "He has demolished the abode of sorrow and disease, and brought bliss, joy and happiness."
+      "gurmukhi": "ਹਰਿ ਜੀਉ ਤੇਰੀ ਦਾਤੀ ਰਾਜਾ ॥",
+      "translation": "O Dear Lord, Your gifts alone satisfy me."
     },
     {
-      "gurmukhi": "ਮਨ ਬਾਂਛਤ ਫਲ ਮਿਲੇ ਅਚਿੰਤਾ ਪੂਰਨ ਹੋਏ ਕਾਮਾ ॥੨॥",
-      "translation": "He effortlessly awards the fruits of the mind's desire, and all works are brought to perfection. ||2||"
+      "gurmukhi": "ਮਾਣਸੁ ਬਪੁੜਾ ਕਿਆ ਸਾਲਾਹੀ ਕਿਆ ਤਿਸ ਕਾ ਮੁਹਤਾਜਾ ॥ ਰਹਾਉ ॥",
+      "translation": "Why should I praise the poor helpless man? Why should I feel subservient to him? ||Pause||"
     },
     {
-      "gurmukhi": "ਈਹਾ ਸੁਖੁ ਆਗੈ ਮੁਖ ਊਜਲ ਮਿਟਿ ਗਏ ਆਵਣ ਜਾਣੇ ॥",
-      "translation": "He finds peace in this world, and his face is radiant in the world hereafter; his comings and goings are finished."
+      "gurmukhi": "ਜਿਨਿ ਹਰਿ ਧਿਆਇਆ ਸਭੁ ਕਿਛੁ ਤਿਸ ਕਾ ਤਿਸ ਕੀ ਭੂਖ ਗਵਾਈ ॥",
+      "translation": "All things come to one who meditates on the Lord; the Lord satisfies his hunger."
     },
     {
-      "gurmukhi": "ਨਿਰਭਉ ਭਏ ਹਿਰਦੈ ਨਾਮੁ ਵਸਿਆ ਅਪੁਨੇ ਸਤਿਗੁਰ ਕੈ ਮਨਿ ਭਾਣੇ ॥੩॥",
-      "translation": "He becomes fearless, and his heart is filled with the Naam, the Name of the Lord; his mind is pleasing to the True Guru. ||3||"
+      "gurmukhi": "ਐਸਾ ਧਨੁ ਦੀਆ ਸੁਖਦਾਤੈ ਨਿਖੁਟਿ ਨ ਕਬ ਹੀ ਜਾਈ ॥",
+      "translation": "The Lord, the Giver of peace, bestows such wealth, that it can never be exhausted."
     },
     {
-      "gurmukhi": "ਊਠਤ ਬੈਠਤ ਹਰਿ ਗੁਣ ਗਾਵੈ ਦੂਖੁ ਦਰਦੁ ਭ੍ਰਮੁ ਭਾਗਾ ॥",
-      "translation": "Standing up and sitting down, he sings the Glorious Praises of the Lord; his pain, sorrow and doubt are dispelled."
+      "gurmukhi": "ਅਨਦੁ ਭਇਆ ਸੁਖ ਸਹਜਿ ਸਮਾਣੇ ਸਤਿਗੁਰਿ ਮੇਲਿ ਮਿਲਾਈ ॥੨॥",
+      "translation": "I am in ecstasy, absorbed in celestial peace; the True Guru has united me in His Union. ||2||"
     },
     {
-      "gurmukhi": "ਕਹੁ ਨਾਨਕ ਤਾ ਕੇ ਪੂਰ ਕਰੰਮਾ ਜਾ ਕਾ ਗੁਰ ਚਰਨੀ ਮਨੁ ਲਾਗਾ ॥੪॥੧੦॥੨੧॥",
-      "translation": "Says Nanak, his karma is perfect; his mind is attached to the Guru's feet. ||4||10||21||"
+      "gurmukhi": "ਮਨ ਨਾਮੁ ਜਪਿ ਨਾਮੁ ਆਰਾਧਿ ਅਨਦਿਨੁ ਨਾਮੁ ਵਖਾਣੀ ॥",
+      "translation": "O mind, chant the Naam, the Name of the Lord; worship the Naam, night and day, and recite the Naam."
+    },
+    {
+      "gurmukhi": "ਉਪਦੇਸੁ ਸੁਣਿ ਸਾਧ ਸੰਤਨ ਕਾ ਸਭ ਚੂਕੀ ਕਾਣਿ ਜਮਾਣੀ ॥",
+      "translation": "Listen to the Teachings of the Holy Saints, and all fear of death will be dispelled."
+    },
+    {
+      "gurmukhi": "ਜਿਨ ਕਉ ਕ੍ਰਿਪਾਲੁ ਹੋਆ ਪ੍ਰਭੁ ਮੇਰਾ ਸੇ ਲਾਗੇ ਗੁਰ ਕੀ ਬਾਣੀ ॥੩॥",
+      "translation": "Those blessed by God's Grace are attached to the Word of the Guru's Bani. ||3||"
+    },
+    {
+      "gurmukhi": "ਕੀਮਤਿ ਕਉਣੁ ਕਰੈ ਪ੍ਰਭ ਤੇਰੀ ਤੂ ਸਰਬ ਜੀਆ ਦਇਆਲਾ ॥",
+      "translation": "Who can estimate Your worth, God? You are kind and compassionate to all beings."
+    },
+    {
+      "gurmukhi": "ਸਭੁ ਕਿਛੁ ਕੀਤਾ ਤੇਰਾ ਵਰਤੈ ਕਿਆ ਹਮ ਬਾਲ ਗੁਪਾਲਾ ॥",
+      "translation": "Everything which You do, prevails; I am just a poor child - what can I do?"
+    },
+    {
+      "gurmukhi": "ਰਾਖਿ ਲੇਹੁ ਨਾਨਕੁ ਜਨੁ ਤੁਮਰਾ ਜਿਉ ਪਿਤਾ ਪੂਤ ਕਿਰਪਾਲਾ ॥੪॥੧॥",
+      "translation": "Protect and preserve Your servant Nanak; be kind to him, like a father to his son. ||4||1||"
     }
   ],
-  "updated": "2026-12-15T20:35:08.450Z"
+  "updated": "2026-12-16T12:39:36.089Z"
 };
