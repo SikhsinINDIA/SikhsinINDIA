@@ -216,6 +216,25 @@
       margin-left: 10px;
     }
 
+    /* FAQ ACCORDION (Sikhi FAQs) */
+    .faq-section { margin: 34px 0 24px; }
+    .faq-section > h2 { font-style: normal; font-weight: 700; font-size: 24px; color: var(--navy); margin-bottom: 18px; }
+    .faq-list { display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background: #fff; border: 1px solid rgba(0,0,0,.08); border-left: 5px solid var(--gold); border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.03); }
+    .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 20px; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--gold); font-size: 24px; font-weight: bold; line-height: 1; flex-shrink: 0; }
+    .faq-item[open] summary::after { content: "\2212"; }
+    .faq-body { padding: 0 20px 18px; }
+    .faq-body figure { margin: 0 0 14px; text-align: center; }
+    .faq-body img { display: block; width: 100%; max-width: 620px; max-height: 420px; object-fit: cover; margin: 0 auto; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+    .faq-body img.faq-portrait { width: auto; max-width: 100%; object-fit: contain; }
+    .faq-body figcaption { font-size: 13px; color: #666; font-style: italic; margin-top: 6px; }
+    .faq-body p { margin-bottom: 0; font-size: 15px; text-align: left; }
+    .faq-points { margin: 0; padding-left: 20px; }
+    .faq-points li { font-size: 15px; line-height: 1.7; color: #333; margin-bottom: 8px; }
+    @media (max-width: 600px) { .faq-item summary { font-size: 16px; padding: 14px 16px; } .faq-body { padding: 0 16px 16px; } }
+
     /* ── FOOTER ── */
     .footer {
       background: var(--navy-mid);
@@ -434,6 +453,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <!-- /seo:icons -->
 <style id="back-btn-blue">.btn-back,.hn-back,.sh-back,.back-button{background:linear-gradient(135deg,#1a3a7a 0%,#0d1b3e 100%)!important;color:#fff!important;font-weight:900!important;border:none!important;text-shadow:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px #0d1b3e,0 0 0 3.5px #4a6fb5!important}.btn-back svg,.hn-back svg,.sh-back svg,.back-button svg{color:#fff!important;stroke:#fff!important}.btn-back:hover,.hn-back:hover,.sh-back:hover,.back-button:hover{color:#fff!important;filter:brightness(1.25)!important}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are Sikhism and Punjabi the same thing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Punjabi refers to a language, culture, and region (Punjab), while Sikhism is a global religion. Anyone from any ethnicity or country can be a Sikh."}}, {"@type": "Question", "name": "Do all Sikhs wear a turban (Dastar)?", "acceptedAnswer": {"@type": "Answer", "text": "The turban is an important symbol of dignity, equality, and identity worn by many Sikh men and women, especially initiated (Amritdhari) Sikhs, though not every person of Sikh heritage wears one."}}, {"@type": "Question", "name": "Can non-Sikhs visit a Gurdwara or eat Langar?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! Everyone is warmly welcomed at every Gurdwara regardless of religion, caste, or background."}}, {"@type": "Question", "name": "Why is the surname Singh or Kaur used?", "acceptedAnswer": {"@type": "Answer", "text": "Guru Gobind Singh Ji gave the shared names Singh (\"lion\") for men and Kaur (\"princess/sovereign\") for women to eliminate caste-based surnames and reinforce equality."}}, {"@type": "Question", "name": "What are the Gurdwara Etiquettes that need to be followed?", "acceptedAnswer": {"@type": "Answer", "text": "Cover your head; remove shoes and wash hands; dress modestly; bow respectfully (Matha Tekna) before Sri Guru Granth Sahib Ji, with any donation completely optional; sit on the floor to listen to Kirtan and share Langar; and keep the premises free of alcohol, tobacco and intoxicants."}}]}</script>
 </head>
 <body>
   <div class="gsb-lang-switcher"><span class="gsb-lang-current">EN</span><span class="gsb-lang-sep">|</span><a href="https://sikhsinindia.com/hi/02-sikh-heritage/02-01-discover-sikhi/02-01-05-discover-sikhi/02-01-discover-sikhi.html">हिन्दी</a><span class="gsb-lang-sep">|</span><a href="https://sikhsinindia.com/pa/02-sikh-heritage/02-01-discover-sikhi/02-01-05-discover-sikhi/02-01-discover-sikhi.html">ਪੰਜਾਬੀ</a></div>
@@ -557,6 +577,70 @@
 
 
         </div>
+
+      <!-- ── SIKHI FAQs ── -->
+      <section class="faq-section" aria-labelledby="sikhi-faqs-h">
+        <h2 id="sikhi-faqs-h">Frequently Asked Questions about Sikhi</h2>
+        <div class="faq-list">
+        <details class="faq-item" id="faq-1" open>
+          <summary>Are Sikhism and Punjabi the same thing?</summary>
+          <div class="faq-body">
+            <figure>
+              <img src="../../../pictures/02-sikh-heritage/02-01-discover-sikhi/02-01-05-discover-sikhi/sikhi-faqs/sikhi-faqs-01.jpg" alt="Punjabi culture: bhangra and giddha dancers in a golden wheat field at Vaisakhi" loading="lazy">
+              <figcaption>Punjabi is a culture and language; Sikhism is a faith open to all.</figcaption>
+            </figure>
+          <p>No. Punjabi refers to a language, culture, and region (Punjab), while Sikhism is a global religion. Anyone from any ethnicity or country can be a Sikh.</p>
+          </div>
+        </details>
+        <details class="faq-item" id="faq-2">
+          <summary>Do all Sikhs wear a turban (Dastar)?</summary>
+          <div class="faq-body">
+            <figure>
+              <img src="../../../pictures/02-sikh-heritage/02-01-discover-sikhi/02-01-05-discover-sikhi/sikhi-faqs/sikhi-faqs-02.jpg" alt="A Sikh man tying an orange turban (Dastar), step by step" loading="lazy">
+              <figcaption>Tying the Dastar: a daily act of dignity and identity.</figcaption>
+            </figure>
+          <p>The turban is an important symbol of dignity, equality, and identity worn by many Sikh men and women&mdash;especially initiated (Amritdhari) Sikhs&mdash;though not every person of Sikh heritage wears one.</p>
+          </div>
+        </details>
+        <details class="faq-item" id="faq-3">
+          <summary>Can non-Sikhs visit a Gurdwara or eat Langar?</summary>
+          <div class="faq-body">
+            <figure>
+              <img src="../../../pictures/02-sikh-heritage/02-01-discover-sikhi/02-01-05-discover-sikhi/sikhi-faqs/sikhi-faqs-03.jpg" alt="People of all backgrounds sitting together on the floor for Langar in a Gurdwara hall" loading="lazy">
+              <figcaption>Langar: everyone sits together and shares the same free meal.</figcaption>
+            </figure>
+          <p>Yes! Everyone is warmly welcomed at every Gurdwara regardless of religion, caste, or background.</p>
+          </div>
+        </details>
+        <details class="faq-item" id="faq-4">
+          <summary>Why is the surname Singh or Kaur used?</summary>
+          <div class="faq-body">
+            <figure>
+              <img src="../../../pictures/02-sikh-heritage/02-01-discover-sikhi/02-01-05-discover-sikhi/sikhi-faqs/sikhi-faqs-04.jpg" alt="Painting of Sri Guru Gobind Singh Ji" class="faq-portrait" loading="lazy">
+              <figcaption>Sri Guru Gobind Singh Ji gave every Sikh the names Singh and Kaur.</figcaption>
+            </figure>
+          <p>Guru Gobind Singh Ji gave the shared names <strong>Singh</strong> (&ldquo;lion&rdquo;) for men and <strong>Kaur</strong> (&ldquo;princess/sovereign&rdquo;) for women to eliminate caste-based surnames and reinforce equality.</p>
+          </div>
+        </details>
+        <details class="faq-item" id="faq-5">
+          <summary>What are the Gurdwara Etiquettes that need to be followed?</summary>
+          <div class="faq-body">
+            <figure>
+              <img src="../../../pictures/02-sikh-heritage/02-01-discover-sikhi/02-01-05-discover-sikhi/sikhi-faqs/sikhi-faqs-05.jpg" alt="Devotees with covered heads bowing before Sri Guru Granth Sahib Ji in a Gurdwara Darbar hall" loading="lazy">
+              <figcaption>Inside the Darbar Sahib: heads covered, shoes off, bowing before the Guru.</figcaption>
+            </figure>
+          <ul class="faq-points">
+            <li><strong>Cover your head:</strong> Men, women, and children cover their heads before entering (scarves/ramals are usually available at the entrance).</li>
+            <li><strong>Remove shoes &amp; wash hands:</strong> Place shoes neatly at the shoe rack (Jora Ghar) and wash your hands at the basin provided.</li>
+            <li><strong>Dress modestly:</strong> Wear comfortable clothing that covers shoulders and knees, since you will be sitting cross-legged on the carpeted floor.</li>
+            <li><strong>Bow respectfully (Matha Tekna):</strong> On entering the main prayer hall (Darbar Sahib), bow toward Sri Guru Granth Sahib Ji. Offering a small donation is completely optional&mdash;never required.</li>
+            <li><strong>Sit on the floor &amp; enjoy Langar:</strong> Sit calmly in the hall to listen to Kirtan. Afterward, everyone is welcome to share Langar (the free vegetarian community meal) together.</li>
+            <li><strong>Keep the premises respectful:</strong> Alcohol, tobacco, and intoxicants are strictly prohibited inside or around a Gurdwara.</li>
+          </ul>
+          </div>
+        </details>
+        </div>
+      </section>
 
       <!-- ── FOOTER ── -->
       
