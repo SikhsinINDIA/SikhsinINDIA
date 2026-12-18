@@ -953,6 +953,17 @@ function firestoreValue(v) {
   return null;
 }
 
+// Closing Shabad Kirtan and Ardas lengths as played (1.5x); keep in step with
+// CLOSING_KIRTAN_SECONDS / CLOSING_ARDAS_SECONDS in the site's
+// 03-nitnem/03-06-akhand-path/firebase.js.
+const ACK_KIRTAN_SECONDS = 253;
+const ACK_ARDAS_SECONDS = 231;
+function ackSpan(seconds) {
+  const s = Math.max(0, Math.round(seconds));
+  const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+  return h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m} min`;
+}
+
 function ackFormatTime(d, otherTimeZone) {
   const opts = { weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" };
   const ist = d.toLocaleString("en-IN", { ...opts, timeZone: "Asia/Kolkata" }) + " IST";
@@ -1029,9 +1040,11 @@ async function sendRequestAck(env, { requestId }) {
     "Thank you. We have received your request for an Akhand Path Sahib Ji on SikhsinIndia.com.",
     "",
     `Path in the name of: ${name}${purpose ? " — " + purpose : ""}`,
-    `Requested Aarambh / Start: ${startLine}`,
-    `Planned Samapti / Completion: ${endLine}`,
+    `Samapti / Completion (as requested): ${endLine}`,
+    `Aarambh / Start: ${startLine}`,
     `Request number: AP-${id}`,
+    "",
+    `The start time has been worked back from your Samapti, allowing about ${ackSpan(hours * 3600 - ACK_KIRTAN_SECONDS - ACK_ARDAS_SECONDS)} for the Akhand Path, followed by Shabad Kirtan (${ackSpan(ACK_KIRTAN_SECONDS)}) and Ardas (${ackSpan(ACK_ARDAS_SECONDS)}).`,
     "",
     "Our team will review your request and send you a confirmation, with your program link and login details, once it is approved. The timings may be adjusted slightly when it is confirmed.",
     "",

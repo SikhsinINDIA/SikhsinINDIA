@@ -97,6 +97,26 @@ export const DEFAULT_TRACK_DURATION_SECONDS = 900; // 15 min fallback estimate u
    is treated as this, so the closing kirtan and Ardas always play. Update
    it whenever tracks are added or removed. */
 export const DEFAULT_DURATION_HOURS = 54.47;
+/* How that total splits, as played at PLAYBACK_SPEED 1.5: the closing Shabad
+   Kirtan (video82, 379s) and Ardas (video83-85, 347s). The Akhand Path itself
+   is whatever is left of the program's duration_hours. The request form
+   (03-06-01-request-akhand-path.html) asks the sponsor for the Samapti time
+   and works the Aarambh / start time back from these. Update both whenever
+   the closing tracks in index.html's VIDEO_SEQUENCE change. */
+export const CLOSING_KIRTAN_SECONDS = 253;
+export const CLOSING_ARDAS_SECONDS = 231;
+export function akhandPathSchedule(samaptiAt, durationHours = DEFAULT_DURATION_HOURS) {
+  const end = samaptiAt.getTime();
+  const ardasStart = new Date(end - CLOSING_ARDAS_SECONDS * 1000);
+  const kirtanStart = new Date(ardasStart.getTime() - CLOSING_KIRTAN_SECONDS * 1000);
+  const startAt = new Date(end - durationHours * 3600 * 1000);
+  return {
+    startAt, kirtanStart, ardasStart, samaptiAt: new Date(end),
+    pathSeconds: Math.max(0, Math.round((kirtanStart.getTime() - startAt.getTime()) / 1000)),
+    kirtanSeconds: CLOSING_KIRTAN_SECONDS, ardasSeconds: CLOSING_ARDAS_SECONDS,
+    totalSeconds: Math.round(durationHours * 3600)
+  };
+}
 
 /* Firestore doc IDs for invitees/attendance are keyed by a sanitized email
    rather than the Firebase Auth UID. Reason: the admin has no Admin SDK

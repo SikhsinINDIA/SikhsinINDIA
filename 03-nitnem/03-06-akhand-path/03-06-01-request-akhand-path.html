@@ -123,20 +123,24 @@
               <datalist id="purposeSuggestions"></datalist>
             </div>
             <div class="form-row">
-              <label>Preferred Start Date *</label>
-              <input id="reqStartDate" type="date">
+              <label>Samapti (Bhog) Date *</label>
+              <input id="reqSamaptiDate" type="date">
             </div>
             <div class="form-row">
-              <label>Preferred Start Time *</label>
-              <input id="reqStartTime" type="time" value="06:00">
-            </div>
-            <div class="form-row">
-              <label>Duration (hours)</label>
-              <input id="reqDurationHours" type="number" value="54.47" min="1" step="0.1">
-              <p class="muted" style="margin-top:4px;">54.47h (≈54h 28m) covers one full continuous reading, followed by shabad kirtan and Ardas. This can be
-                adjusted by our team when your request is reviewed.</p>
+              <label>Samapti (Bhog) Time *</label>
+              <input id="reqSamaptiTime" type="time">
             </div>
           </div>
+          <p class="muted" style="margin-top:4px;">Tell us when you would like the Samapti (completion, after the Ardas). We work out
+            the Aarambh (start) time back from it: <span id="reqDurationBreakdown"></span>.</p>
+          <div id="reqSchedulePreview" class="schedule-preview" hidden></div>
+          <style>
+            .schedule-preview{margin:12px 0 4px;padding:12px 14px;border-left:6px solid var(--gold);background:rgba(247,148,29,.08);border-radius:8px;font-size:14px;line-height:1.7}
+            .schedule-preview table{border-collapse:collapse;width:100%}
+            .schedule-preview td{padding:3px 8px 3px 0;vertical-align:top}
+            .schedule-preview td:first-child{font-weight:700;white-space:nowrap}
+            .schedule-preview .sp-error{color:#b00020;font-weight:700}
+          </style>
           <!-- <div class="form-row">
             <label>Names of Family Members</label>
             <textarea id="reqFamilyMembers" rows="2" placeholder="e.g. Wife: xxx Kaur, Sons: yyy Singh, zzz Singh"></textarea>
@@ -248,6 +252,7 @@
         <p>Thank you for your request to sponsor an Online Akhand Path. Your request has been received and is
           awaiting approval.</p>
         <p class="muted" style="margin-top:8px;">Reference: <span id="confirmationId"></span></p>
+        <div id="confirmationSchedule" class="schedule-preview"></div>
         <p class="muted" style="margin-top:8px;">Our team will review your request and contact you at the email
           address you provided once it has been approved and scheduled.</p>
       </div>
@@ -298,8 +303,63 @@
       doc, setDoc, serverTimestamp, Timestamp,
       PURPOSE_SUGGESTIONS, SESSIONS_COLLECTION, nextAkhandPathId, db, DEFAULT_DURATION_HOURS,
       SEND_EMAIL_ENDPOINT, workerFetch, ADMIN_EMAIL, parseInviteeList, siteFilePath, textToEmailHtml, driveImageUrl,
-      sendWhatsAppTemplate, WHATSAPP_NEW_REQUEST_TEMPLATE, ADMIN_WHATSAPP_NUMBER
+      sendWhatsAppTemplate, WHATSAPP_NEW_REQUEST_TEMPLATE, ADMIN_WHATSAPP_NUMBER,
+      akhandPathSchedule
     } from "./firebase.js";
+
+    /* ---------------- SAMAPTI -> AARAMBH ----------------
+       The sponsor gives the Samapti (completion, after the closing Ardas);
+       the start is worked back from the program's full length: the Akhand
+       Path, then Shabad Kirtan, then Ardas (see akhandPathSchedule in
+       firebase.js). start_at is still what gets saved, so the player,
+       admin page and reminders work exactly as before. */
+    function formatSpan(seconds) {
+      const h = Math.floor(seconds / 3600), m = Math.round((seconds % 3600) / 60);
+      return h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m} min`;
+    }
+    function readSamapti() {
+      const d = document.getElementById("reqSamaptiDate").value;
+      const t = document.getElementById("reqSamaptiTime").value;
+      if (!d || !t) return null;
+      const at = new Date(`${d}T${t}`);
+      return isNaN(at.getTime()) ? null : at;
+    }
+    function scheduleHtml(sch) {
+      const tz = requesterTimeZone();
+      const row = (label, value) => `<tr><td>${label}</td><td>${value}</td></tr>`;
+      return `<table>
+        ${row("Aarambh / Start", formatFullDateTime(sch.startAt, tz))}
+        ${row("Akhand Path", formatSpan(sch.pathSeconds))}
+        ${row("Shabad Kirtan", `${formatFullDateTime(sch.kirtanStart, tz)} (${formatSpan(sch.kirtanSeconds)})`)}
+        ${row("Ardas", `${formatFullDateTime(sch.ardasStart, tz)} (${formatSpan(sch.ardasSeconds)})`)}
+        ${row("Samapti / Completion", formatFullDateTime(sch.samaptiAt, tz))}
+      </table>`;
+    }
+    function updateSchedulePreview() {
+      const box = document.getElementById("reqSchedulePreview");
+      const samapti = readSamapti();
+      if (!samapti) { box.hidden = true; return null; }
+      const sch = akhandPathSchedule(samapti, DEFAULT_DURATION_HOURS);
+      box.hidden = false;
+      if (sch.startAt.getTime() < Date.now()) {
+        const earliest = new Date(Date.now() + DEFAULT_DURATION_HOURS * 3600 * 1000);
+        box.innerHTML = `<span class="sp-error">This Samapti is too soon: the Akhand Path would have had to start on
+          ${formatFullDateTime(sch.startAt, requesterTimeZone())}, which has already passed.</span><br>
+          The earliest possible Samapti is after ${formatFullDateTime(earliest, requesterTimeZone())}.`;
+        return null;
+      }
+      box.innerHTML = scheduleHtml(sch);
+      return sch;
+    }
+    {
+      const s = akhandPathSchedule(new Date(), DEFAULT_DURATION_HOURS);
+      document.getElementById("reqDurationBreakdown").textContent =
+        `Akhand Path ${formatSpan(s.pathSeconds)} + Shabad Kirtan ${formatSpan(s.kirtanSeconds)} + Ardas ${formatSpan(s.ardasSeconds)}, about ${formatSpan(s.totalSeconds)} in all`;
+      ["reqSamaptiDate", "reqSamaptiTime"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateSchedulePreview);
+        document.getElementById(id).addEventListener("change", updateSchedulePreview);
+      });
+    }
 
     // Best-effort notification to the admin that a request is waiting —
     // failure here must never block the sponsor's own confirmation, since
@@ -376,7 +436,7 @@ Path in the name of: ${data.name} on occasion of ${data.purpose}, sponsored by: 
 
 Email: ${data.email} ; Mobile: ${data.mobie}
 
-Aaramb / Start Date and Time: ${formatFullDateTime(data.startAt, requesterTimeZone())}
+Aaramb / Start Date and Time (worked back from the requested Samapti): ${formatFullDateTime(data.startAt, requesterTimeZone())}
 
 Samapti / Planned Completion Date and Time: ${formatFullDateTime(samapti, requesterTimeZone())}
 
@@ -514,9 +574,8 @@ ${data.sponsor}`;
       const honoreeName = document.getElementById("reqHonoreeName").value.trim();
       const photoFile = document.getElementById("reqPhotoFile").files[0];
       const purpose = document.getElementById("reqPurpose").value.trim();
-      const startDate = document.getElementById("reqStartDate").value;
-      const startTime = document.getElementById("reqStartTime").value;
-      const durationHours = parseFloat(document.getElementById("reqDurationHours").value) || DEFAULT_DURATION_HOURS;
+      const samaptiInput = readSamapti();
+      const durationHours = DEFAULT_DURATION_HOURS;
       // The "Names of Family Members" field is currently commented out of the
       // markup (see the form-row above), so this element doesn't exist —
       // guard against that instead of letting .value throw on null, which
@@ -527,7 +586,7 @@ ${data.sponsor}`;
       const message = document.getElementById("reqMessage").value.trim();
       const consent = document.getElementById("reqConsent").checked;
 
-      if (!sponsorName || !sponsorEmail || !mobile || !honoreeName || !purpose || !startDate || !startTime) {
+      if (!sponsorName || !sponsorEmail || !mobile || !honoreeName || !purpose || !samaptiInput) {
         status.textContent = "Please fill in all required fields (marked *).";
         return;
       }
@@ -540,8 +599,13 @@ ${data.sponsor}`;
         return;
       }
 
-      const startAt = new Date(`${startDate}T${startTime}`);
-      if (isNaN(startAt.getTime())) { status.textContent = "Invalid preferred start date/time."; return; }
+      const schedule = updateSchedulePreview();
+      if (!schedule) {
+        status.textContent = "Please choose a later Samapti date/time (see the note above).";
+        document.getElementById("reqSchedulePreview").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const startAt = schedule.startAt;
 
       status.textContent = "Submitting your request...";
       try {
@@ -569,6 +633,7 @@ ${data.sponsor}`;
           consent: true,
           duration_hours: durationHours,
           start_at: Timestamp.fromDate(startAt),
+          requested_samapti_at: Timestamp.fromDate(schedule.samaptiAt),
           requester_timezone: requesterTimeZone(),
           durations: {},
           status: "pending_approval",
@@ -578,6 +643,7 @@ ${data.sponsor}`;
         document.getElementById("requestFormPanel").hidden = true;
         document.getElementById("confirmationPanel").hidden = false;
         document.getElementById("confirmationId").textContent = `AP-${newId}`;
+        document.getElementById("confirmationSchedule").innerHTML = scheduleHtml(schedule);
         document.getElementById("confirmationPanel").scrollIntoView({ behavior: "smooth" });
 
         const requestData = {
