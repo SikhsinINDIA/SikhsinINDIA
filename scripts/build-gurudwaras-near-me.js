@@ -281,7 +281,9 @@ function page(lang) {
   <!-- Open Graph Meta Tags -->
   <meta property="og:title" content="${esc(t.title)}">
   <meta property="og:description" content="${esc(t.description)}">
-  <meta property="og:image" content="${SITE}/sikhsinindia.jpg">
+  <meta property="og:image" content="${SITE}/pictures/share/sikhsinindia.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="${url}">
   <meta property="og:type" content="website">
 

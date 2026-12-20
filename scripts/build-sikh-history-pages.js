@@ -77,6 +77,8 @@ function entitiesOf(ev) {
 }
 // The main image of a page on this site (its og:image), for entity cards.
 const ogCache = {};
+let SHARE_MAP = {};
+try { SHARE_MAP = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/share-images.json'), 'utf8')); } catch (e) { /* none yet */ }
 function siteImage(link) {
   if (!link) return null;
   if (link in ogCache) return ogCache[link];
@@ -85,7 +87,9 @@ function siteImage(link) {
     const html = fs.readFileSync(path.join(ROOT, decodeURI(link)), 'utf8');
     const m = html.match(/<meta property="og:image" content="https:\/\/sikhsinindia\.com(\/[^"]+)"/);
     const alt = (html.match(/<title>([^<|]+)/) || [])[1];
-    if (m && !/\/sikhsinindia\.(jpg|png)$/.test(m[1])) img = { src: m[1], alt: (alt || '').trim() };
+    // Share images (1200x630, padded for Facebook) map back to the original picture.
+    const src = m && (SHARE_MAP[decodeURI(m[1])] ? encodeURI(SHARE_MAP[decodeURI(m[1])]) : m[1]);
+    if (m && !/\/sikhsinindia\.(jpg|png)$/.test(src)) img = { src, alt: (alt || '').trim() };
   } catch (e) { /* page missing: no image */ }
   return (ogCache[link] = img);
 }
@@ -326,7 +330,9 @@ function dayPage(r) {
 
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
-  <meta property="og:image" content="${SITE}/sikhsinindia.jpg">
+  <meta property="og:image" content="${SITE}/pictures/share/sikhsinindia.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="${url}">
   <meta property="og:type" content="article">
 

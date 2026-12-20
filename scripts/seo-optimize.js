@@ -20,6 +20,8 @@
  *      page (the first is usually the visible hero/logo, so it stays eager).
  *   6. Old / copy / test pages and the "99 Shortcuts" share-link copies get
  *      <meta name="robots" content="noindex, follow">.
+ * Afterwards run `python scripts/build-share-images.py` so every og:image is
+ * a 1200x630 picture Facebook won't crop.
  * Then sitemap.xml is rebuilt from every indexable page, with <lastmod> taken
  * from the page's last git commit and hreflang alternates for en/hi/pa.
  */
@@ -288,6 +290,9 @@ const WORLD_TEXT = {
   pa: "ਦੁਨੀਆ ਭਰ ਦੇ ਸਿੱਖ ਭਾਈਚਾਰੇ"
 };
 const DEFAULT_IMAGE = `${SITE}/sikhsinindia.jpg`;
+// 1200x630 copy of the logo made by scripts/build-share-images.py (Facebook
+// crops link previews to 1.91:1); counts as "no image of its own" too.
+const DEFAULT_SHARE_IMAGE = `${SITE}/pictures/share/sikhsinindia.jpg`;
 const indexable = [];
 
 for (const p of pages) {
@@ -503,7 +508,7 @@ for (const p of pages) {
 
       const ogImageNow = get("property", "og:image");
       let image = ogImageNow;
-      if (!image || decodeEntities(image) === DEFAULT_IMAGE) image = escAttr(pagePhoto() || decodeEntities(image || DEFAULT_IMAGE));
+      if (!image || decodeEntities(image) === DEFAULT_IMAGE || decodeEntities(image) === DEFAULT_SHARE_IMAGE) image = escAttr(pagePhoto() || decodeEntities(image || DEFAULT_IMAGE));
       setTag("property", "og:image", image, true);
       const twImage = get("name", "twitter:image");
       setTag("name", "twitter:image", image, !twImage || twImage === ogImageNow);
