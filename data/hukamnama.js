@@ -1,36 +1,48 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-19",
-  "dateDisplay": "19 December 2026",
-  "ang": 709,
-  "raagGurmukhi": "ਰਾਗੁ ਜੈਤਸਰੀ",
-  "raagEnglish": "Raag Jaithsree",
-  "writerEnglish": "Guru Arjan Dev Ji",
-  "titleGurmukhi": "ਸਲੋਕ ॥",
-  "titleEnglish": "Shalok:",
-  "verseGurmukhi": "ਸੰਤ ਉਧਰਣ ਦਇਆਲੰ ਆਸਰੰ ਗੋਪਾਲ ਕੀਰਤਨਹ ॥",
-  "verseTranslation": "The Merciful Lord is the Savior of the Saints; their only support is to sing the Kirtan of the Lord's Praises.",
+  "date": "2026-12-20",
+  "dateDisplay": "20 December 2026",
+  "ang": 694,
+  "raagGurmukhi": "ਰਾਗੁ ਧਨਾਸਰੀ",
+  "raagEnglish": "Raag Dhanaasree",
+  "writerEnglish": "Bhagat Ravi Daas Ji",
+  "titleGurmukhi": "ਧਨਾਸਰੀ ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਕੀ",
+  "titleEnglish": "Dhanaasaree, Devotee Ravi Daas Jee:",
+  "verseGurmukhi": "ਹਮ ਸਰਿ ਦੀਨੁ ਦਇਆਲੁ ਨ ਤੁਮ ਸਰਿ ਅਬ ਪਤੀਆਰੁ ਕਿਆ ਕੀਜੈ ॥",
+  "verseTranslation": "There is none as forlorn as I am, and none as Compassionate as You; what need is there to test us now?",
   "verses": [
     {
-      "gurmukhi": "ਸਲੋਕ ॥",
-      "translation": "Shalok:"
+      "gurmukhi": "ਧਨਾਸਰੀ ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਕੀ",
+      "translation": "Dhanaasaree, Devotee Ravi Daas Jee:"
     },
     {
-      "gurmukhi": "ਸੰਤ ਉਧਰਣ ਦਇਆਲੰ ਆਸਰੰ ਗੋਪਾਲ ਕੀਰਤਨਹ ॥",
-      "translation": "The Merciful Lord is the Savior of the Saints; their only support is to sing the Kirtan of the Lord's Praises."
+      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
     },
     {
-      "gurmukhi": "ਨਿਰਮਲੰ ਸੰਤ ਸੰਗੇਣ ਓਟ ਨਾਨਕ ਪਰਮੇਸੁਰਹ ॥੧॥",
-      "translation": "One becomes immaculate and pure, by associating with the Saints, O Nanak, and taking the Protection of the Transcendent Lord. ||1||"
+      "gurmukhi": "ਹਮ ਸਰਿ ਦੀਨੁ ਦਇਆਲੁ ਨ ਤੁਮ ਸਰਿ ਅਬ ਪਤੀਆਰੁ ਕਿਆ ਕੀਜੈ ॥",
+      "translation": "There is none as forlorn as I am, and none as Compassionate as You; what need is there to test us now?"
     },
     {
-      "gurmukhi": "ਚੰਦਨ ਚੰਦੁ ਨ ਸਰਦ ਰੁਤਿ ਮੂਲਿ ਨ ਮਿਟਈ ਘਾਂਮ ॥",
-      "translation": "The burning of the heart is not dispelled at all, by sandalwood paste, the moon, or the cold season."
+      "gurmukhi": "ਬਚਨੀ ਤੋਰ ਮੋਰ ਮਨੁ ਮਾਨੈ ਜਨ ਕਉ ਪੂਰਨੁ ਦੀਜੈ ॥੧॥",
+      "translation": "May my mind surrender to Your Word; please, bless Your humble servant with this perfection. ||1||"
     },
     {
-      "gurmukhi": "ਸੀਤਲੁ ਥੀਵੈ ਨਾਨਕਾ ਜਪੰਦੜੋ ਹਰਿ ਨਾਮੁ ॥੨॥",
-      "translation": "It only becomes cool, O Nanak, by chanting the Name of the Lord. ||2||"
+      "gurmukhi": "ਹਉ ਬਲਿ ਬਲਿ ਜਾਉ ਰਮਈਆ ਕਾਰਨੇ ॥",
+      "translation": "I am a sacrifice, a sacrifice to the Lord."
+    },
+    {
+      "gurmukhi": "ਕਾਰਨ ਕਵਨ ਅਬੋਲ ॥ ਰਹਾਉ ॥",
+      "translation": "O Lord, why are You silent? ||Pause||"
+    },
+    {
+      "gurmukhi": "ਬਹੁਤ ਜਨਮ ਬਿਛੁਰੇ ਥੇ ਮਾਧਉ ਇਹੁ ਜਨਮੁ ਤੁਮੑਾਰੇ ਲੇਖੇ ॥",
+      "translation": "For so many incarnations, I have been separated from You, Lord; I dedicate this life to You."
+    },
+    {
+      "gurmukhi": "ਕਹਿ ਰਵਿਦਾਸ ਆਸ ਲਗਿ ਜੀਵਉ ਚਿਰ ਭਇਓ ਦਰਸਨੁ ਦੇਖੇ ॥੨॥੧॥",
+      "translation": "Says Ravi Daas: placing my hopes in You, I live; it is so long since I have gazed upon the Blessed Vision of Your Darshan. ||2||1||"
     }
   ],
-  "updated": "2026-12-19T06:37:56.824Z"
+  "updated": "2026-12-20T06:46:55.185Z"
 };
