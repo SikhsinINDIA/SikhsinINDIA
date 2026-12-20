@@ -596,7 +596,24 @@ async function sendEmail(env, mail) {
   }
 }
 
-async function deliverEmail(env, { to, subject, text, html, attachments }) {
+// The site logo (sikhsinindia.png, 1244x1122) was sent with only a height
+// (style="height:80px"). Mail apps and the sending services' own wrappers
+// add width rules such as width:100% to images, which stretched it wide and
+// flat. Every logo <img> is rewritten here with a fixed width AND height in
+// the logo's own proportions (89x80), as attributes and as inline !important
+// styles, so no outside rule can reshape it - in saved templates too.
+const LOGO_IMG_RE = /<img\b[^>]*?\bsrc=(["'])[^"']*\/sikhsinindia\.png(?:\?[^"']*)?\1[^>]*>/gi;
+function fixLogoSize(html) {
+  if (!html) return html;
+  return html.replace(LOGO_IMG_RE, (tag) => {
+    const src = tag.match(/\bsrc=(["'])([^"']*)\1/i)[2];
+    const alt = (tag.match(/\balt=(["'])([^"']*)\1/i) || [])[2] || "Sikhs In India";
+    return `<img src="${src}" alt="${alt}" width="89" height="80" style="display:inline-block;width:89px !important;height:80px !important;max-width:89px !important;min-width:89px;max-height:80px !important;object-fit:contain;border:0;outline:none;text-decoration:none;">`;
+  });
+}
+
+async function deliverEmail(env, { to, subject, text, html: rawHtml, attachments }) {
+  const html = fixLogoSize(rawHtml);
   // Pictures are embedded only while Resend (the only provider that shows
   // them) still has room today; Sender and Brevo get the plain links.
   const inlined = (await resendSentToday(env)) < RESEND_DAILY_SOFT_LIMIT ? await inlineDriveImages(html) : { html, inline: [] };
