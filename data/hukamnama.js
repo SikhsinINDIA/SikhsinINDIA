@@ -1,48 +1,44 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-20",
-  "dateDisplay": "20 December 2026",
-  "ang": 694,
+  "date": "2026-12-21",
+  "dateDisplay": "21 December 2026",
+  "ang": 680,
   "raagGurmukhi": "ਰਾਗੁ ਧਨਾਸਰੀ",
   "raagEnglish": "Raag Dhanaasree",
-  "writerEnglish": "Bhagat Ravi Daas Ji",
-  "titleGurmukhi": "ਧਨਾਸਰੀ ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਕੀ",
-  "titleEnglish": "Dhanaasaree, Devotee Ravi Daas Jee:",
-  "verseGurmukhi": "ਹਮ ਸਰਿ ਦੀਨੁ ਦਇਆਲੁ ਨ ਤੁਮ ਸਰਿ ਅਬ ਪਤੀਆਰੁ ਕਿਆ ਕੀਜੈ ॥",
-  "verseTranslation": "There is none as forlorn as I am, and none as Compassionate as You; what need is there to test us now?",
+  "writerEnglish": "Guru Arjan Dev Ji",
+  "titleGurmukhi": "ਧਨਾਸਰੀ ਮਹਲਾ ੫ ॥",
+  "titleEnglish": "Dhanaasaree, Fifth Mehla:",
+  "verseGurmukhi": "ਨਾਮੁ ਗੁਰਿ ਦੀਓ ਹੈ ਅਪੁਨੈ ਜਾ ਕੈ ਮਸਤਕਿ ਕਰਮਾ ॥",
+  "verseTranslation": "My Guru gives the Naam, the Name of the Lord, to those who have such karma written on their foreheads.",
   "verses": [
     {
-      "gurmukhi": "ਧਨਾਸਰੀ ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਕੀ",
-      "translation": "Dhanaasaree, Devotee Ravi Daas Jee:"
+      "gurmukhi": "ਧਨਾਸਰੀ ਮਹਲਾ ੫ ॥",
+      "translation": "Dhanaasaree, Fifth Mehla:"
     },
     {
-      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
-      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
+      "gurmukhi": "ਨਾਮੁ ਗੁਰਿ ਦੀਓ ਹੈ ਅਪੁਨੈ ਜਾ ਕੈ ਮਸਤਕਿ ਕਰਮਾ ॥",
+      "translation": "My Guru gives the Naam, the Name of the Lord, to those who have such karma written on their foreheads."
     },
     {
-      "gurmukhi": "ਹਮ ਸਰਿ ਦੀਨੁ ਦਇਆਲੁ ਨ ਤੁਮ ਸਰਿ ਅਬ ਪਤੀਆਰੁ ਕਿਆ ਕੀਜੈ ॥",
-      "translation": "There is none as forlorn as I am, and none as Compassionate as You; what need is there to test us now?"
+      "gurmukhi": "ਨਾਮੁ ਦ੍ਰਿੜਾਵੈ ਨਾਮੁ ਜਪਾਵੈ ਤਾ ਕਾ ਜੁਗ ਮਹਿ ਧਰਮਾ ॥੧॥",
+      "translation": "He implants the Naam, and inspires us to chant the Naam; this is Dharma, true religion, in this world. ||1||"
     },
     {
-      "gurmukhi": "ਬਚਨੀ ਤੋਰ ਮੋਰ ਮਨੁ ਮਾਨੈ ਜਨ ਕਉ ਪੂਰਨੁ ਦੀਜੈ ॥੧॥",
-      "translation": "May my mind surrender to Your Word; please, bless Your humble servant with this perfection. ||1||"
+      "gurmukhi": "ਜਨ ਕਉ ਨਾਮੁ ਵਡਾਈ ਸੋਭ ॥",
+      "translation": "The Naam is the glory and greatness of the Lord's humble servant."
     },
     {
-      "gurmukhi": "ਹਉ ਬਲਿ ਬਲਿ ਜਾਉ ਰਮਈਆ ਕਾਰਨੇ ॥",
-      "translation": "I am a sacrifice, a sacrifice to the Lord."
+      "gurmukhi": "ਨਾਮੋ ਗਤਿ ਨਾਮੋ ਪਤਿ ਜਨ ਕੀ ਮਾਨੈ ਜੋ ਜੋ ਹੋਗ ॥੧॥ ਰਹਾਉ ॥",
+      "translation": "The Naam is his salvation, and the Naam is his honor; he accepts whatever comes to pass. ||1||Pause||"
     },
     {
-      "gurmukhi": "ਕਾਰਨ ਕਵਨ ਅਬੋਲ ॥ ਰਹਾਉ ॥",
-      "translation": "O Lord, why are You silent? ||Pause||"
+      "gurmukhi": "ਨਾਮ ਧਨੁ ਜਿਸੁ ਜਨ ਕੈ ਪਾਲੈ ਸੋਈ ਪੂਰਾ ਸਾਹਾ ॥",
+      "translation": "That humble servant, who has the Naam as his wealth, is the perfect banker."
     },
     {
-      "gurmukhi": "ਬਹੁਤ ਜਨਮ ਬਿਛੁਰੇ ਥੇ ਮਾਧਉ ਇਹੁ ਜਨਮੁ ਤੁਮੑਾਰੇ ਲੇਖੇ ॥",
-      "translation": "For so many incarnations, I have been separated from You, Lord; I dedicate this life to You."
-    },
-    {
-      "gurmukhi": "ਕਹਿ ਰਵਿਦਾਸ ਆਸ ਲਗਿ ਜੀਵਉ ਚਿਰ ਭਇਓ ਦਰਸਨੁ ਦੇਖੇ ॥੨॥੧॥",
-      "translation": "Says Ravi Daas: placing my hopes in You, I live; it is so long since I have gazed upon the Blessed Vision of Your Darshan. ||2||1||"
+      "gurmukhi": "ਨਾਮੁ ਬਿਉਹਾਰਾ ਨਾਨਕ ਆਧਾਰਾ ਨਾਮੁ ਪਰਾਪਤਿ ਲਾਹਾ ॥੨॥੬॥੩੭॥",
+      "translation": "The Naam is his occupation, O Nanak, and his only support; the Naam is the profit he earns. ||2||6||37||"
     }
   ],
-  "updated": "2026-12-20T06:46:55.185Z"
+  "updated": "2026-12-21T07:31:47.336Z"
 };
