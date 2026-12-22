@@ -5,6 +5,7 @@ const admin = require('firebase-admin');
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)) });
 const db = admin.firestore();
 const MODE = process.env.MODE || 'dry';
+const ONLY = 'mass_mailer_templates';
 const SKIP = new Set(['sikhdatabaseindia']);            // member records
 const PAT = /(?<![\/\-_.A-Za-z0-9|#`$])(Baisakhi|BAISAKHI|baisakhi)(?![A-Za-z0-9_|])(?!-[A-Za-z0-9])(?!\.(?:html|jpg|jpeg|png|webp)\b)/g;
 const R = { Baisakhi: 'Vaisakhi', BAISAKHI: 'VAISAKHI', baisakhi: 'vaisakhi' };
@@ -29,7 +30,8 @@ function walk(v, path, hits) {
       n++; docs++;
       const label = data.Description || data.name || data.subject || data.title || '';
       console.log(`${c.id}/${d.id} [${String(label).slice(0, 70)}] fields: ${hits.join(', ')}`);
-      if (MODE === 'apply') { const upd = {}; for (const h of hits) { const top = h.split(/[.\[]/)[0]; upd[top] = out[top]; } await d.ref.update(upd); }
+      if (c.id === 'whatsapp_mailer_templates') { const meta = {}; for (const k of Object.keys(data)) if (k !== 'body') meta[k] = typeof data[k] === 'string' ? data[k].slice(0, 80) : (data[k] && data[k].toDate ? data[k].toDate().toISOString() : data[k]); console.log('  META', JSON.stringify(meta)); const b = String(data.body || ''); let i = -1; while ((i = b.search(/Baisakhi|BAISAKHI|baisakhi|बैसाखी|ਵਿਸਾਖੀ/)) >= 0 && i < b.length) { console.log('  CTX', JSON.stringify(b.slice(Math.max(0, i - 60), i + 60))); break; } }
+      if (MODE === 'apply' && c.id === ONLY) { const upd = {}; for (const h of hits) { const top = h.split(/[.\[]/)[0]; upd[top] = out[top]; } await d.ref.update(upd); }
     }
     console.log(`== ${c.id}: ${snap.size} docs, ${n} with old spelling`);
   }
