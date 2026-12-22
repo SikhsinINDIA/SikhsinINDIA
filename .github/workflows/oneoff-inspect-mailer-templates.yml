@@ -1,8 +1,8 @@
-name: One-off - inspect mailer templates (read-only)
+name: One-off - create Lohri mailer template
 on:
   workflow_dispatch: {}
 jobs:
-  inspect:
+  run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,5 +11,4 @@ jobs:
       - run: npm install --omit=dev firebase-admin
       - env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: node scripts/oneoff/inspect-mailer-templates.js
-      - run: for f in out/*; do echo "#### FILE $f"; base64 -w0 "$f"; echo; done
+        run: node scripts/oneoff/create-lohri-template.js
