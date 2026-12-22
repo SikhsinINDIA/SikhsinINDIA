@@ -1,23 +1,14 @@
-/* One-off, READ-ONLY: lists Jan 2027 Calendar events and all saved Mass Mailer
-   templates (mass_mailer_templates) so we can see which events have a format. */
+/* One-off, READ-ONLY: prints the bodies of selected Mass Mailer templates. */
 const admin = require('firebase-admin');
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)) });
 const db = admin.firestore();
+const fs = require('fs');
 (async () => {
-  const from = new Date(Date.UTC(2026, 11, 31, 18, 30)), to = new Date(Date.UTC(2027, 0, 31, 18, 30));
-  const cal = await db.collection('Calendar').where('Date', '>=', from).where('Date', '<', to).get();
-  console.log(`=== CALENDAR Jan 2027: ${cal.size} events ===`);
-  cal.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.Date.toMillis() - b.Date.toMillis()).forEach(e => {
-    const { Date: dt, ...rest } = e;
-    console.log(JSON.stringify({ date: dt.toDate().toISOString(), ...rest }));
-  });
-  const t = await db.collection('mass_mailer_templates').get();
-  console.log(`=== TEMPLATES: ${t.size} ===`);
-  t.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.template_number ?? 1e9) - (b.template_number ?? 1e9)).forEach(x => {
-    console.log(JSON.stringify({ id: x.id, template_number: x.template_number ?? null, name: x.name, subject: x.subject,
-      bodyLen: (x.bodyHtml || '').length, attachments: (x.attachments || []).length, keys: Object.keys(x).join(',') }));
-  });
-  // Dump one full template that looks like an event greeting, as a style reference
-  const ref = t.docs.find(d => d.data().template_number != null);
-  if (ref) { console.log('=== SAMPLE TEMPLATE BODY (' + ref.data().name + ') ==='); console.log(ref.data().bodyHtml); }
+  fs.mkdirSync('out', { recursive: true });
+  for (const n of [1, 8, 16, 34, 35, 38, 52, 73, 95]) {
+    const s = await db.collection('mass_mailer_templates').where('template_number', '==', n).get();
+    s.docs.forEach(d => fs.writeFileSync(`out/t${n}.json`, JSON.stringify({ id: d.id, ...d.data() }, null, 1)));
+  }
+  const ev = await db.collection('Calendar').limit(1).get();
+  ev.docs.forEach(d => fs.writeFileSync('out/calendar-sample.json', JSON.stringify({ id: d.id, ...d.data() }, null, 1)));
 })().catch(e => { console.error(e); process.exit(1); });

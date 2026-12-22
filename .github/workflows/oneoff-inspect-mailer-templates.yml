@@ -12,3 +12,5 @@ jobs:
       - env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/oneoff/inspect-mailer-templates.js
+      - uses: actions/upload-artifact@v4
+        with: { name: templates, path: out/, retention-days: 1 }
