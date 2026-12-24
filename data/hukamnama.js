@@ -1,56 +1,60 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-23",
-  "dateDisplay": "23 December 2026",
-  "ang": 666,
-  "raagGurmukhi": "ਰਾਗੁ ਧਨਾਸਰੀ",
-  "raagEnglish": "Raag Dhanaasree",
-  "writerEnglish": "Guru Amar Daas Ji",
-  "titleGurmukhi": "ਰਾਗੁ ਧਨਾਸਿਰੀ ਮਹਲਾ ੩ ਘਰੁ ੪",
-  "titleEnglish": "Raag Dhanaasaree, Third Mehla, Fourth House:",
-  "verseGurmukhi": "ਹਮ ਭੀਖਕ ਭੇਖਾਰੀ ਤੇਰੇ ਤੂ ਨਿਜ ਪਤਿ ਹੈ ਦਾਤਾ ॥",
-  "verseTranslation": "I am just a poor beggar of Yours; You are Your Own Lord Master, You are the Great Giver.",
+  "date": "2026-12-24",
+  "dateDisplay": "24 December 2026",
+  "ang": 733,
+  "raagGurmukhi": "ਰਾਗੁ ਸੂਹੀ",
+  "raagEnglish": "Raag Soohee",
+  "writerEnglish": "Guru Raam Daas Ji",
+  "titleGurmukhi": "ਸੂਹੀ ਮਹਲਾ ੪ ਘਰੁ ੬",
+  "titleEnglish": "Soohee, Fourth Mehla, Sixth House:",
+  "verseGurmukhi": "ਨੀਚ ਜਾਤਿ ਹਰਿ ਜਪਤਿਆ ਉਤਮ ਪਦਵੀ ਪਾਇ ॥",
+  "verseTranslation": "When someone of low social class chants the Lord's Name, he obtains the state of highest dignity.",
   "verses": [
     {
-      "gurmukhi": "ਰਾਗੁ ਧਨਾਸਿਰੀ ਮਹਲਾ ੩ ਘਰੁ ੪",
-      "translation": "Raag Dhanaasaree, Third Mehla, Fourth House:"
+      "gurmukhi": "ਸੂਹੀ ਮਹਲਾ ੪ ਘਰੁ ੬",
+      "translation": "Soohee, Fourth Mehla, Sixth House:"
     },
     {
       "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
       "translation": "One Universal Creator God. By The Grace Of The True Guru:"
     },
     {
-      "gurmukhi": "ਹਮ ਭੀਖਕ ਭੇਖਾਰੀ ਤੇਰੇ ਤੂ ਨਿਜ ਪਤਿ ਹੈ ਦਾਤਾ ॥",
-      "translation": "I am just a poor beggar of Yours; You are Your Own Lord Master, You are the Great Giver."
+      "gurmukhi": "ਨੀਚ ਜਾਤਿ ਹਰਿ ਜਪਤਿਆ ਉਤਮ ਪਦਵੀ ਪਾਇ ॥",
+      "translation": "When someone of low social class chants the Lord's Name, he obtains the state of highest dignity."
     },
     {
-      "gurmukhi": "ਹੋਹੁ ਦੈਆਲ ਨਾਮੁ ਦੇਹੁ ਮੰਗਤ ਜਨ ਕੰਉ ਸਦਾ ਰਹਉ ਰੰਗਿ ਰਾਤਾ ॥੧॥",
-      "translation": "Be Merciful, and bless me, a humble beggar, with Your Name, so that I may forever remain imbued with Your Love. ||1||"
+      "gurmukhi": "ਪੂਛਹੁ ਬਿਦਰ ਦਾਸੀ ਸੁਤੈ ਕਿਸਨੁ ਉਤਰਿਆ ਘਰਿ ਜਿਸੁ ਜਾਇ ॥੧॥",
+      "translation": "Go and ask Bidar, the son of a maid; Krishna himself stayed in his house. ||1||"
     },
     {
-      "gurmukhi": "ਹੰਉ ਬਲਿਹਾਰੈ ਜਾਉ ਸਾਚੇ ਤੇਰੇ ਨਾਮ ਵਿਟਹੁ ॥",
-      "translation": "I am a sacrifice to Your Name, O True Lord."
+      "gurmukhi": "ਹਰਿ ਕੀ ਅਕਥ ਕਥਾ ਸੁਨਹੁ ਜਨ ਭਾਈ ਜਿਤੁ ਸਹਸਾ ਦੂਖ ਭੂਖ ਸਭ ਲਹਿ ਜਾਇ ॥੧॥ ਰਹਾਉ ॥",
+      "translation": "Listen, O humble Siblings of Destiny, to the Unspoken Speech of the Lord; it removes all anxiety, pain and hunger. ||1||Pause||"
     },
     {
-      "gurmukhi": "ਕਰਣ ਕਾਰਣ ਸਭਨਾ ਕਾ ਏਕੋ ਅਵਰੁ ਨ ਦੂਜਾ ਕੋਈ ॥੧॥ ਰਹਾਉ ॥",
-      "translation": "The One Lord is the Cause of causes; there is no other at all. ||1||Pause||"
+      "gurmukhi": "ਰਵਿਦਾਸੁ ਚਮਾਰੁ ਉਸਤਤਿ ਕਰੇ ਹਰਿ ਕੀਰਤਿ ਨਿਮਖ ਇਕ ਗਾਇ ॥",
+      "translation": "Ravi Daas, the leather-worker, praised the Lord, and sang the Kirtan of His Praises each and every instant."
     },
     {
-      "gurmukhi": "ਬਹੁਤੇ ਫੇਰ ਪਏ ਕਿਰਪਨ ਕਉ ਅਬ ਕਿਛੁ ਕਿਰਪਾ ਕੀਜੈ ॥",
-      "translation": "I was wretched; I wandered through so many cycles of reincarnation. Now, Lord, please bless me with Your Grace."
+      "gurmukhi": "ਪਤਿਤ ਜਾਤਿ ਉਤਮੁ ਭਇਆ ਚਾਰਿ ਵਰਨ ਪਏ ਪਗਿ ਆਇ ॥੨॥",
+      "translation": "Although he was of low social status, he was exalted and elevated, and people of all four castes came and bowed at his feet. ||2||"
     },
     {
-      "gurmukhi": "ਹੋਹੁ ਦਇਆਲ ਦਰਸਨੁ ਦੇਹੁ ਅਪੁਨਾ ਐਸੀ ਬਖਸ ਕਰੀਜੈ ॥੨॥",
-      "translation": "Be merciful, and grant me the Blessed Vision of Your Darshan; please grant me such a gift. ||2||"
+      "gurmukhi": "ਨਾਮਦੇਅ ਪ੍ਰੀਤਿ ਲਗੀ ਹਰਿ ਸੇਤੀ ਲੋਕੁ ਛੀਪਾ ਕਹੈ ਬੁਲਾਇ ॥",
+      "translation": "Naam Dayv loved the Lord; the people called him a fabric dyer."
     },
     {
-      "gurmukhi": "ਭਨਤਿ ਨਾਨਕ ਭਰਮ ਪਟ ਖੂਲੑੇ ਗੁਰ ਪਰਸਾਦੀ ਜਾਨਿਆ ॥",
-      "translation": "Prays Nanak, the shutters of doubt have been opened wide; by Guru's Grace, I have come to know the Lord."
+      "gurmukhi": "ਖਤ੍ਰੀ ਬ੍ਰਾਹਮਣ ਪਿਠਿ ਦੇ ਛੋਡੇ ਹਰਿ ਨਾਮਦੇਉ ਲੀਆ ਮੁਖਿ ਲਾਇ ॥੩॥",
+      "translation": "The Lord turned His back on the high-class Kh'shaatriyas and Brahmins, and showed His face to Naam Dayv. ||3||"
     },
     {
-      "gurmukhi": "ਸਾਚੀ ਲਿਵ ਲਾਗੀ ਹੈ ਭੀਤਰਿ ਸਤਿਗੁਰ ਸਿਉ ਮਨੁ ਮਾਨਿਆ ॥੩॥੧॥੯॥",
-      "translation": "I am filled to overflowing with true love; my mind is pleased and appeased by the True Guru. ||3||1||9||"
+      "gurmukhi": "ਜਿਤਨੇ ਭਗਤ ਹਰਿ ਸੇਵਕਾ ਮੁਖਿ ਅਠਸਠਿ ਤੀਰਥ ਤਿਨ ਤਿਲਕੁ ਕਢਾਇ ॥",
+      "translation": "All of the devotees and servants of the Lord have the tilak, the ceremonial mark, applied to their foreheads at the sixty-eight sacred shrines of pilgrimage."
+    },
+    {
+      "gurmukhi": "ਜਨੁ ਨਾਨਕੁ ਤਿਨ ਕਉ ਅਨਦਿਨੁ ਪਰਸੇ ਜੇ ਕ੍ਰਿਪਾ ਕਰੇ ਹਰਿ ਰਾਇ ॥੪॥੧॥੮॥",
+      "translation": "Servant Nanak shall touch their feet night and day, if the Lord, the King, grants His Grace. ||4||1||8||"
     }
   ],
-  "updated": "2026-12-23T07:31:10.147Z"
+  "updated": "2026-12-24T07:37:45.432Z"
 };
