@@ -236,6 +236,36 @@
     }
 
     /* GLOBAL RESPONSIUVE MEDIA BREAKPOINTS */
+    /* STORY VIDEO (YouTube player, like and comment) */
+    .story-video { margin-top: 36px; text-align: center; }
+    .story-video h2 { text-align: left; }
+    .story-video-frame {
+      width: 100%; max-width: 340px; aspect-ratio: 9 / 16; margin: 18px auto 0;
+      background: #000; border: 3px solid var(--white); border-radius: 10px; overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    .story-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .story-video-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+      padding: 10px 22px; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none;
+      font: 700 15px 'Lato', Arial, sans-serif; color: #fff; background: #c4001a;
+    }
+    .story-video-btn:hover { filter: brightness(1.12); }
+    .story-video-btn:focus-visible, .story-video-comment textarea:focus-visible { outline: 3px solid var(--kesari); outline-offset: 2px; }
+    .story-video-like { margin-top: 18px; }
+    .story-video-comment {
+      max-width: 500px; margin: 20px auto 0; padding: 18px; text-align: left;
+      background: var(--white); border-left: 4px solid var(--kesari); border-radius: 6px;
+    }
+    .story-video-comment label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--navy); }
+    .story-video-comment textarea {
+      display: block; width: 100%; min-height: 90px; padding: 10px 12px; margin-bottom: 12px; resize: vertical;
+      font: 16px/1.5 'Lato', Arial, sans-serif; color: #222; background: #fff; border: 1px solid #8a8fa0; border-radius: 6px;
+    }
+    .story-video-comment p { margin: 12px 0 0; font-size: 14px; text-align: left; }
+    .story-video-comment .story-video-status:empty { display: none; }
+    .story-video-comment .story-video-status { font-weight: 700; color: var(--navy); }
+
     @media(max-width:768px) {
       .header {
         flex-direction: column;
@@ -480,6 +510,23 @@
         <p>"ईमानदार काम सच्ची खुशी लाता है। भाई लालो जैसे बनो!"</p>
       </div>
 
+      <!-- story-video:start -->
+      <section class="story-video" aria-labelledby="storyVideoTitle">
+        <h2 id="storyVideoTitle">🎬 कहानी का वीडियो देखें</h2>
+        <div class="story-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/HGZwolluNuQ?rel=0&amp;hl=hi&amp;playsinline=1&amp;modestbranding=1" title="भाई लालो और मलिक भागो - वीडियो" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <a class="story-video-btn story-video-like" href="https://www.youtube.com/watch?v=HGZwolluNuQ" target="_blank" rel="noopener">👍 YouTube पर लाइक करें</a>
+        <div class="story-video-comment">
+          <label for="storyVideoText">इस कहानी पर अपने विचार लिखें</label>
+          <textarea id="storyVideoText" maxlength="1000" placeholder="अपनी टिप्पणी यहाँ लिखें"></textarea>
+          <button id="storyVideoPost" class="story-video-btn" type="button">💬 कॉपी करें और YouTube खोलें</button>
+          <p id="storyVideoStatus" class="story-video-status" role="status"></p>
+          <p>हम आपकी टिप्पणी कॉपी करके वीडियो को YouTube पर खोलते हैं। वहाँ साइन इन करें, टिप्पणी को कमेंट में पेस्ट करें और पोस्ट करें। बच्चे कृपया अपने माता-पिता की मदद लें।</p>
+        </div>
+      </section>
+      <!-- story-video:end -->
+
     </div>
 
     <!-- SITE FOOTER MODULE WITH THEMED BACK BUTTON -->
@@ -557,6 +604,32 @@
       } else {
         alert('Share URL: ' + liveUrl);
       }
+    });
+  })();
+</script>
+<!-- story-video:script -->
+<script>
+  (function () {
+    var box = document.getElementById('storyVideoText');
+    var status = document.getElementById('storyVideoStatus');
+    var post = document.getElementById('storyVideoPost');
+    if (!box || !post) return;
+    post.addEventListener('click', function () {
+      if (!box.value.trim()) {
+        status.textContent = 'कृपया पहले अपनी टिप्पणी लिखें।';
+        box.focus();
+        return;
+      }
+      // Copy synchronously, before the new tab takes the focus away.
+      var copied = false;
+      box.focus();
+      box.select();
+      box.setSelectionRange(0, box.value.length);
+      try { copied = document.execCommand('copy'); } catch (e) {}
+      status.textContent = copied
+        ? 'टिप्पणी कॉपी हो गई। इसे YouTube पर वीडियो के नीचे पेस्ट करें।'
+        : 'कृपया अपनी टिप्पणी कॉपी करें, फिर उसे YouTube पर वीडियो के नीचे पेस्ट करें।';
+      window.open('https://www.youtube.com/watch?v=HGZwolluNuQ', '_blank', 'noopener');
     });
   })();
 </script>
