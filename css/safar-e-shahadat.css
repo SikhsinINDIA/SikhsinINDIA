@@ -1,0 +1,126 @@
+/* Safar-e-Shahadat section (01-about-sikhism/01-07-sikh-history) */
+:root{--navy:#0d1b3e;--ink:#22283a;--kesari:#ff9933;--rust:#9a4a08;--paper:#f6f3ec;--line:#ddd5c4;--muted:#5b6172}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 Lato,Arial,sans-serif}
+img{max-width:100%;height:auto}
+a{color:var(--rust)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--kesari);outline-offset:3px}
+.sf-top{display:flex;align-items:center;gap:18px;background:var(--navy);padding:10px 190px 10px 20px;min-height:95px}
+.sf-logo img{display:block;height:75px;width:auto;background:#fff;padding:4px;border-radius:6px}
+.sf-crumb{color:#aab3cc;font-size:14px;line-height:1.6}
+.sf-crumb a{color:#fff;text-decoration:none}.sf-crumb a:hover{text-decoration:underline}.sf-crumb [aria-current]{color:var(--kesari)}
+.sf-hero{background:linear-gradient(rgba(9,16,38,.62),rgba(9,16,38,.86)),var(--hero,none) center 30%/cover no-repeat var(--navy);color:#fff;padding:54px 20px 46px}
+.sf-hero>div{max-width:1040px;margin:auto}
+.hub .sf-hero{padding:120px 20px 74px}
+.sf-hero h1{font:900 clamp(34px,6vw,62px)/1.12 'Playfair Display',Georgia,serif;margin:0 0 14px;text-wrap:balance}
+.sf-hero p{margin:0;max-width:62ch;font-size:clamp(17px,2vw,20px);line-height:1.6;color:#e6e9f2}
+.sf-nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.sf-nav>div{max-width:1080px;margin:auto;display:flex;overflow-x:auto;padding:0 12px;scrollbar-width:thin}
+.sf-nav a{flex:none;padding:13px 12px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14.5px;border-bottom:3px solid transparent}
+.sf-nav a:hover{color:var(--rust)}.sf-nav a[aria-current]{border-color:var(--kesari);color:var(--rust)}
+.sf-main{max-width:1080px;margin:auto;padding:40px 20px 24px}
+.sf-main>p,.sf-main>ul,.sf-main>ol,.sf-main>h2,.sf-main>h3,.sf-src,.sf-note{max-width:70ch}
+h2{font:700 clamp(25px,3.2vw,33px)/1.25 'Playfair Display',Georgia,serif;color:var(--navy);margin:52px 0 12px;text-wrap:balance}
+h3{font:700 21px/1.35 'Playfair Display',Georgia,serif;color:var(--navy);margin:30px 0 6px}
+.sf-main>h2:first-child{margin-top:0}
+p{margin:0 0 16px}
+.lead{font-size:20px;line-height:1.65}
+.sf-verse{margin:36px 0;padding:30px 24px;background:var(--navy);color:#fff;text-align:center;border-radius:8px}
+.sf-verse p{margin:0}.sf-verse .gm{font-size:clamp(20px,3vw,27px);line-height:1.7;color:#ffd9ad}
+.sf-verse .en{margin-top:12px;color:#e2e6f0}.sf-verse .by{margin-top:10px;font-size:14px;color:#aab3cc}
+.sf-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:34px;align-items:start;margin:30px 0}
+.sf-row.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.sf-row.flip>figure{order:-1}
+.sf-row h2,.sf-row h3{margin-top:0}
+.sf-fig{margin:0}.sf-main>.sf-fig{margin:28px 0;max-width:760px}
+.sf-fig a{display:block;background:#e9e3d6;border-radius:6px;overflow:hidden}.sf-fig img{display:block;width:100%}
+figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}
+/* the road: one stop for each day of Poh */
+.sf-road{list-style:none;margin:28px 0;padding:0;max-width:940px}
+.sf-road>li{position:relative;padding:0 0 30px 118px}
+.sf-road>li::before{content:"";position:absolute;left:92px;top:10px;bottom:-10px;width:2px;background:var(--line)}
+.sf-road>li:last-child::before{display:none}
+.sf-road>li::after{content:"";position:absolute;left:86px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--rust)}
+.sf-road .day{position:absolute;left:0;top:0;width:76px;text-align:right;font-weight:900;color:var(--navy);line-height:1.35}
+.sf-road .day small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+/* card of the day */
+.sf-road li{min-height:150px}.sf-road .th{float:right;margin:0 0 6px 22px}.sf-road .th img{display:block;width:150px;height:150px;border-radius:6px}
+.sf-road h3{margin:0 0 4px}.sf-road p{margin:0 0 8px}
+.sf-road>li.now::after{background:var(--kesari);box-shadow:0 0 0 6px rgba(255,153,51,.25)}
+.sf-today{display:none;font-size:13px;font-weight:700;color:var(--rust);margin-left:8px;font-family:Lato,Arial,sans-serif}.now .sf-today{display:inline}
+.sf-chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:24px 0}
+.sf-chapters a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.sf-chapters img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%;display:block}
+.sf-chapters b{font:700 18.5px/1.3 'Playfair Display',Georgia,serif;color:var(--navy);padding:14px 14px 4px}
+.sf-chapters span{padding:0 14px 16px;font-size:15px;line-height:1.5;color:var(--muted)}
+.sf-chapters a:hover b{color:var(--rust);text-decoration:underline}
+.sf-people{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:26px 0}
+.sf-people>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px}
+.sf-people h3{margin:0 0 2px}.sf-people .meta{color:var(--rust);font-weight:700;margin:0 0 10px;font-size:15px}.sf-people p:last-child{margin:0}
+.sf-names{columns:3;column-gap:28px;padding-left:24px;max-width:900px!important}.sf-names li{break-inside:avoid;padding:2px 0}
+.sf-note{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:26px 0}.sf-note p:last-child{margin:0}
+.sf-place{display:grid;grid-template-columns:260px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--line)}
+.sf-place img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.sf-place h3{margin:0 0 6px}.sf-place p{margin:0 0 8px}.sf-place.noimg{grid-template-columns:1fr}
+.sf-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:18px 0 10px}
+.sf-gallery a{color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+.sf-gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:6px;display:block;background:#e9e3d6;margin-bottom:6px}
+.sf-gallery.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.sf-gallery.wide img{aspect-ratio:16/9;object-position:center}
+.sf-gallery a:hover span{text-decoration:underline}
+.sf-jump{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;list-style:none}
+.sf-src{margin-top:56px;padding-top:22px;border-top:2px solid var(--line);font-size:15.5px;line-height:1.6;color:#3f4557}.sf-src h2{font-size:22px;margin:0 0 8px}
+.sf-pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0 20px}
+.sf-pn a{background:var(--navy);color:#fff;text-decoration:none;border-radius:8px;padding:14px 18px;font-weight:700}.sf-pn a:hover{background:#1a2f66}.sf-pn small{display:block;color:#ffc98f;font-weight:400}.sf-pn .n{text-align:right}
+.sf-box{position:fixed;inset:0;z-index:10000;background:rgba(7,11,26,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.sf-box.on{display:flex}.sf-box img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain}
+.sf-box p{color:#fff;margin:10px 0;text-align:center;max-width:70ch;line-height:1.45}
+.sf-box div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sf-box button,.sf-box a{min-height:44px;padding:9px 18px;border-radius:6px;border:1px solid #7f8bb0;background:#1a2747;color:#fff;font:700 15px Lato,Arial,sans-serif;text-decoration:none;cursor:pointer}
+@media (max-width:900px){.sf-chapters{grid-template-columns:repeat(2,1fr)}.sf-row,.sf-row.flip{grid-template-columns:1fr;gap:18px}.sf-row.flip>figure{order:0}}
+@media (max-width:620px){.sf-road li{min-height:0}.sf-road .th{margin:0 0 6px 12px}.sf-road .th img{width:88px;height:88px}body{font-size:16.5px}.sf-top{padding-right:20px;min-height:0}.sf-logo img{height:56px}.sf-main{padding-top:28px}.hub .sf-hero{padding:84px 20px 48px}.sf-people,.sf-place{grid-template-columns:1fr}.sf-names{columns:2}.sf-road>li{padding-left:92px}.sf-road .day{width:58px;font-size:15px}.sf-road>li::before{left:73px}.sf-road>li::after{left:67px}.sf-chapters{gap:12px}.sf-chapters b{font-size:16.5px;padding:10px 10px 2px}.sf-chapters span{padding:0 10px 12px;font-size:14px}.sf-gallery{grid-template-columns:repeat(2,1fr);gap:12px}.sf-gallery.wide{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .gsb-share-container {
+  text-align: center;
+  margin: 24px 0 10px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #F7941D;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+.gsb-share-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0d1b3e;
+  margin-bottom: 12px;
+}
+.gsb-share-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gsb-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  color: #fff;
+  font-family: 'Lato', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, filter 0.2s;
+}
+.gsb-share-btn:hover { transform: translateY(-2px); filter: brightness(1.1); color: #fff; }
+.gsb-btn-whatsapp { background-color: #25D366; }
+.gsb-btn-facebook { background-color: #1877F2; }
+.gsb-btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.gsb-share-btn svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
