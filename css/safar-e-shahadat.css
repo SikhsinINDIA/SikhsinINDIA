@@ -7,7 +7,7 @@ img{max-width:100%;height:auto}
 a{color:var(--rust)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--kesari);outline-offset:3px}
 .sf-top{display:flex;align-items:center;gap:18px;background:var(--navy);padding:10px 190px 10px 20px;min-height:95px}
-.sf-logo img{display:block;height:75px;width:auto;background:#fff;padding:4px;border-radius:6px}
+.sf-logo{flex:none}.sf-logo img{display:block;max-width:none;height:75px;width:auto;background:#fff;padding:4px;border-radius:6px}
 .sf-crumb{color:#aab3cc;font-size:14px;line-height:1.6}
 .sf-crumb a{color:#fff;text-decoration:none}.sf-crumb a:hover{text-decoration:underline}.sf-crumb [aria-current]{color:var(--kesari)}
 .sf-hero{background:linear-gradient(rgba(9,16,38,.62),rgba(9,16,38,.86)),var(--hero,none) center 30%/cover no-repeat var(--navy);color:#fff;padding:54px 20px 46px}
