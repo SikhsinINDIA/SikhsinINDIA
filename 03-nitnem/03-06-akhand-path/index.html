@@ -226,9 +226,10 @@
     import {
       auth, db, onAuthStateChanged, signOut,
       doc, getDoc, onSnapshot, collection, query, where, orderBy, limit, getDocs,
-      emailKey, markEndedIfComplete, driveImageUrl, isAdminEmail, parseInviteeList, buildExpectedRoster, SESSIONS_COLLECTION
+      emailKey, markEndedIfComplete, driveImageUrl, isAdminEmail, parseInviteeList, SESSIONS_COLLECTION
     } from "./firebase.js";
     import { AkhandPathSync, computePosition, formatDurationHM } from "./sync.js";
+    import { currentRoster } from "./roster.js";
     import { createAttendanceTracker, watchAttendance, renderAttendanceTable, mergeAttendanceRoster, formatSeconds } from "./attendance.js";
 
     /* Hardcoded here rather than stored per-program in Firestore — every
@@ -1040,9 +1041,11 @@ function isUserInvited(sessionData, user) {
     // whatever latestSession happened to be at the moment attendance last
     // changed.
     let latestAttendanceRows = [];
+    let currentInvitees = [];   // only loaded for the admin, who alone sees the full report
+    let unsubInvitees = null;
 
     function renderMergedAttendance() {
-      const roster = latestSession ? buildExpectedRoster(latestSession) : [];
+      const roster = currentRoster(latestSession, currentInvitees);
       const merged = mergeAttendanceRoster(latestAttendanceRows, roster);
       const myKey = currentUser ? emailKey(currentUser.email) : null;
       renderAttendanceTable(attendanceTableBody, merged, { highlightUid: myKey });
@@ -1054,6 +1057,14 @@ function isUserInvited(sessionData, user) {
 
     function startAttendanceWatch() {
       if (unsubAttendance) unsubAttendance();
+      if (unsubInvitees) { unsubInvitees(); unsubInvitees = null; }
+      currentInvitees = [];
+      if (isAdminSession()) {
+        unsubInvitees = onSnapshot(collection(db, SESSIONS_COLLECTION, sessionId, "invitees"), (snap) => {
+          currentInvitees = snap.docs.map((d) => d.data());
+          renderMergedAttendance();
+        }, (err) => console.warn("Invitee list not loaded for the attendance report:", err));
+      }
       unsubAttendance = watchAttendance(sessionId, (rows) => {
         latestAttendanceRows = rows;
         renderMergedAttendance();

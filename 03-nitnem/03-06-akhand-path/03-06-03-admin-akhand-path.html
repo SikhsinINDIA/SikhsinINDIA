@@ -297,12 +297,13 @@
       EMAILJS_PUBLIC_KEY, EMAILJS_PRIVATE_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID,
       SEND_EMAIL_ENDPOINT, workerFetch,
       emailKey, parseInviteeList, markEndedIfComplete, siteFilePath, textToEmailHtml, driveImageUrl,
-      provisionInvitees, buildExpectedRoster, sendWhatsAppTemplate, WHATSAPP_INVITE_TEMPLATE, WHATSAPP_APPROVAL_TEMPLATE,
+      provisionInvitees, sendWhatsAppTemplate, WHATSAPP_INVITE_TEMPLATE, WHATSAPP_APPROVAL_TEMPLATE,
       WHATSAPP_REJECTED_TEMPLATE,
       WA_CONSENT_LABEL, waConsentFields, assertWhatsAppConsent,
       SESSIONS_COLLECTION, nextAkhandPathId, DEFAULT_DURATION_HOURS
     } from "./firebase.js";
     import { toWhatsAppNumber } from "./phone.js";
+    import { currentRoster } from "./roster.js";
     import { computePosition, formatDurationHM } from "./sync.js";
     import { watchAttendance, renderAttendanceTable, mergeAttendanceRoster, exportAttendanceCsv } from "./attendance.js";
 
@@ -321,6 +322,8 @@
     let activeSessionId = null;
     let activeSessionData = null;
     let latestAttendanceRows = [];
+    let joinedRows = [];       // people who have joined, from the attendance records
+    let activeInvitees = [];   // the selected program's current invitees
     let unsubAttendance = null;
     let unsubInvitees = null;
 
@@ -956,9 +959,13 @@ Email: ${ADMIN_EMAIL}`;
     function watchInvitees(sessionId) {
       if (unsubInvitees) unsubInvitees();
       phoneNotes.clear();
+      activeInvitees = [];
       document.getElementById("inviteesTableBody").innerHTML = `<tr><td colspan="7" class="loading-text">Loading...</td></tr>`;
       const ref = collection(db, SESSIONS_COLLECTION, sessionId, "invitees");
       unsubInvitees = onSnapshot(ref, (snap) => {
+        activeInvitees = [];
+        snap.forEach((d) => activeInvitees.push(d.data()));
+        renderAttendanceReport();
         const tbody = document.getElementById("inviteesTableBody");
         // Any change re-renders the table: keep numbers typed but not yet saved.
         const unsaved = new Map([...tbody.querySelectorAll(".inv-phone")]
@@ -1120,8 +1127,19 @@ Email: ${ADMIN_EMAIL}`;
       }
       if (!activeSessionId) { status.textContent = "No program selected."; return; }
 
-      status.textContent = "Creating invitee account...";
       const inviteeRef = doc(db, SESSIONS_COLLECTION, activeSessionId, "invitees", emailKey(mail));
+      // One invitee per email: adding someone with an email already in use
+      // replaces that person, so ask first.
+      const existing = activeInvitees.find((inv) => inv.mail && emailKey(inv.mail) === emailKey(mail));
+      if (existing) {
+        const was = existing.name || existing.gname || mail;
+        const question = was.trim().toLowerCase() === name.toLowerCase()
+          ? `${was} is already an invitee with this email (${mail}).\n\nUpdate the details and send the invitation email again?`
+          : `This email (${mail}) already belongs to ${was}.\n\nEach invitee needs their own email. If you continue, ${name} will REPLACE ${was} in this program.\n\nReplace ${was}?`;
+        if (!confirm(question)) { status.textContent = "Not added. Please use a different email address."; return; }
+      }
+
+      status.textContent = "Creating invitee account...";
       try {
         // Uses the SECONDARY Firebase app instance so this doesn't sign the admin out.
         try {
@@ -1182,11 +1200,16 @@ Email: ${ADMIN_EMAIL}`;
     /* ---------------- ATTENDANCE ---------------- */
     function watchSessionAttendance(sessionId) {
       if (unsubAttendance) unsubAttendance();
+      joinedRows = [];
       unsubAttendance = watchAttendance(sessionId, (rows) => {
-        const roster = activeSessionData ? buildExpectedRoster(activeSessionData) : [];
-        latestAttendanceRows = mergeAttendanceRoster(rows, roster);
-        renderAttendanceTable(document.getElementById("attendanceTableBody"), latestAttendanceRows);
+        joinedRows = rows;
+        renderAttendanceReport();
       });
+    }
+
+    function renderAttendanceReport() {
+      latestAttendanceRows = mergeAttendanceRoster(joinedRows, currentRoster(activeSessionData, activeInvitees));
+      renderAttendanceTable(document.getElementById("attendanceTableBody"), latestAttendanceRows);
     }
 
     window.downloadCsv = () => {
