@@ -41,6 +41,7 @@
     .pill.sent { background:#e6f7ec; color:#146c3a; }
     .pill.pending { background:#fff7e6; color:#8a5a00; }
     .pill.error { background:#fdeaea; color:#a11; }
+    #inviteesTableBody button:disabled { opacity: 0.45; cursor: not-allowed; }
   </style>
 
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -168,6 +169,12 @@
             <p class="muted">Share or use this link for the public viewing page:</p>
             <input id="manageLink" type="text" readonly onclick="this.select()">
             <button class="btn-back" style="margin-top:8px;" onclick="endSessionEarly()">End This Session Now</button>
+            <label style="display:block;margin-top:14px;" for="sponsorMobile">Sponsor's mobile / WhatsApp</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="sponsorMobile" name="akp_sponsor_mobile" type="tel" autocomplete="off" placeholder="e.g. +91 98765 43210" style="max-width:240px;">
+              <button class="btn-control" id="sponsorMobileSaveBtn" type="button">Save</button>
+            </div>
+            <p id="sponsorMobileStatus" class="muted" role="status" style="margin-top:6px;min-height:18px;"></p>
             <button class="btn-back" style="margin-top:8px;" id="sponsorWhatsAppBtn" type="button">Send Approval via WhatsApp</button>
             <p id="sponsorWhatsAppStatus" class="muted" style="margin-top:8px;min-height:18px;"></p>
             <button class="btn-back" style="margin-top:8px;" id="resendApprovalEmailBtn" type="button">Resend Approval Email to Sponsor</button>
@@ -240,10 +247,10 @@
           <div class="table-container">
             <table>
               <thead>
-                <tr><th>Name</th><th>Greeting Name</th><th>Login ID (Email)</th><th>Password</th><th>Invite Status</th><th>WhatsApp</th></tr>
+                <tr><th>Name</th><th>Greeting Name</th><th>Login ID (Email)</th><th>Mobile</th><th>Password</th><th>Invite Status</th><th>WhatsApp</th></tr>
               </thead>
               <tbody id="inviteesTableBody">
-                <tr><td colspan="6" class="loading-text">No invitees yet.</td></tr>
+                <tr><td colspan="7" class="loading-text">No invitees yet.</td></tr>
               </tbody>
             </table>
           </div>
@@ -295,6 +302,7 @@
       WA_CONSENT_LABEL, waConsentFields, assertWhatsAppConsent,
       SESSIONS_COLLECTION, nextAkhandPathId, DEFAULT_DURATION_HOURS
     } from "./firebase.js";
+    import { toWhatsAppNumber } from "./phone.js";
     import { computePosition, formatDurationHM } from "./sync.js";
     import { watchAttendance, renderAttendanceTable, mergeAttendanceRoster, exportAttendanceCsv } from "./attendance.js";
 
@@ -619,7 +627,7 @@ Email: ${ADMIN_EMAIL}`;
         reason ? ` Reason: ${reason}` : "",
         ADMIN_EMAIL
       ];
-      await sendWhatsAppTemplate(session.mobie, WHATSAPP_REJECTED_TEMPLATE, params);
+      await sendWhatsAppTemplate(session.mobie, WHATSAPP_REJECTED_TEMPLATE, params, session.requester_timezone);
     }
 
     /* ---------------- INVITEE EMAILS (sent alongside the approval email) ---------------- */
@@ -755,6 +763,8 @@ Email: ${ADMIN_EMAIL}`;
       document.getElementById("managePanel").hidden = false;
       document.getElementById("manageTitle").textContent = `${data.name} — ${data.purpose}`;
       document.getElementById("manageLink").value = sessionLinkFor(sessionId);
+      document.getElementById("sponsorMobile").value = data.mobie || "";
+      document.getElementById("sponsorMobileStatus").textContent = "";
 
       initPhotoAdjust(data);
       watchInvitees(sessionId);
@@ -828,8 +838,25 @@ Email: ${ADMIN_EMAIL}`;
         formatFullDateTime(samapti, session.requester_timezone),
         sessionLinkFor(sessionId)
       ];
-      await sendWhatsAppTemplate(session.mobie, WHATSAPP_APPROVAL_TEMPLATE, params);
+      await sendWhatsAppTemplate(session.mobie, WHATSAPP_APPROVAL_TEMPLATE, params, session.requester_timezone);
     }
+
+    document.getElementById("sponsorMobileSaveBtn").addEventListener("click", async () => {
+      const input = document.getElementById("sponsorMobile");
+      const status = document.getElementById("sponsorMobileStatus");
+      if (!activeSessionId || !activeSessionData) { status.textContent = "No program selected."; return; }
+      const session = activeSessionData;
+      try {
+        const mobie = toWhatsAppNumber(input.value, session.requester_timezone);
+        input.value = mobie;
+        status.textContent = "Saving...";
+        await updateDoc(doc(db, SESSIONS_COLLECTION, activeSessionId), { mobie });
+        session.mobie = mobie;
+        status.textContent = "Saved.";
+      } catch (err) {
+        status.textContent = errText(err);
+      }
+    });
 
     document.getElementById("sponsorWhatsAppBtn").addEventListener("click", async () => {
       const status = document.getElementById("sponsorWhatsAppStatus");
@@ -917,13 +944,27 @@ Email: ${ADMIN_EMAIL}`;
     });
 
     /* ---------------- INVITEES ---------------- */
+    // Messages under the invitees' Mobile boxes, by invitee id. Saving
+    // re-renders the table, so they are kept here rather than on the old row.
+    const phoneNotes = new Map();
+    function setPhoneNote(id, text) {
+      phoneNotes.set(id, text);
+      const input = [...document.querySelectorAll("#inviteesTableBody .inv-phone")].find((i) => i.dataset.id === id);
+      if (input) input.closest("td").querySelector(".inv-phone-status").textContent = text;
+    }
+
     function watchInvitees(sessionId) {
       if (unsubInvitees) unsubInvitees();
+      phoneNotes.clear();
+      document.getElementById("inviteesTableBody").innerHTML = `<tr><td colspan="7" class="loading-text">Loading...</td></tr>`;
       const ref = collection(db, SESSIONS_COLLECTION, sessionId, "invitees");
       unsubInvitees = onSnapshot(ref, (snap) => {
         const tbody = document.getElementById("inviteesTableBody");
+        // Any change re-renders the table: keep numbers typed but not yet saved.
+        const unsaved = new Map([...tbody.querySelectorAll(".inv-phone")]
+          .filter((i) => i.value !== i.defaultValue).map((i) => [i.dataset.id, i.value]));
         if (snap.empty) {
-          tbody.innerHTML = `<tr><td colspan="6" class="no-data">No invitees yet.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" class="no-data">No invitees yet.</td></tr>`;
           return;
         }
         tbody.innerHTML = "";
@@ -936,15 +977,40 @@ Email: ${ADMIN_EMAIL}`;
             <td>${escapeHtml(inv.name || "")}</td>
             <td>${escapeHtml(inv.gname || "")}</td>
             <td>${escapeHtml(inv.mail || "")}</td>
+            <td style="min-width:170px;">
+              <input type="tel" class="inv-phone" data-id="${escapeHtml(d.id)}" name="inv_phone_${escapeHtml(d.id)}" autocomplete="off" aria-label="Mobile number for ${escapeHtml(inv.name || inv.mail || "invitee")}" placeholder="+91 98765 43210" value="${escapeHtml(inv.phone || "")}" style="width:100%;box-sizing:border-box;padding:8px 10px;font-size:13px;">
+              <button type="button" class="btn-control inv-phone-save" style="margin-top:6px;">Save</button>
+              <span class="muted inv-phone-status" role="status" style="display:block;font-size:11px;margin-top:4px;"></span>
+            </td>
             <td>${INVITEE_PASSWORD}</td>
             <td><span class="pill ${pillClass}">${pillText}</span></td>
             <td>
               <button type="button" class="btn-control" ${inv.phone && inv.wa_consent ? "" : `disabled title="${inv.phone ? "No WhatsApp consent recorded - email only" : "No WhatsApp number on file for this invitee"}"`}>Send</button>
-              ${inv.phone && !inv.wa_consent ? `<button type="button" class="btn-control wa-consent-btn" style="margin-left:4px;">Mark Consent</button>` : ""}
+              ${inv.phone && !inv.wa_consent ? `<button type="button" class="btn-control wa-consent-btn" style="margin-top:8px;">Mark Consent</button>` : ""}
               <span class="muted" style="display:block;font-size:11px;margin-top:4px;">${inv.phone && !inv.wa_consent ? "No consent - email only" : ""}</span>
             </td>
           `;
-          const waBtn = tr.querySelector("button");
+          const phoneInput = tr.querySelector(".inv-phone");
+          tr.querySelector(".inv-phone-status").textContent = phoneNotes.get(d.id) || "";
+          const phoneSaveBtn = tr.querySelector(".inv-phone-save");
+          if (unsaved.has(d.id)) phoneInput.value = unsaved.get(d.id);
+          phoneSaveBtn.addEventListener("click", async () => {
+            phoneSaveBtn.disabled = true;
+            try {
+              const phone = phoneInput.value.trim() ? toWhatsAppNumber(phoneInput.value, activeSessionData && activeSessionData.requester_timezone) : "";
+              // The saved value becomes the default, so the re-render that the
+              // save triggers doesn't treat this row as still being edited.
+              phoneInput.value = phoneInput.defaultValue = phone;
+              setPhoneNote(d.id, "Saving...");
+              await updateDoc(d.ref, phone ? { phone } : { phone, ...waConsentFields(false) });
+              setPhoneNote(d.id, "Saved.");
+            } catch (err) {
+              setPhoneNote(d.id, errText(err));
+            } finally {
+              phoneSaveBtn.disabled = false;
+            }
+          });
+          const waBtn = tr.querySelector("td:last-child button");
           const waStatus = tr.querySelector("td:last-child .muted");
           const consentBtn = tr.querySelector(".wa-consent-btn");
           // Records consent for an invitee added without it (same fields as the
@@ -998,7 +1064,7 @@ Email: ${ADMIN_EMAIL}`;
         formatFullDateTime(samapti, s.requester_timezone),
         sessionLinkFor(activeSessionId)
       ];
-      await sendWhatsAppTemplate(invitee.phone, WHATSAPP_INVITE_TEMPLATE, params);
+      await sendWhatsAppTemplate(invitee.phone, WHATSAPP_INVITE_TEMPLATE, params, s.requester_timezone);
     }
 
     // Run automatically at approval time (see approveRequest()) so every
@@ -1031,7 +1097,7 @@ Email: ${ADMIN_EMAIL}`;
           link
         ];
         try {
-          await sendWhatsAppTemplate(inv.phone, WHATSAPP_INVITE_TEMPLATE, params);
+          await sendWhatsAppTemplate(inv.phone, WHATSAPP_INVITE_TEMPLATE, params, session.requester_timezone);
           sent++;
         } catch (err) {
           failed.push({ mail: inv.mail || d.id, error: errText(err) });
