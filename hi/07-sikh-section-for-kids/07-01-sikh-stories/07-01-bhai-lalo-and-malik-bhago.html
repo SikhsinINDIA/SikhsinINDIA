@@ -238,6 +238,8 @@
     /* GLOBAL RESPONSIUVE MEDIA BREAKPOINTS */
     /* STORY VIDEO (YouTube player, like and comment) */
     .story-video { margin-top: 36px; text-align: center; }
+    .story-video { scroll-margin-top: 16px; }
+    .story-video-jump { margin: 0 0 24px; text-align: center; }
     .story-video h2 { text-align: left; }
     .story-video-frame {
       width: 100%; max-width: 340px; aspect-ratio: 9 / 16; margin: 18px auto 0;
@@ -474,6 +476,8 @@
 
     <div class="wrapper">
 
+      <p class="story-video-jump"><a class="story-video-btn" href="#video">🎬 वीडियो देखें</a></p>
+
       <!-- MAIN PRESENTATION IMAGE -->
       <div class="story-media-box">
         <img loading="lazy" src="/pictures/07-sikh-stories/07-01-bhai-lalo-and-malik-bhago.jpg" class="story-hero-img" alt="Sakhi Illustration Image">
@@ -511,7 +515,7 @@
       </div>
 
       <!-- story-video:start -->
-      <section class="story-video" aria-labelledby="storyVideoTitle">
+      <section id="video" class="story-video" aria-labelledby="storyVideoTitle">
         <h2 id="storyVideoTitle">🎬 कहानी का वीडियो देखें</h2>
         <div class="story-video-frame">
           <iframe src="https://www.youtube-nocookie.com/embed/YeDDdwEENB0?rel=0&amp;hl=hi&amp;playsinline=1&amp;modestbranding=1" title="भाई लालो और मलिक भागो - वीडियो" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
