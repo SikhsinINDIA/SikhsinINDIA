@@ -184,6 +184,30 @@
             <p id="resendWhatsAppStatus" class="muted" style="margin-top:8px;min-height:18px;"></p>
           </div>
 
+          <h2>Change Date / Time</h2>
+          <div class="card">
+            <p id="rsCurrent" style="margin-bottom:12px;line-height:1.7;"></p>
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="rsWhich">The new time is for the</label>
+                <select id="rsWhich">
+                  <option value="samapti">Samapti (completion)</option>
+                  <option value="start">Aarambh / Start</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="rsWhen">New date and time (IST) *</label>
+                <input id="rsWhen" name="akp_new_time" type="datetime-local" autocomplete="off">
+              </div>
+            </div>
+            <p id="rsPreview" class="muted" role="status" style="margin:4px 0 12px;min-height:18px;line-height:1.7;"></p>
+            <button class="btn-action" id="rsSaveBtn" type="button">1. Save New Time</button>
+            <p id="rsSaveStatus" class="muted" role="status" style="margin:8px 0 14px;min-height:18px;"></p>
+            <button class="btn-action" id="rsNotifyBtn" type="button">2. Tell Sponsor &amp; Invitees</button>
+            <p class="muted" style="margin-top:8px;font-size:12px;">Emails the sponsor and every invitee. WhatsApp goes to the sponsor and to invitees whose WhatsApp consent is marked. Nothing is sent until you press this button and confirm.</p>
+            <p id="rsNotifyStatus" class="muted" role="status" style="margin-top:8px;min-height:18px;line-height:1.7;"></p>
+          </div>
+
           <h2>Honoree Photo</h2>
           <div class="card">
             <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
@@ -769,11 +793,192 @@ Email: ${ADMIN_EMAIL}`;
       document.getElementById("sponsorMobile").value = data.mobie || "";
       document.getElementById("sponsorMobileStatus").textContent = "";
 
+      initReschedule(data);
       initPhotoAdjust(data);
       watchInvitees(sessionId);
       watchSessionAttendance(sessionId);
       document.getElementById("managePanel").scrollIntoView({ behavior: "smooth" });
     }
+
+    /* ---------------- CHANGE DATE / TIME ----------------
+       Two separate steps so a wrong time is never mailed out: Save writes the
+       new start_at (and keeps the old one in previous_start_at), then Tell
+       Sponsor & Invitees emails/WhatsApps the saved time. The 1-hour
+       reminders read start_at live, so they follow the new time by themselves. */
+    const sessionDurationMs = (s) => (s.duration_hours || DEFAULT_DURATION_HOURS) * 3600 * 1000;
+    const tsDate = (ts) => (ts && ts.toDate ? ts.toDate() : null);
+
+    // The box is always read as IST, whatever clock the admin's device is on.
+    function rescheduledStart(session) {
+      const raw = document.getElementById("rsWhen").value;
+      if (!raw) return null;
+      const picked = new Date(`${raw.length === 16 ? raw + ":00" : raw}+05:30`);
+      if (isNaN(picked.getTime())) return null;
+      return document.getElementById("rsWhich").value === "start"
+        ? picked : new Date(picked.getTime() - sessionDurationMs(session));
+    }
+
+    function describeTimes(start, session) {
+      const end = new Date(start.getTime() + sessionDurationMs(session));
+      return `Aarambh / Start: ${formatFullDateTime(start, session.requester_timezone)}. Samapti: ${formatFullDateTime(end, session.requester_timezone)}.`;
+    }
+
+    function showCurrentTimes(session) {
+      const start = tsDate(session.start_at);
+      const old = tsDate(session.previous_start_at);
+      document.getElementById("rsCurrent").textContent =
+        (start ? "Current time - " + describeTimes(start, session) : "No start time is saved yet.") +
+        (old ? ` (Changed from: ${formatFullDateTime(old, session.requester_timezone)}.)` : "");
+      document.getElementById("rsNotifyBtn").disabled = !(start && old);
+    }
+
+    function initReschedule(session) {
+      document.getElementById("rsWhen").value = "";
+      ["rsPreview", "rsSaveStatus", "rsNotifyStatus"].forEach((id) => { document.getElementById(id).textContent = ""; });
+      document.getElementById("rsSaveBtn").disabled = session.status !== "scheduled";
+      showCurrentTimes(session);
+      if (session.status !== "scheduled") document.getElementById("rsSaveStatus").textContent = "Only a scheduled program can be moved.";
+    }
+
+    ["rsWhen", "rsWhich"].forEach((id) => document.getElementById(id).addEventListener("input", () => {
+      const start = activeSessionData && rescheduledStart(activeSessionData);
+      document.getElementById("rsPreview").textContent = start ? "New time - " + describeTimes(start, activeSessionData) : "";
+    }));
+
+    document.getElementById("rsSaveBtn").addEventListener("click", async () => {
+      const status = document.getElementById("rsSaveStatus");
+      const btn = document.getElementById("rsSaveBtn");
+      if (!activeSessionId || !activeSessionData) { status.textContent = "No program selected."; return; }
+      const sessionId = activeSessionId, session = activeSessionData;
+      const start = rescheduledStart(session);
+      if (!start) { status.textContent = "Choose the new date and time."; return; }
+      const current = tsDate(session.start_at);
+      if (current && current.getTime() <= Date.now()) { status.textContent = "This Akhand Path has already started, so its time cannot be changed here."; return; }
+      if (start.getTime() <= Date.now()) { status.textContent = "With this time the Akhand Path would have to start in the past. " + describeTimes(start, session); return; }
+      if (current && current.getTime() === start.getTime()) { status.textContent = "That is already the saved time."; return; }
+      if (!confirm(`Change the time of "${session.name || ""}"?\n\nNew time:\n${describeTimes(start, session)}\n\nNo messages are sent yet.`)) return;
+      btn.disabled = true;
+      status.textContent = "Saving...";
+      try {
+        const update = { start_at: Timestamp.fromDate(start) };
+        if (session.start_at) update.previous_start_at = session.start_at;
+        await updateDoc(doc(db, SESSIONS_COLLECTION, sessionId), update);
+        Object.assign(session, update);
+        if (activeSessionId === sessionId) {
+          showCurrentTimes(session);
+          document.getElementById("rsWhen").value = "";
+          document.getElementById("rsPreview").textContent = "";
+          document.getElementById("rsNotifyStatus").textContent = "";
+          status.textContent = "Saved. No one has been told yet - press button 2 to send the messages.";
+        }
+        loadSessions();
+      } catch (err) {
+        status.textContent = "Could not save: " + errText(err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function timeChangeEmailText(greeting, sessionId, session, isSponsor) {
+      const start = tsDate(session.start_at), old = tsDate(session.previous_start_at);
+      const samapti = new Date(start.getTime() + sessionDurationMs(session));
+      const tz = session.requester_timezone;
+      return `Dear ${greeting},
+
+Sat Sri Akaal!
+Waheguru ji ka Khalsa, Waheguru ji ki Fateh!
+
+${isSponsor
+    ? "As you requested, the date and time of your Akhand Path Sahib Ji have been changed."
+    : "Please note that the date and time of the Akhand Path Sahib Ji you are invited to have been changed, at the sponsor's request."}
+
+Path in the name of: ${session.name || ""}${session.purpose ? " on occasion of " + session.purpose : ""}, sponsored by: ${session.sponsor || ""}
+
+NEW Aarambh / Start Date and Time: ${formatFullDateTime(start, tz)}
+
+NEW Samapti / Planned Completion Date and Time: ${formatFullDateTime(samapti, tz)}
+
+Earlier start time (no longer valid): ${formatFullDateTime(old, tz)}
+
+Session Link (unchanged): ${sessionLinkFor(sessionId)}
+
+Your login details stay the same. ${isSponsor ? "All your invitees are being told about the new time as well." : "We look forward to your participation at the new time."}
+
+Best regards,
+Team – SikhsinIndia.com
+Email: ${ADMIN_EMAIL}`;
+    }
+
+    // One entry per person: a sponsor who is also on the invitee list gets the
+    // sponsor's message only, and nobody's WhatsApp number is messaged twice.
+    async function timeChangeRecipients(sessionId, session) {
+      const people = [];
+      const sponsorMail = (session.email || "").trim().toLowerCase();
+      if (sponsorMail || session.mobie) people.push({ greeting: session.sponsor || "Ji", mail: sponsorMail, phone: session.mobie || "", isSponsor: true });
+      const snap = await getDocs(collection(db, SESSIONS_COLLECTION, sessionId, "invitees"));
+      snap.docs.forEach((d) => {
+        const inv = d.data();
+        const mail = (inv.mail || "").trim().toLowerCase();
+        if (sponsorMail && mail === sponsorMail) return;
+        people.push({ greeting: inv.gname || inv.name || "Ji", mail, phone: inv.phone && inv.wa_consent ? inv.phone : "", isSponsor: false });
+      });
+      const seen = new Set();
+      people.forEach((p) => {
+        const digits = p.phone.replace(/\D/g, "");
+        if (digits && seen.has(digits)) p.phone = "";
+        if (digits) seen.add(digits);
+      });
+      return people;
+    }
+
+    document.getElementById("rsNotifyBtn").addEventListener("click", async () => {
+      const status = document.getElementById("rsNotifyStatus");
+      const btn = document.getElementById("rsNotifyBtn");
+      if (!activeSessionId || !activeSessionData) { status.textContent = "No program selected."; return; }
+      const sessionId = activeSessionId, session = activeSessionData;
+      const start = tsDate(session.start_at), old = tsDate(session.previous_start_at);
+      if (!start || !old) { status.textContent = "Save a new time first."; return; }
+      btn.disabled = true;
+      status.textContent = "Checking who to tell...";
+      try {
+        const people = await timeChangeRecipients(sessionId, session);
+        const mails = people.filter((p) => p.mail), phones = people.filter((p) => p.phone);
+        if (!confirm(`Send the new time now?\n\n${describeTimes(start, session)}\n\nEmail (${mails.length}): ${mails.map((p) => p.mail).join(", ")}\n\nWhatsApp (${phones.length}): ${phones.map((p) => `${p.greeting} ${p.phone}`).join(", ") || "none"}`)) {
+          status.textContent = "Nothing was sent.";
+          return;
+        }
+        const tz = session.requester_timezone;
+        const samapti = new Date(start.getTime() + sessionDurationMs(session));
+        const failed = [];
+        let mailed = 0, messaged = 0;
+        for (const p of people) {
+          status.textContent = `Sending to ${p.greeting}...`;
+          if (p.mail) {
+            try {
+              await sendPlainEmail(p.mail, `New date and time — Akhand Path for ${session.name || ""}`, timeChangeEmailText(p.greeting, sessionId, session, p.isSponsor));
+              mailed++;
+            } catch (err) { failed.push(`email ${p.mail} (${errText(err)})`); }
+          }
+          if (p.phone) {
+            try {
+              // The already approved booking-details template, with the change spelled out in its Start line.
+              await sendWhatsAppTemplate(p.phone, WHATSAPP_INVITE_TEMPLATE, [
+                p.greeting, session.name || "", session.purpose || "",
+                `${formatFullDateTime(start, tz)} - NEW TIME, changed from ${formatFullDateTime(old)}`,
+                formatFullDateTime(samapti, tz), sessionLinkFor(sessionId)
+              ]);
+              messaged++;
+            } catch (err) { failed.push(`WhatsApp ${p.greeting} (${errText(err)})`); }
+          }
+        }
+        status.textContent = `Sent ${mailed} of ${mails.length} emails and ${messaged} of ${phones.length} WhatsApp messages.` +
+          (failed.length ? " Failed: " + failed.join("; ") : "");
+      } catch (err) {
+        status.textContent = "Could not send: " + errText(err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     /* ---------------- HONOREE PHOTO POSITION ---------------- */
     const DEFAULT_PHOTO = "../../pictures/00-index/sikhsinindia.png";
