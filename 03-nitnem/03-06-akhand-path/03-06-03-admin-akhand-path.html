@@ -44,7 +44,6 @@
     #inviteesTableBody button:disabled { opacity: 0.45; cursor: not-allowed; }
   </style>
 
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <!-- seo:icons -->
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -129,17 +128,15 @@
           <p id="createStatus" class="muted" style="margin-top:10px;min-height:18px;"></p>
         </div>
 
-        <h2>Reset a Login Password</h2>
+        <h2>Send a "Set Password" Link</h2>
         <div class="card">
-          <p class="muted" style="margin-bottom:10px;">Force-resets any Akhand Path sponsor/invitee login to the standard
-            shared password (123456) — use this when someone's email already had an account from elsewhere on the site
-            before it was ever used for Akhand Path (login then fails with "invalid-credential" even though we told them
-            the password is 123456).</p>
+          <p class="muted" style="margin-bottom:10px;">For a sponsor or invitee who cannot log in. They get an email with a
+            private link to choose their own password. Ask them to check the spam folder too.</p>
           <div class="form-row">
             <label>Email</label>
             <input id="resetPwEmail" name="akp_reset_pw_email" type="email" autocomplete="off" placeholder="person@example.com">
           </div>
-          <button class="btn-action" id="resetPwBtn" type="button">Reset Password to 123456</button>
+          <button class="btn-action" id="resetPwBtn" type="button">Email a Set-Password Link</button>
           <p id="resetPwStatus" class="muted" style="margin-top:10px;min-height:18px;"></p>
         </div>
 
@@ -271,10 +268,10 @@
           <div class="table-container">
             <table>
               <thead>
-                <tr><th>Name</th><th>Greeting Name</th><th>Login ID (Email)</th><th>Mobile</th><th>Password</th><th>Invite Status</th><th>WhatsApp</th></tr>
+                <tr><th>Name</th><th>Greeting Name</th><th>Login ID (Email)</th><th>Mobile</th><th>Invite Status</th><th>WhatsApp</th></tr>
               </thead>
               <tbody id="inviteesTableBody">
-                <tr><td colspan="7" class="loading-text">No invitees yet.</td></tr>
+                <tr><td colspan="6" class="loading-text">No invitees yet.</td></tr>
               </tbody>
             </table>
           </div>
@@ -317,8 +314,7 @@
       createUserWithEmailAndPassword,
       doc, setDoc, getDoc, updateDoc, collection, query, where, orderBy, limit, getDocs, onSnapshot,
       serverTimestamp, Timestamp,
-      ADMIN_EMAIL, INVITEE_PASSWORD, PURPOSE_SUGGESTIONS,
-      EMAILJS_PUBLIC_KEY, EMAILJS_PRIVATE_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID,
+      ADMIN_EMAIL, randomPassword, loginInstructions, sendInviteeInviteEmail, PURPOSE_SUGGESTIONS,
       SEND_EMAIL_ENDPOINT, workerFetch,
       emailKey, parseInviteeList, markEndedIfComplete, siteFilePath, textToEmailHtml, driveImageUrl,
       provisionInvitees, sendWhatsAppTemplate, WHATSAPP_INVITE_TEMPLATE, WHATSAPP_APPROVAL_TEMPLATE,
@@ -326,12 +322,12 @@
       WA_CONSENT_LABEL, waConsentFields, assertWhatsAppConsent,
       SESSIONS_COLLECTION, nextAkhandPathId, DEFAULT_DURATION_HOURS
     } from "./firebase.js";
+    import { sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
     import { toWhatsAppNumber } from "./phone.js";
     import { currentRoster } from "./roster.js";
     import { computePosition, formatDurationHM } from "./sync.js";
     import { watchAttendance, renderAttendanceTable, mergeAttendanceRoster, exportAttendanceCsv } from "./attendance.js";
 
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY, privateKey: EMAILJS_PRIVATE_KEY });
 
     function errText(err) {
       if (!err) return "Unknown error";
@@ -570,10 +566,10 @@
     async function ensureSponsorAccount(email) {
       if (!email) return;
       try {
-        await createUserWithEmailAndPassword(provisioningAuth, email, INVITEE_PASSWORD);
+        await createUserWithEmailAndPassword(provisioningAuth, email, randomPassword());
       } catch (err) {
         if (err.code !== "auth/email-already-in-use") throw err;
-        // Already has a login (e.g. from being invited elsewhere) — fine, same shared password.
+        // Already has a login (e.g. from being invited elsewhere) — fine, they keep their password.
       }
     }
 
@@ -602,8 +598,8 @@ ${buildInviteeLines(session)}
 
 Session Link: ${sessionLinkFor(sessionId)}
 
-Your login ID: ${session.email || ""} and password is "${INVITEE_PASSWORD}"
-Use these to log in at ${siteFilePath("index.html")} to track attendance and manage your program.
+${loginInstructions(session.email || "", sessionId)}
+Logging in also lets you track attendance and manage your program.
 
 Akhand Paath is a deeply meaningful practice in Sikhism, far surpassing a mere religious ritual; it represents a profound spiritual journey, demonstrating their spiritual dedication.
 
@@ -1129,25 +1125,21 @@ Email: ${ADMIN_EMAIL}`;
       }
     });
 
-    /* ---------------- FORCE PASSWORD RESET ----------------
-       Routed through the same email-sending Cloudflare Worker (see
-       cloudflare-worker/src/index.js), just with a different `action` in
-       the request body — the Worker calls Google's Identity Toolkit Admin
-       API with a service-account credential, which is the only way to
-       overwrite a password without already knowing it. */
+    /* ---------------- SET-PASSWORD LINK ----------------
+       Firebase emails the person a one-time link; nobody else, admin
+       included, ever sees the password. */
     document.getElementById("resetPwBtn").addEventListener("click", async () => {
       const email = document.getElementById("resetPwEmail").value.trim().toLowerCase();
       const status = document.getElementById("resetPwStatus");
-      if (!email) { status.textContent = "Enter an email address."; return; }
-      status.textContent = "Resetting...";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = "Enter a valid email address."; return; }
+      if (!confirm(`Email a link to set a password to ${email}?`)) return;
+      status.textContent = "Sending...";
       try {
-        const res = await workerFetch({ action: "reset_password", email, newPassword: INVITEE_PASSWORD });
-        const result = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
-        status.textContent = `Password for ${email} reset to ${INVITEE_PASSWORD}.`;
+        await sendPasswordResetEmail(auth, email);
+        status.textContent = `If ${email} has an account, the link is on its way. The person must be a sponsor or invitee of a program first.`;
         document.getElementById("resetPwEmail").value = "";
       } catch (err) {
-        status.textContent = "Could not reset password: " + (err.message || err);
+        status.textContent = "Could not send the link: " + errText(err);
       }
     });
 
@@ -1165,7 +1157,7 @@ Email: ${ADMIN_EMAIL}`;
       if (unsubInvitees) unsubInvitees();
       phoneNotes.clear();
       activeInvitees = [];
-      document.getElementById("inviteesTableBody").innerHTML = `<tr><td colspan="7" class="loading-text">Loading...</td></tr>`;
+      document.getElementById("inviteesTableBody").innerHTML = `<tr><td colspan="6" class="loading-text">Loading...</td></tr>`;
       const ref = collection(db, SESSIONS_COLLECTION, sessionId, "invitees");
       unsubInvitees = onSnapshot(ref, (snap) => {
         activeInvitees = [];
@@ -1176,7 +1168,7 @@ Email: ${ADMIN_EMAIL}`;
         const unsaved = new Map([...tbody.querySelectorAll(".inv-phone")]
           .filter((i) => i.value !== i.defaultValue).map((i) => [i.dataset.id, i.value]));
         if (snap.empty) {
-          tbody.innerHTML = `<tr><td colspan="7" class="no-data">No invitees yet.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" class="no-data">No invitees yet.</td></tr>`;
           return;
         }
         tbody.innerHTML = "";
@@ -1194,7 +1186,6 @@ Email: ${ADMIN_EMAIL}`;
               <button type="button" class="btn-control inv-phone-save" style="margin-top:6px;">Save</button>
               <span class="muted inv-phone-status" role="status" style="display:block;font-size:11px;margin-top:4px;"></span>
             </td>
-            <td>${INVITEE_PASSWORD}</td>
             <td><span class="pill ${pillClass}">${pillText}</span></td>
             <td>
               <button type="button" class="btn-control" ${inv.phone && inv.wa_consent ? "" : `disabled title="${inv.phone ? "No WhatsApp consent recorded - email only" : "No WhatsApp number on file for this invitee"}"`}>Send</button>
@@ -1348,10 +1339,10 @@ Email: ${ADMIN_EMAIL}`;
       try {
         // Uses the SECONDARY Firebase app instance so this doesn't sign the admin out.
         try {
-          await createUserWithEmailAndPassword(provisioningAuth, mail, INVITEE_PASSWORD);
+          await createUserWithEmailAndPassword(provisioningAuth, mail, randomPassword());
         } catch (authErr) {
           if (authErr.code !== "auth/email-already-in-use") throw authErr;
-          // Already has an Akhand Path login from a previous program — fine, same shared password.
+          // Already has a login from a previous program — fine, they keep their password.
         }
 
         await setDoc(inviteeRef, {
@@ -1362,7 +1353,7 @@ Email: ${ADMIN_EMAIL}`;
         });
 
         status.textContent = "Account ready. Sending invite email...";
-        await sendInviteEmail({ name, gname, mail });
+        await sendInviteeInviteEmail(activeSessionId, activeSessionData, { gname, mail });
         await updateDoc(inviteeRef, { email_sent: true });
         status.textContent = `Invitee "${name}" added and emailed.` + (phone && !waConsent ? " WhatsApp is off for them (no consent recorded)." : "");
         document.getElementById("inviteeWaConsent").checked = false;
@@ -1377,30 +1368,6 @@ Email: ${ADMIN_EMAIL}`;
         } catch (_) { /* best effort */ }
       }
     };
-
-    async function sendInviteEmail({ name, gname, mail }) {
-      const s = activeSessionData;
-      const start = s.start_at && s.start_at.toDate ? s.start_at.toDate() : new Date();
-      const end = new Date(start.getTime() + (s.duration_hours || DEFAULT_DURATION_HOURS) * 3600 * 1000);
-      const loginLink = siteFilePath("login.html", `?session=${activeSessionId}`);
-
-      const payload = {
-        email: mail,
-        name: s.name,
-        name1: s.sponsor,
-        purpose: s.purpose,
-        objective: s.purpose,
-        date1: start.toLocaleDateString(),
-        time1: start.toLocaleTimeString(),
-        date2: end.toLocaleDateString(),
-        time2: end.toLocaleTimeString(),
-        login_id: mail,
-        login_link: loginLink,
-        gname: gname
-      };
-
-      return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload);
-    }
 
     /* ---------------- ATTENDANCE ---------------- */
     function watchSessionAttendance(sessionId) {

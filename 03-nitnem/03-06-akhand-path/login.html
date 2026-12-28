@@ -65,17 +65,18 @@
 
     <div class="wrapper">
       <h2>Login to Track Your Attendance</h2>
-      <p class="muted" style="margin-bottom:8px;">Use the Login ID and password from your Akhand Path invitation email.</p>
+      <p class="muted" style="margin-bottom:8px;">Log in with the email address your Akhand Path invitation was sent to. First time here? Type your email and press &ldquo;Set my password&rdquo;. You do not need to log in just to watch.</p>
 
       <div class="form-row">
-        <input id="email" type="email" placeholder="Your Login ID (email address)">
+        <input id="email" type="email" placeholder="Your email address" aria-label="Your email address" autocomplete="username">
       </div>
       <div class="form-row">
-        <input id="password" type="password" placeholder="Password">
+        <input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
       </div>
 
       <button onclick="login()" class="btn-action">Login</button>
-      <p id="status" class="muted" style="text-align:center;min-height:18px;"></p>
+      <button type="button" onclick="setMyPassword()" class="btn-back" style="display:block;margin:14px auto 0;">Set my password / Forgot password</button>
+      <p id="status" class="muted" role="status" style="text-align:center;min-height:18px;margin-top:12px;"></p>
 
       <div class="nav-link-wrap">
         <a class="nav-link" id="watchGuestLink" href="index.html">Continue watching as a guest</a>
@@ -102,6 +103,7 @@
 
   <script type="module">
     import { auth, signInWithEmailAndPassword } from "./firebase.js";
+    import { sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
 
     const params = new URLSearchParams(window.location.search);
     const sessionId = params.get("session");
@@ -120,7 +122,7 @@
       const status = document.getElementById("status");
 
       if (!email || !password) {
-        status.textContent = "Please enter both your Login ID and password.";
+        status.textContent = "Please enter both your email address and password.";
         return;
       }
 
@@ -129,7 +131,28 @@
         await signInWithEmailAndPassword(auth, email, password);
         window.location.href = redirectTarget;
       } catch (err) {
-        status.textContent = "Login failed: " + err.message;
+        status.textContent = err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found"
+          ? "That email and password don't match. Press \"Set my password\" to choose a new one."
+          : "Login failed: " + err.message;
+      }
+    };
+
+    // Firebase emails a one-time link. It doesn't say whether the address has
+    // an account, hence the "if".
+    window.setMyPassword = async () => {
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const status = document.getElementById("status");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = "Type your email address above first, then press this button.";
+        document.getElementById("email").focus();
+        return;
+      }
+      status.textContent = "Sending...";
+      try {
+        await sendPasswordResetEmail(auth, email);
+        status.textContent = `If ${email} is on an Akhand Path invitation, a link is on its way. Check your inbox and spam folder, choose a password, then come back here to log in.`;
+      } catch (err) {
+        status.textContent = "Could not send the link: " + (err.message || err);
       }
     };
   </script>

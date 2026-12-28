@@ -77,7 +77,11 @@ export {
 };
 
 export const ADMIN_EMAIL = "sikhsinindia@gmail.com";
-export const INVITEE_PASSWORD = "123456";
+/* Every new sponsor/invitee account starts with its own random password that
+   is never shown or stored; the owner sets a real one from login.html. */
+export function randomPassword() {
+  return [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 /* Emails that get admin-level treatment when signed in via the normal
    Firebase login (e.g. index.html's session picker, restricted to admin —
@@ -518,11 +522,69 @@ export function siteFilePath(filename, suffix) {
   return `${window.location.origin}${dir}${filename}${suffix || ""}`;
 }
 
-function formatFullDateTimeForEmail(d) {
-  return d.toLocaleString(undefined, {
-    weekday: "short", year: "numeric", month: "short", day: "numeric",
-    hour: "2-digit", minute: "2-digit"
+// Always IST and labelled (plus the sponsor's own zone when it differs), so the
+// time never depends on where the admin's device happens to be.
+function formatFullDateTimeForEmail(d, otherTimeZone) {
+  const opts = { weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" };
+  const ist = d.toLocaleString("en-IN", { ...opts, timeZone: "Asia/Kolkata" }) + " IST";
+  if (!otherTimeZone || otherTimeZone === "Asia/Kolkata" || otherTimeZone === "Asia/Calcutta") return ist;
+  try {
+    return `${ist} (${d.toLocaleString("en-US", { ...opts, timeZone: otherTimeZone, timeZoneName: "short" })})`;
+  } catch (_) {
+    return ist;
+  }
+}
+
+/* How to log in, for the invite and approval emails. No password is ever
+   emailed: accounts are created with a random one nobody knows, and each
+   person sets their own through the "Set my password" button on login.html. */
+export function loginInstructions(mail, sessionId) {
+  return `To have your attendance recorded, log in with ${mail} here: ${siteFilePath("login.html", sessionId ? `?session=${sessionId}` : "")}
+First time, or forgot your password? Type your email there and press "Set my password", and we will email you a link to choose one.`;
+}
+
+/* The one invite email, used at approval, on resend and by Add Invitee. */
+export async function sendInviteeInviteEmail(sessionId, session, { gname, mail }) {
+  const start = session.start_at && session.start_at.toDate ? session.start_at.toDate() : new Date();
+  const durationHours = session.duration_hours || DEFAULT_DURATION_HOURS;
+  const samapti = new Date(start.getTime() + durationHours * 3600 * 1000);
+
+  const text = `Dear ${gname},
+
+Sat Sri Akaal!
+Waheguru ji ka Khalsa, Waheguru ji ki Fateh!
+
+You have been invited for Akhand Path. Please find below the details:
+
+Path in the name of: ${session.name || ""} on occasion of ${session.purpose || ""}, sponsored by: ${session.sponsor || ""}
+
+Aaramb / Start Date and Time: ${formatFullDateTimeForEmail(start, session.requester_timezone)}
+
+Samapti / Planned Completion Date and Time: ${formatFullDateTimeForEmail(samapti, session.requester_timezone)}
+
+Watch here (no login needed): ${siteFilePath("index.html", `?session=${sessionId}`)}
+
+${loginInstructions(mail, sessionId)}
+
+Akhand Paath is a deeply meaningful practice in Sikhism, far surpassing a mere religious ritual; it represents a profound spiritual journey, demonstrating their spiritual dedication.
+
+Looking forward for your active participation in the Akhand Path.
+
+Best regards,
+${session.sponsor || ""}
+Team – SikhsinIndia.com
+Email: ${ADMIN_EMAIL}`;
+
+  const res = await workerFetch({
+    to: mail,
+    subject: `You're invited — Akhand Path for ${session.name || ""}`,
+    text,
+    html: textToEmailHtml(text)
   });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Email send failed (HTTP ${res.status}) ${detail}`);
+  }
 }
 
 /* Creates (or ensures) an invitee's Firebase Auth login, writes/updates their
@@ -547,7 +609,7 @@ export async function provisionInvitees(sessionId, session, invitees) {
     const inviteeRef = doc(db, SESSIONS_COLLECTION, sessionId, "invitees", emailKey(mail));
     try {
       try {
-        await createUserWithEmailAndPassword(provisioningAuth, mail, INVITEE_PASSWORD);
+        await createUserWithEmailAndPassword(provisioningAuth, mail, randomPassword());
       } catch (authErr) {
         if (authErr.code !== "auth/email-already-in-use") throw authErr;
       }
@@ -558,46 +620,7 @@ export async function provisionInvitees(sessionId, session, invitees) {
         invited_at: serverTimestamp(), email_sent: false
       }, { merge: true });
 
-      const start = session.start_at && session.start_at.toDate ? session.start_at.toDate() : new Date();
-      const durationHours = session.duration_hours || DEFAULT_DURATION_HOURS;
-      const samapti = new Date(start.getTime() + durationHours * 3600 * 1000);
-
-      const text = `Dear ${gname},
-
-Sat Sri Akaal!
-Waheguru ji ka Khalsa, Waheguru ji ki Fateh!
-
-You have been invited for Akhand Path. Please find below the details:
-
-Path in the name of: ${session.name || ""} on occasion of ${session.purpose || ""}, sponsored by: ${session.sponsor || ""}
-
-Aaramb / Start Date and Time: ${formatFullDateTimeForEmail(start)}
-
-Samapti / Planned Completion Date and Time: ${formatFullDateTimeForEmail(samapti)}
-
-Session Link: ${siteFilePath("index.html", `?session=${sessionId}`)}
-
-Your login ID: ${mail} and password is "${INVITEE_PASSWORD}"
-
-Akhand Paath is a deeply meaningful practice in Sikhism, far surpassing a mere religious ritual; it represents a profound spiritual journey, demonstrating their spiritual dedication.
-
-Looking forward for your active participation in the Akhand Path.
-
-Best regards,
-${session.sponsor || ""}
-Team – SikhsinIndia.com
-Email: ${ADMIN_EMAIL}`;
-
-      const res = await workerFetch({
-        to: mail,
-        subject: `You're invited — Akhand Path for ${session.name || ""}`,
-        text,
-        html: textToEmailHtml(text)
-      });
-      if (!res.ok) {
-        const detail = await res.text().catch(() => "");
-        throw new Error(`Email send failed (HTTP ${res.status}) ${detail}`);
-      }
+      await sendInviteeInviteEmail(sessionId, session, { gname, mail });
 
       await updateDoc(inviteeRef, { email_sent: true });
       results.push({ mail, ok: true });
