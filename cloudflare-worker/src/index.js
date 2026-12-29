@@ -1084,14 +1084,20 @@ async function sendRequestAck(env, { requestId }) {
    proved unreliable (in Dec 2026 it ran only 3 times in 38 hours and missed
    program #17's start reminder), so the reminders moved here.
 
-   For every "scheduled" program it sends a reminder about 1 hour before the
+   For every "scheduled" program it sends a reminder about 24 hours before the
+   start (kind "day"), and again about 1 hour before the
    start, the Madh (Ang 705) and the Samapti to the admin, the sponsor and
    every invitee, by email and WhatsApp, exactly like the old script.
    Firestore is read with the public web key (the akhand_path docs and their
    invitees are publicly readable). "Sent" marks live in the WA_STATUS KV as
    rem:<id>:<kind>; a session already marked start_reminder_sent /
    madh_reminder_sent / end_reminder_sent in Firestore by the old script is
-   never sent again either. */
+   never sent again either. The "day" mark also carries the start time
+   (rem:<id>:day:<start ms>), so a program moved to a new date gets a fresh
+   24-hour reminder. A program approved less than 23.5 hours before its start
+   gets no "day" reminder; its approval message has just gone out.
+   WhatsApp for "day" uses akhand_path_reminder_day; until Meta approves that
+   template the booking-details template (akhand_path_invite_v7) goes instead. */
 const REM_ADMIN_EMAIL = "sikhsinindia@gmail.com";
 const REM_ADMIN_WHATSAPP = "+971521821108";
 const REM_DEFAULT_DURATION_HOURS = 54.47;
@@ -1099,6 +1105,7 @@ const REM_DEFAULT_DURATION_HOURS = 54.47;
 const REM_MADH_OFFSET_MS = ((150840 + 81) / 1.5) * 1000;
 const REM_MADH_VIDEO_LINK = "https://youtu.be/rhFmz9Iw2N4?t=81";
 const REM_KINDS = {
+  day: { label: "Start", happens: "begins", template: "akhand_path_reminder_day" },
   start: { flag: "start_reminder_sent", label: "Start", happens: "begins", subject: "begins in about 1 hour", template: "akhand_path_reminder_start" },
   madh: { flag: "madh_reminder_sent", label: "Madh (Ang 705)", happens: "reaches the Madh (Ang 705)", subject: "reaches the Madh (Ang 705) in about 1 hour", template: "akhand_path_reminder_madh" },
   end: { flag: "end_reminder_sent", label: "Samapti", happens: "concludes (Samapti)", subject: "concludes in about 1 hour", template: "akhand_path_reminder_end" }
@@ -1107,6 +1114,15 @@ const REM_KINDS = {
 // every 5 minutes, so every reminder gets several chances).
 const REM_EARLIEST_MS = 65 * 60 * 1000;
 const REM_LATEST_MS = 40 * 60 * 1000;
+// The day-before reminder: between 23.5 hours and 24 hours 5 minutes away.
+const REM_DAY_EARLIEST_MS = (24 * 60 + 5) * 60 * 1000;
+const REM_DAY_LATEST_MS = (23 * 60 + 30) * 60 * 1000;
+// One-time exception asked for on 29 Dec 2026: program #18 (starts 30 Dec 2026,
+// 6:00 AM IST) gets its day-before reminder late, about 18 hours ahead. Tied to
+// that exact start time, so it does nothing afterwards and can be removed.
+const REM_DAY_LATE = { id: "18", start: Date.parse("2026-12-30T00:30:00Z"), latest: 12 * 3600 * 1000 };
+const REM_DAY_FALLBACK_TEMPLATE = "akhand_path_invite_v7";
+const remKey = (id, kind, startMs) => kind === "day" ? `rem:${id}:day:${startMs}` : `rem:${id}:${kind}`;
 const FS_BASE = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 
 function fsFields(fields) {
@@ -1144,19 +1160,28 @@ async function remSafe(label, fn, log) {
 }
 
 async function sendAkhandPathReminder(env, session, kind, eventTime, log) {
-  const k = REM_KINDS[kind];
+  const k = { ...REM_KINDS[kind] };
+  if (kind === "day") {
+    k.lead = `${Math.round((eventTime.getTime() - Date.now()) / 3600000)} hours`;
+    k.subject = `begins in about ${k.lead}`;
+  }
   const link = `https://sikhsinindia.com/03-nitnem/03-06-akhand-path/index.html?session=${session.id}`;
   const when = ackFormatTime(eventTime, session.requester_timezone);
+  // The day-before email also gives the Samapti time.
+  const samapti = kind === "day"
+    ? ackFormatTime(new Date(eventTime.getTime() + (Number(session.duration_hours) || REM_DEFAULT_DURATION_HOURS) * 3600 * 1000), session.requester_timezone)
+    : "";
   const subject = `Reminder: Akhand Path ${k.subject} — ${session.name || ""}`;
   const body = (greeting) => `Dear ${greeting},
 
 Sat Sri Akaal!
 Waheguru ji ka Khalsa, Waheguru ji ki Fateh!
 
-This is a reminder that the Akhand Path Sahib Ji dedicated to ${session.name || ""}${session.purpose ? " on occasion of " + session.purpose : ""}, sponsored by ${session.sponsor || ""}, ${k.happens} in about 1 hour:
+This is a reminder that the Akhand Path Sahib Ji dedicated to ${session.name || ""}${session.purpose ? " on occasion of " + session.purpose : ""}, sponsored by ${session.sponsor || ""}, ${k.happens} in about ${k.lead || "1 hour"}:
 
 ${k.label}: ${when}
-
+${samapti ? `Samapti: ${samapti}
+` : ""}
 Session Link: ${link}
 ${kind === "madh" ? `Watch Ang 705: ${REM_MADH_VIDEO_LINK}
 ` : ""}
@@ -1166,19 +1191,31 @@ Email: ${REM_ADMIN_EMAIL}`;
   const params = kind === "madh"
     ? [session.name || "", session.purpose || "", when, link, REM_MADH_VIDEO_LINK, "Sikhs In India"]
     : [session.name || "", session.purpose || "", when, link, "Sikhs In India"];
-  const wa = (to) => sendWhatsAppTemplate(env, { to, templateName: k.template, languageCode: "en", params });
+  const wa = async (to, greeting) => {
+    try {
+      return await sendWhatsAppTemplate(env, { to, templateName: k.template, languageCode: "en", params });
+    } catch (err) {
+      // 132001 = template missing or not approved yet, 132015 = paused,
+      // 132016 = disabled. Nothing was sent, so the fallback can't double up.
+      if (kind !== "day" || !/"code"\s*:\s*(132001|132015|132016)\b/.test(String(err.message || err))) throw err;
+      return sendWhatsAppTemplate(env, {
+        to, templateName: REM_DAY_FALLBACK_TEMPLATE, languageCode: "en",
+        params: [greeting, session.name || "-", session.purpose || "-", when, samapti, link]
+      });
+    }
+  };
   const mail = (to, greeting) => sendEmail(env, { to, subject, text: body(greeting) });
 
   log.push(`Sending ${kind} reminder for #${session.id} (${session.name || "untitled"})`);
   await remSafe("admin email", () => mail(REM_ADMIN_EMAIL, "Admin"), log);
-  await remSafe("admin WhatsApp", () => wa(REM_ADMIN_WHATSAPP), log);
+  await remSafe("admin WhatsApp", () => wa(REM_ADMIN_WHATSAPP, "Admin"), log);
   if (session.email) await remSafe("sponsor email", () => mail(session.email, session.sponsor || "Sponsor"), log);
-  if (session.mobie) await remSafe("sponsor WhatsApp", () => wa(session.mobie), log);
+  if (session.mobie) await remSafe("sponsor WhatsApp", () => wa(session.mobie, session.sponsor || "Sponsor"), log);
   let invitees = [];
   await remSafe("invitee list", async () => { invitees = await fsInvitees(session.id); }, log);
   for (const inv of invitees) {
     if (inv.mail) await remSafe(`invitee email (${inv.mail})`, () => mail(inv.mail, inv.gname || inv.name || "Sangat Ji"), log);
-    if (inv.phone && inv.wa_consent) await remSafe(`invitee WhatsApp (${inv.mail || inv.id})`, () => wa(inv.phone), log);
+    if (inv.phone && inv.wa_consent) await remSafe(`invitee WhatsApp (${inv.mail || inv.id})`, () => wa(inv.phone, inv.gname || inv.name || "Sangat Ji"), log);
   }
 }
 
@@ -1195,15 +1232,21 @@ async function runAkhandPathReminders(env) {
     const start = s.start_at instanceof Date ? s.start_at.getTime() : NaN;
     if (!isFinite(start)) continue;
     const end = start + (Number(s.duration_hours) || REM_DEFAULT_DURATION_HOURS) * 3600 * 1000;
-    const times = { start, madh: start + REM_MADH_OFFSET_MS, end };
-    for (const kind of ["start", "madh", "end"]) {
+    const times = { day: start, start, madh: start + REM_MADH_OFFSET_MS, end };
+    for (const kind of ["day", "start", "madh", "end"]) {
       if (kind === "madh" && times.madh >= times.end) continue;
       const lead = times[kind] - now;
-      if (lead > REM_EARLIEST_MS || lead <= REM_LATEST_MS) continue;
-      const key = `rem:${s.id}:${kind}`;
+      const [earliest, latest] = kind === "day" ? [REM_DAY_EARLIEST_MS, s.id === REM_DAY_LATE.id && start === REM_DAY_LATE.start ? REM_DAY_LATE.latest : REM_DAY_LATEST_MS] : [REM_EARLIEST_MS, REM_LATEST_MS];
+      if (lead > earliest || lead <= latest) continue;
+      const key = remKey(s.id, kind, start);
       if (s[REM_KINDS[kind].flag] || (await env.WA_STATUS.get(key))) continue;
       await env.WA_STATUS.put(key, new Date(now).toISOString(), { expirationTtl: 30 * 86400 });
+      const from = log.length;
       await sendAkhandPathReminder(env, s, kind, new Date(times[kind]), log);
+      // Counts only (no names or addresses), shown by "reminder_status".
+      const count = (re) => log.slice(from).filter((l) => re.test(l)).length;
+      const tally = `email ${count(/^OK (admin|sponsor|invitee) email/)} ok, ${count(/^FAILED (admin|sponsor|invitee) email/)} failed; WhatsApp ${count(/^OK (admin|sponsor|invitee) WhatsApp/)} ok, ${count(/^FAILED (admin|sponsor|invitee) WhatsApp/)} failed${count(/^FAILED invitee list/) ? "; invitee list failed" : ""}`;
+      try { await env.WA_STATUS.put(key, `${new Date(now).toISOString()} (${tally})`, { expirationTtl: 30 * 86400 }); } catch (_) { /* the plain mark above stands */ }
     }
   }
   return log;
@@ -1221,10 +1264,10 @@ async function akhandPathReminderStatus(env) {
     const start = s.start_at instanceof Date ? s.start_at.getTime() : NaN;
     if (!isFinite(start)) continue;
     const end = start + (Number(s.duration_hours) || REM_DEFAULT_DURATION_HOURS) * 3600 * 1000;
-    const times = { start, madh: start + REM_MADH_OFFSET_MS, end };
+    const times = { day: start, start, madh: start + REM_MADH_OFFSET_MS, end };
     const row = { id: s.id };
-    for (const kind of ["start", "madh", "end"]) {
-      const sentAt = env.WA_STATUS ? await env.WA_STATUS.get(`rem:${s.id}:${kind}`) : null;
+    for (const kind of ["day", "start", "madh", "end"]) {
+      const sentAt = env.WA_STATUS ? await env.WA_STATUS.get(remKey(s.id, kind, start)) : null;
       row[kind] = { at: new Date(times[kind]).toISOString(), reminder_sent: sentAt || (s[REM_KINDS[kind].flag] ? "yes (old GitHub job)" : null) };
     }
     out.push(row);

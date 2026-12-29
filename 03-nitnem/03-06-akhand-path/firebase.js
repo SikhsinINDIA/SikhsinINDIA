@@ -420,6 +420,19 @@ With blessings from {{5}} — Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!"
    Sikhs In India */
 export const WHATSAPP_REMINDER_START_TEMPLATE = "akhand_path_reminder_start";
 
+/* To be submitted in WhatsApp Manager (Utility, English) — sent by the
+   Cloudflare Worker (cloudflare-worker/src/index.js) ~24 hours before the
+   start. Until Meta approves it the Worker sends akhand_path_invite_v7
+   instead. Body (5 variables):
+   "Reminder: Akhand Path Sahib Ji begins in about 24 hours.
+Dedicated to: {{1}}
+Occasion: {{2}}
+Start: {{3}}
+Venue/Session link: {{4}}
+With blessings from {{5}} — Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!"
+   Sample values: as the 1-hour start reminder above. */
+export const WHATSAPP_REMINDER_DAY_TEMPLATE = "akhand_path_reminder_day";
+
 /* Submitted 11 Oct 2026 (Utility, English) — see akhand-path-reminders.yml
    (GitHub Actions) for where this is actually sent from. Body (5 variables):
    "Reminder: Akhand Path Sahib Ji concludes (Samapti) in about 1 hour.
@@ -452,6 +465,7 @@ export const WHATSAPP_TEMPLATE_LANGUAGES = {
   akhand_path_approved: "en",
   akhand_path_invite_v6: "en",
   akhand_path_rejected: "en",
+  akhand_path_reminder_day: "en",
   akhand_path_reminder_start: "en",
   akhand_path_reminder_end: "en",
   akhand_path_reminder_madh: "en"

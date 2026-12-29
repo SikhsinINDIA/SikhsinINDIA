@@ -799,7 +799,7 @@ Email: ${ADMIN_EMAIL}`;
     /* ---------------- CHANGE DATE / TIME ----------------
        Two separate steps so a wrong time is never mailed out: Save writes the
        new start_at (and keeps the old one in previous_start_at), then Tell
-       Sponsor & Invitees emails/WhatsApps the saved time. The 1-hour
+       Sponsor & Invitees emails/WhatsApps the saved time. The 24-hour and 1-hour
        reminders read start_at live, so they follow the new time by themselves. */
     const sessionDurationMs = (s) => (s.duration_hours || DEFAULT_DURATION_HOURS) * 3600 * 1000;
     const tsDate = (ts) => (ts && ts.toDate ? ts.toDate() : null);
