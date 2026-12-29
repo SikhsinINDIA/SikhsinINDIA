@@ -341,6 +341,14 @@
             <button class="btn-action" style="width:auto;" onclick="addAttendanceRow()">+ Add Attendance Record</button>
             <p id="attendanceStatus" class="muted" style="margin-top:10px;min-height:18px;"></p>
           </div>
+
+          <!-- SAVE (same action as the Save Instance button above, repeated at the end of the form) -->
+          <div style="border-top:1px solid #ddd;margin-top:24px;padding-top:16px;">
+            <button type="button" id="saveBottomBtn" class="btn-action" style="width:auto;" onclick="saveInstance()">Save Instance</button>
+            <p id="editStatusBottom" class="muted" role="status" style="margin-top:10px;min-height:18px;"></p>
+            <p class="section-note">Saves the Core Details, Requested Invitees and Honoree Photo. Rows in the Invitees and
+              Attendance tables are saved with the button on each row.</p>
+          </div>
         </div>
 
       </div>
@@ -703,6 +711,11 @@
     function fieldOrNull(value) {
       return value === "" ? null : value;
     }
+
+    // The bottom Save button shows the same status text as the one higher up.
+    new MutationObserver(() => {
+      document.getElementById("editStatusBottom").textContent = document.getElementById("editStatus").textContent;
+    }).observe(document.getElementById("editStatus"), { childList: true, characterData: true, subtree: true });
 
     window.saveInstance = async () => {
       const status = document.getElementById("editStatus");
