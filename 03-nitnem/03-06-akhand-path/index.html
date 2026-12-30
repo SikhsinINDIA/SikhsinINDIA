@@ -230,6 +230,7 @@
     } from "./firebase.js";
     import { AkhandPathSync, computePosition, formatDurationHM } from "./sync.js";
     import { currentRoster } from "./roster.js";
+    import { listenerKey, personFromCode, savedListener, saveListener } from "./personal-link.js";
     import { createAttendanceTracker, watchAttendance, renderAttendanceTable, mergeAttendanceRoster, formatSeconds } from "./attendance.js";
 
     /* Hardcoded here rather than stored per-program in Firestore — every
@@ -974,6 +975,117 @@ function isUserInvited(sessionData, user) {
       });
     };
 
+    /* ---------------- ATTENDANCE WITHOUT A LOGIN ---------------- */
+    // A sponsor/invitee who isn't logged in is counted once they open their
+    // personal link (&me=, see personal-link.js) or type the email their
+    // invitation was sent to. Both must match this program's roster.
+    let guestListener = null;   // {uid, name, email}
+    let guestRoster = null;
+
+    async function loadGuestRoster() {
+      if (guestRoster) return guestRoster;
+      const [snap, inv] = await Promise.all([
+        getDoc(doc(db, SESSIONS_COLLECTION, sessionId)),
+        getDocs(collection(db, SESSIONS_COLLECTION, sessionId, "invitees"))
+      ]);
+      guestRoster = currentRoster(snap.exists() ? snap.data() : null, inv.docs.map((d) => d.data()));
+      return guestRoster;
+    }
+
+    function startTracker(person) {
+      if (attendanceTracker) attendanceTracker.stop();
+      attendanceTracker = createAttendanceTracker({
+        sessionId,
+        uid: person.uid,
+        name: person.name,
+        email: person.email,
+        isActive: () =>
+          currentPhase === "live" &&
+          document.visibilityState === "visible"
+      });
+      attendanceTracker.start();
+    }
+
+    function loginHref() {
+      return "login.html" + (sessionId ? `?session=${encodeURIComponent(sessionId)}` : "");
+    }
+
+    function renderGuest() {
+      myAttendanceCard.hidden = !guestListener;
+      if (guestListener) {
+        authStatus.textContent =
+          `Listening as ${guestListener.name}. Your listening time is being recorded below. Keep this page open on your screen.`;
+        authActions.innerHTML = `<button class="btn-back" id="notMeBtn" type="button">Not you? Change</button>`;
+        document.getElementById("notMeBtn").addEventListener("click", () => {
+          saveListener("");
+          guestListener = null;
+          if (attendanceTracker) { attendanceTracker.stop(); attendanceTracker = null; }
+          renderGuest();
+        });
+        return;
+      }
+      if (!sessionId) {
+        authStatus.textContent = "No login needed to attend. Sponsors and invitees may optionally log in to record their listening time.";
+        authActions.innerHTML = `<a class="btn-back" href="${loginHref()}">Login</a>`;
+        return;
+      }
+      authStatus.innerHTML =
+        `<strong>Your listening time is not being recorded yet.</strong> If you were invited, type the email your invitation was sent to. No password needed. Anyone else can simply keep listening.`;
+      authActions.innerHTML = `
+        <form id="guestForm" novalidate>
+          <input id="guestEmail" type="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" style="width:100%;box-sizing:border-box;margin-bottom:10px;">
+          <button class="btn-action" type="submit">Record my attendance</button>
+          <p class="muted" id="guestMsg" role="status" style="min-height:18px;margin-top:8px;"></p>
+        </form>
+        <a href="${loginHref()}" class="muted" style="text-decoration:underline;">Or log in with a password</a>`;
+      document.getElementById("guestForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("guestMsg");
+        const typed = document.getElementById("guestEmail").value.trim();
+        if (!typed) { msg.textContent = "Please type your email address."; return; }
+        msg.textContent = "Checking...";
+        try {
+          guestRoster = null;   // an invitee may have just been added
+          const person = (await loadGuestRoster()).find((p) => p.uid === listenerKey(typed));
+          if (currentUser) return;
+          if (!person) { msg.textContent = "That email is not on this program's invitation list. Please check the spelling, or ask the sponsor which email was used."; return; }
+          setGuest(person);
+        } catch (err) {
+          console.error("Could not check the invitation list:", err);
+          msg.textContent = "Could not check the invitation list. Please try again.";
+        }
+      });
+    }
+
+    function setGuest(person) {
+      guestListener = person;
+      saveListener(person.email);
+      renderGuest();
+      startTracker(person);
+      renderMergedAttendance();
+    }
+
+    // Uses the personal link's code first, then whoever this device last chose.
+    async function restoreGuest() {
+      const code = params.get("me");
+      if (code) {
+        // Off the address bar, so copying it to someone else shares the plain link.
+        const url = new URL(window.location.href);
+        url.searchParams.delete("me");
+        history.replaceState(null, "", url);
+      }
+      const saved = savedListener();
+      if (!code && !saved) return;
+      try {
+        const roster = await loadGuestRoster();
+        const person = (await personFromCode(sessionId, code, roster)) ||
+          (saved && roster.find((p) => p.uid === listenerKey(saved)));
+        if (person && !currentUser && !guestListener) setGuest(person);
+      } catch (err) {
+        console.warn("Could not restore the listener on this device:", err);
+      }
+    }
+
     /* ---------------- AUTH ---------------- */
     function renderAuthUI(user) {
       currentUser = user;
@@ -996,39 +1108,29 @@ function isUserInvited(sessionData, user) {
           // that too, so a fresh login on this device starts from a clean
           // slate; re-entering the admin password (03-06a) restores it.
           localStorage.removeItem("akhandPathAdminAuthed");
+          saveListener("");
           await signOut(auth);
         });
 
         myAttendanceCard.hidden = false;
 
         if (sessionId) {
-          if (attendanceTracker) attendanceTracker.stop();
-
-          attendanceTracker = createAttendanceTracker({
-            sessionId,
+          guestListener = null;
+          startTracker({
             uid: emailKey(user.email),
             name: user.displayName || user.email,
-            email: user.email,
-            isActive: () =>
-              currentPhase === "live" &&
-              document.visibilityState === "visible"
+            email: user.email
           });
-
-          attendanceTracker.start();
         }
       } else {
-        authStatus.innerHTML =
-          `No login needed to attend. Sponsors and invitees may optionally log in to record their listening time.`;
-
-        authActions.innerHTML =
-          `<a class="btn-back" href="login.html">Login</a>`;
-
-        myAttendanceCard.hidden = true;
-
         if (attendanceTracker) {
           attendanceTracker.stop();
           attendanceTracker = null;
         }
+
+        guestListener = null;
+        renderGuest();
+        if (sessionId) restoreGuest();
       }
     }
 
@@ -1047,9 +1149,9 @@ function isUserInvited(sessionData, user) {
     function renderMergedAttendance() {
       const roster = currentRoster(latestSession, currentInvitees);
       const merged = mergeAttendanceRoster(latestAttendanceRows, roster);
-      const myKey = currentUser ? emailKey(currentUser.email) : null;
+      const myKey = currentUser ? emailKey(currentUser.email) : (guestListener ? guestListener.uid : null);
       renderAttendanceTable(attendanceTableBody, merged, { highlightUid: myKey });
-      if (currentUser) {
+      if (myKey) {
         const mine = merged.find((r) => r.uid === myKey);
         myAttendanceTime.textContent = formatSeconds(mine ? mine.total_seconds_listened : 0);
       }
@@ -1173,8 +1275,9 @@ function isUserInvited(sessionData, user) {
             /*
              * No invitee check: anyone with the session link can attend,
              * logged in or not, because many sangat members (especially
-             * seniors) have no email to receive login details. Logging in
-             * is optional and only adds personal listening-time tracking.
+             * seniors) have no email to receive login details. Listening
+             * time is recorded for anyone logged in, or identified by
+             * their personal link or invited email (see restoreGuest).
              */
 
             renderDedication(latestSession);

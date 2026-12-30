@@ -107,7 +107,10 @@ export function mergeAttendanceRoster(rows, roster) {
   (roster || []).forEach((person) => {
     if (!person.uid || seen.has(person.uid)) return;
     seen.add(person.uid);
-    merged.push(byUid.get(person.uid) || {
+    const row = byUid.get(person.uid);
+    // A login account usually has no display name, so its row only carries the
+    // email; the roster knows the person's real name.
+    merged.push(row ? { ...row, name: person.name || row.name } : {
       uid: person.uid, name: person.name, email: person.email,
       total_seconds_listened: 0, last_heartbeat_at: null, not_joined: true
     });

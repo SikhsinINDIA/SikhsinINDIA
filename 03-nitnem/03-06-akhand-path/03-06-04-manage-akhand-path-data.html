@@ -380,6 +380,7 @@
       sendWhatsAppTemplate, WHATSAPP_INVITE_TEMPLATE, WHATSAPP_APPROVAL_TEMPLATE, WA_CONSENT_LABEL, waConsentFields, assertWhatsAppConsent, siteFilePath,
       SESSIONS_COLLECTION, nextAkhandPathId, DEFAULT_DURATION_HOURS
     } from "./firebase.js";
+    import { personalLink } from "./personal-link.js";
     import { computePosition, formatDurationHM } from "./sync.js";
 
     /* ---------------- AUTH GATE ----------------
@@ -837,7 +838,7 @@
         document.getElementById("fPurpose").value.trim(),
         start.toLocaleString(),
         samapti.toLocaleString(),
-        siteFilePath("index.html", `?session=${activeDocId}`)
+        await personalLink(activeDocId, invitee.mail)
       ];
       await sendWhatsAppTemplate(invitee.phone, WHATSAPP_INVITE_TEMPLATE, params);
     }

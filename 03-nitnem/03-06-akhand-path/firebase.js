@@ -1,3 +1,4 @@
+import { personalLink } from "./personal-link.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
 
 import {
@@ -553,7 +554,9 @@ function formatFullDateTimeForEmail(d, otherTimeZone) {
    emailed: accounts are created with a random one nobody knows, and each
    person sets their own through the "Set my password" button on login.html. */
 export function loginInstructions(mail, sessionId) {
-  return `To have your attendance recorded, log in with ${mail} here: ${siteFilePath("login.html", sessionId ? `?session=${sessionId}` : "")}
+  return `Your link above records your own listening time, so please do not forward it. If you open the Akhand Path any other way, type ${mail} under the video to be counted.
+
+You can also log in with ${mail} here: ${siteFilePath("login.html", sessionId ? `?session=${sessionId}` : "")}
 First time, or forgot your password? Type your email there and press "Set my password", and we will email you a link to choose one.`;
 }
 
@@ -576,7 +579,7 @@ Aaramb / Start Date and Time: ${formatFullDateTimeForEmail(start, session.reques
 
 Samapti / Planned Completion Date and Time: ${formatFullDateTimeForEmail(samapti, session.requester_timezone)}
 
-Watch here (no login needed): ${siteFilePath("index.html", `?session=${sessionId}`)}
+Your personal link (no login needed): ${await personalLink(sessionId, mail)}
 
 ${loginInstructions(mail, sessionId)}
 

@@ -1159,20 +1159,30 @@ async function remSafe(label, fn, log) {
   try { await fn(); log.push("OK " + label); } catch (err) { log.push("FAILED " + label + ": " + (err.message || err)); }
 }
 
+/* Same code as personalCode() in 03-nitnem/03-06-akhand-path/personal-link.js:
+   opening a link with it records that person's attendance without a login. */
+async function personalCode(sessionId, email) {
+  const key = (email || "").trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${sessionId}:${key}`));
+  return [...new Uint8Array(hash)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function sendAkhandPathReminder(env, session, kind, eventTime, log) {
   const k = { ...REM_KINDS[kind] };
   if (kind === "day") {
     k.lead = `${Math.round((eventTime.getTime() - Date.now()) / 3600000)} hours`;
     k.subject = `begins in about ${k.lead}`;
   }
-  const link = `https://sikhsinindia.com/03-nitnem/03-06-akhand-path/index.html?session=${session.id}`;
+  const plainLink = `https://sikhsinindia.com/03-nitnem/03-06-akhand-path/index.html?session=${session.id}`;
+  // The sponsor and invitees each get their own link, which counts them.
+  const linkFor = async (email) => (email || "").trim() ? `${plainLink}&me=${await personalCode(session.id, email)}` : plainLink;
   const when = ackFormatTime(eventTime, session.requester_timezone);
   // The day-before email also gives the Samapti time.
   const samapti = kind === "day"
     ? ackFormatTime(new Date(eventTime.getTime() + (Number(session.duration_hours) || REM_DEFAULT_DURATION_HOURS) * 3600 * 1000), session.requester_timezone)
     : "";
   const subject = `Reminder: Akhand Path ${k.subject} — ${session.name || ""}`;
-  const body = (greeting) => `Dear ${greeting},
+  const body = (greeting, link) => `Dear ${greeting},
 
 Sat Sri Akaal!
 Waheguru ji ka Khalsa, Waheguru ji ki Fateh!
@@ -1183,15 +1193,18 @@ ${k.label}: ${when}
 ${samapti ? `Samapti: ${samapti}
 ` : ""}
 Session Link: ${link}
-${kind === "madh" ? `Watch Ang 705: ${REM_MADH_VIDEO_LINK}
+${link === plainLink ? "" : `This is your personal link: it records your listening time without a login, so please do not forward it.
+`}${kind === "madh" ? `Watch Ang 705: ${REM_MADH_VIDEO_LINK}
 ` : ""}
 Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!
 Team – SikhsinIndia.com
 Email: ${REM_ADMIN_EMAIL}`;
-  const params = kind === "madh"
+  const paramsFor = (link) => kind === "madh"
     ? [session.name || "", session.purpose || "", when, link, REM_MADH_VIDEO_LINK, "Sikhs In India"]
     : [session.name || "", session.purpose || "", when, link, "Sikhs In India"];
-  const wa = async (to, greeting) => {
+  const wa = async (to, greeting, email) => {
+    const link = await linkFor(email);
+    const params = paramsFor(link);
     try {
       return await sendWhatsAppTemplate(env, { to, templateName: k.template, languageCode: "en", params });
     } catch (err) {
@@ -1204,18 +1217,18 @@ Email: ${REM_ADMIN_EMAIL}`;
       });
     }
   };
-  const mail = (to, greeting) => sendEmail(env, { to, subject, text: body(greeting) });
+  const mail = async (to, greeting, email) => sendEmail(env, { to, subject, text: body(greeting, await linkFor(email)) });
 
   log.push(`Sending ${kind} reminder for #${session.id} (${session.name || "untitled"})`);
   await remSafe("admin email", () => mail(REM_ADMIN_EMAIL, "Admin"), log);
   await remSafe("admin WhatsApp", () => wa(REM_ADMIN_WHATSAPP, "Admin"), log);
-  if (session.email) await remSafe("sponsor email", () => mail(session.email, session.sponsor || "Sponsor"), log);
-  if (session.mobie) await remSafe("sponsor WhatsApp", () => wa(session.mobie, session.sponsor || "Sponsor"), log);
+  if (session.email) await remSafe("sponsor email", () => mail(session.email, session.sponsor || "Sponsor", session.email), log);
+  if (session.mobie) await remSafe("sponsor WhatsApp", () => wa(session.mobie, session.sponsor || "Sponsor", session.email), log);
   let invitees = [];
   await remSafe("invitee list", async () => { invitees = await fsInvitees(session.id); }, log);
   for (const inv of invitees) {
-    if (inv.mail) await remSafe(`invitee email (${inv.mail})`, () => mail(inv.mail, inv.gname || inv.name || "Sangat Ji"), log);
-    if (inv.phone && inv.wa_consent) await remSafe(`invitee WhatsApp (${inv.mail || inv.id})`, () => wa(inv.phone, inv.gname || inv.name || "Sangat Ji"), log);
+    if (inv.mail) await remSafe(`invitee email (${inv.mail})`, () => mail(inv.mail, inv.gname || inv.name || "Sangat Ji", inv.mail), log);
+    if (inv.phone && inv.wa_consent) await remSafe(`invitee WhatsApp (${inv.mail || inv.id})`, () => wa(inv.phone, inv.gname || inv.name || "Sangat Ji", inv.mail), log);
   }
 }
 

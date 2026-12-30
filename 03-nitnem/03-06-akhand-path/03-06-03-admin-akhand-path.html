@@ -324,6 +324,7 @@
     } from "./firebase.js";
     import { sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
     import { toWhatsAppNumber } from "./phone.js";
+    import { personalLink } from "./personal-link.js";
     import { currentRoster } from "./roster.js";
     import { computePosition, formatDurationHM } from "./sync.js";
     import { watchAttendance, renderAttendanceTable, mergeAttendanceRoster, exportAttendanceCsv } from "./attendance.js";
@@ -596,7 +597,7 @@ Samapti / Planned Completion Date and Time: ${formatFullDateTime(samapti, sessio
 Invitees:
 ${buildInviteeLines(session)}
 
-Session Link: ${sessionLinkFor(sessionId)}
+Session Link: ${await personalLink(sessionId, session.email)}
 
 ${loginInstructions(session.email || "", sessionId)}
 Logging in also lets you track attendance and manage your program.
@@ -875,7 +876,7 @@ Email: ${ADMIN_EMAIL}`;
       }
     });
 
-    function timeChangeEmailText(greeting, sessionId, session, isSponsor) {
+    async function timeChangeEmailText(greeting, sessionId, session, isSponsor, mail) {
       const start = tsDate(session.start_at), old = tsDate(session.previous_start_at);
       const samapti = new Date(start.getTime() + sessionDurationMs(session));
       const tz = session.requester_timezone;
@@ -896,7 +897,7 @@ NEW Samapti / Planned Completion Date and Time: ${formatFullDateTime(samapti, tz
 
 Earlier start time (no longer valid): ${formatFullDateTime(old, tz)}
 
-Session Link (unchanged): ${sessionLinkFor(sessionId)}
+Your personal session link: ${await personalLink(sessionId, mail)}
 
 Your login details stay the same. ${isSponsor ? "All your invitees are being told about the new time as well." : "We look forward to your participation at the new time."}
 
@@ -951,7 +952,7 @@ Email: ${ADMIN_EMAIL}`;
           status.textContent = `Sending to ${p.greeting}...`;
           if (p.mail) {
             try {
-              await sendPlainEmail(p.mail, `New date and time — Akhand Path for ${session.name || ""}`, timeChangeEmailText(p.greeting, sessionId, session, p.isSponsor));
+              await sendPlainEmail(p.mail, `New date and time — Akhand Path for ${session.name || ""}`, await timeChangeEmailText(p.greeting, sessionId, session, p.isSponsor, p.mail));
               mailed++;
             } catch (err) { failed.push(`email ${p.mail} (${errText(err)})`); }
           }
@@ -961,7 +962,7 @@ Email: ${ADMIN_EMAIL}`;
               await sendWhatsAppTemplate(p.phone, WHATSAPP_INVITE_TEMPLATE, [
                 p.greeting, session.name || "", session.purpose || "",
                 `${formatFullDateTime(start, tz)} - NEW TIME, changed from ${formatFullDateTime(old)}`,
-                formatFullDateTime(samapti, tz), sessionLinkFor(sessionId)
+                formatFullDateTime(samapti, tz), await personalLink(sessionId, p.mail)
               ]);
               messaged++;
             } catch (err) { failed.push(`WhatsApp ${p.greeting} (${errText(err)})`); }
@@ -1040,7 +1041,7 @@ Email: ${ADMIN_EMAIL}`;
         session.purpose || "",
         formatFullDateTime(start, session.requester_timezone),
         formatFullDateTime(samapti, session.requester_timezone),
-        sessionLinkFor(sessionId)
+        await personalLink(sessionId, session.email)
       ];
       await sendWhatsAppTemplate(session.mobie, WHATSAPP_APPROVAL_TEMPLATE, params, session.requester_timezone);
     }
@@ -1265,7 +1266,7 @@ Email: ${ADMIN_EMAIL}`;
         s.purpose || "",
         formatFullDateTime(start, s.requester_timezone),
         formatFullDateTime(samapti, s.requester_timezone),
-        sessionLinkFor(activeSessionId)
+        await personalLink(activeSessionId, invitee.mail)
       ];
       await sendWhatsAppTemplate(invitee.phone, WHATSAPP_INVITE_TEMPLATE, params, s.requester_timezone);
     }
@@ -1284,7 +1285,6 @@ Email: ${ADMIN_EMAIL}`;
       const start = session.start_at && session.start_at.toDate ? session.start_at.toDate() : new Date();
       const durationHours = session.duration_hours || DEFAULT_DURATION_HOURS;
       const samapti = new Date(start.getTime() + durationHours * 3600 * 1000);
-      const link = sessionLinkFor(sessionId);
 
       let sent = 0, skipped = 0;
       const failed = [];
@@ -1297,7 +1297,7 @@ Email: ${ADMIN_EMAIL}`;
           session.purpose || "",
           formatFullDateTime(start, session.requester_timezone),
           formatFullDateTime(samapti, session.requester_timezone),
-          link
+          await personalLink(sessionId, inv.mail)
         ];
         try {
           await sendWhatsAppTemplate(inv.phone, WHATSAPP_INVITE_TEMPLATE, params, session.requester_timezone);
