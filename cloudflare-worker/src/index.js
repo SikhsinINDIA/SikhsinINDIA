@@ -1046,7 +1046,7 @@ async function sendRequestAck(env, { requestId }) {
   if (await env.WA_STATUS.get(sentKey)) return { sent: false, reason: "already acknowledged" };
 
   const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/akhand_path/${encodeURIComponent(id)}?key=${FIREBASE_WEB_API_KEY}`;
-  const res = await fetch(url);
+  const res = await fetch(url, { headers: await fsHeaders(env) });
   if (!res.ok) throw Object.assign(new Error("Request not found"), { status: 404 });
   const docJson = await res.json();
   const f = docJson.fields || {};
@@ -1120,8 +1120,8 @@ async function sendRequestAck(env, { requestId }) {
    start (kind "day"), and again about 1 hour before the
    start, the Madh (Ang 705) and the Samapti to the admin, the sponsor and
    every invitee, by email and WhatsApp, exactly like the old script.
-   Firestore is read with the public web key (the akhand_path docs and their
-   invitees are publicly readable). "Sent" marks live in the WA_STATUS KV as
+   Firestore is read as the Worker's own user (see firestoreHeaders); the rules
+   keep the akhand_path docs and their invitees private. "Sent" marks live in the WA_STATUS KV as
    rem:<id>:<kind>; a session already marked start_reminder_sent /
    madh_reminder_sent / end_reminder_sent in Firestore by the old script is
    never sent again either. The "day" mark also carries the start time
@@ -1163,22 +1163,37 @@ function fsFields(fields) {
   return o;
 }
 
-async function fsScheduledSessions() {
+// Falls back to an anonymous read, which the rules then allow or refuse.
+async function fsHeaders(env) {
+  try { return await firestoreHeaders(env); } catch (err) { console.error("Worker sign-in:", err); return {}; }
+}
+
+async function fsSessions(env, query) {
   const res = await fetch(`${FS_BASE()}:runQuery?key=${FIREBASE_WEB_API_KEY}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "akhand_path" }], where: { fieldFilter: { field: { fieldPath: "status" }, op: "EQUAL", value: { stringValue: "scheduled" } } } } })
+    headers: { "Content-Type": "application/json", ...(await fsHeaders(env)) },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "akhand_path" }], ...query } })
   });
   if (!res.ok) throw new Error(`Firestore query failed (HTTP ${res.status})`);
   const rows = await res.json();
   return rows.filter((r) => r.document).map((r) => ({ id: r.document.name.split("/").pop(), ...fsFields(r.document.fields) }));
 }
 
-async function fsInvitees(sessionId) {
+const fsScheduledSessions = (env) => fsSessions(env, { where: { fieldFilter: { field: { fieldPath: "status" }, op: "EQUAL", value: { stringValue: "scheduled" } } } });
+
+// One document's fields, or null when it doesn't exist.
+async function fsDoc(env, path) {
+  const res = await fetch(`${FS_BASE()}/${path}?key=${FIREBASE_WEB_API_KEY}`, { headers: await fsHeaders(env) });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Firestore read failed (HTTP ${res.status})`);
+  return fsFields((await res.json()).fields);
+}
+
+async function fsInvitees(env, sessionId) {
   const out = [];
   let pageToken = "";
   do {
-    const res = await fetch(`${FS_BASE()}/akhand_path/${encodeURIComponent(sessionId)}/invitees?key=${FIREBASE_WEB_API_KEY}&pageSize=300${pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : ""}`);
+    const res = await fetch(`${FS_BASE()}/akhand_path/${encodeURIComponent(sessionId)}/invitees?key=${FIREBASE_WEB_API_KEY}&pageSize=300${pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : ""}`, { headers: await fsHeaders(env) });
     if (!res.ok) throw new Error(`Invitee list failed (HTTP ${res.status})`);
     const j = await res.json();
     for (const d of j.documents || []) out.push({ id: d.name.split("/").pop(), ...fsFields(d.fields) });
@@ -1189,6 +1204,88 @@ async function fsInvitees(sessionId) {
 
 async function remSafe(label, fn, log) {
   try { await fn(); log.push("OK " + label); } catch (err) { log.push("FAILED " + label + ": " + (err.message || err)); }
+}
+
+/* ---------------- Akhand Path lookups for the public pages ----------------
+   Sponsor and invitee names, emails and phone numbers are private in
+   Firestore, so the player (index.html) and request form ask here instead:
+     akhand_program      {session}              what the player shows
+     akhand_listener     {session, code|email}  who is listening, only for
+                         someone who already has that personal link or email
+     akhand_my_programs  (Firebase ID token)    the caller's own programs
+     akhand_next_id      {}                     number for a new request */
+const AKHAND_ACTIONS = ["akhand_program", "akhand_listener", "akhand_my_programs", "akhand_next_id"];
+const PROGRAM_FIELDS = ["akhand_path_id", "name", "purpose", "photo_url", "photo_offset_x", "photo_offset_y", "photo_zoom", "start_at", "duration_hours", "status"];
+const listenerKey = (email) => String(email || "").trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
+
+function publicProgram(id, s) {
+  const out = { id };
+  for (const k of PROGRAM_FIELDS) if (s[k] != null) out[k] = s[k] instanceof Date ? s[k].getTime() : s[k];
+  return out;
+}
+const isPublicProgram = (s) => s.status !== "pending_approval" && s.status !== "rejected";
+
+// The names typed into the request form: "Name; Greeting; Email; Phone" lines
+// or bare emails (parseInviteeList() in the site's firebase.js).
+function requestedInvitees(s) {
+  return String(s.invitee_emails_raw || "").split(/\n+/).flatMap((line) => line.includes(";") ? [line] : line.split(",")).map((line) => {
+    const parts = line.split(";").map((p) => p.trim()).filter(Boolean);
+    const mail = parts.find((p) => p.includes("@"));
+    return mail ? { mail, name: parts[0] === mail ? mail.split("@")[0] : parts[0] } : null;
+  }).filter(Boolean);
+}
+
+// Same people as currentRoster() in the site's roster.js.
+async function programRoster(env, id, s) {
+  const invited = (await fsInvitees(env, id)).filter((i) => i.mail);
+  const people = invited.length ? invited.map((i) => ({ mail: i.mail, name: i.name || i.gname || i.mail })) : requestedInvitees(s);
+  if (s.email) people.unshift({ mail: s.email, name: s.sponsor || s.email });
+  return people.map((p) => ({ uid: listenerKey(p.mail), name: p.name, email: String(p.mail).trim() }));
+}
+
+async function akhandLookup(env, payload, request) {
+  const fail = (message, status) => { throw Object.assign(new Error(message), { status }); };
+  if (payload.action === "akhand_next_id") {
+    const [top] = await fsSessions(env, { orderBy: [{ field: { fieldPath: "akhand_path_id" }, direction: "DESCENDING" }], limit: 1 });
+    return { id: (Number(top && top.akhand_path_id) || 0) + 1 };
+  }
+
+  if (payload.action === "akhand_my_programs") {
+    const match = /^Bearer\s+(.+)$/i.exec(request.headers.get("Authorization") || "");
+    if (!match) fail("Please log in", 401);
+    let claims;
+    try { claims = await verifyFirebaseIdToken(match[1].trim()); } catch (_) { fail("Please log in again", 401); }
+    const me = listenerKey(claims.email);
+    if (!me) return { programs: [] };
+    const sessions = (await fsSessions(env, { orderBy: [{ field: { fieldPath: "start_at" }, direction: "DESCENDING" }], limit: 100 })).filter(isPublicProgram);
+    const programs = [];
+    let lookups = 0;
+    for (const s of sessions) {
+      let role = null;
+      if (listenerKey(s.email) === me || listenerKey(s.created_by) === me) role = "sponsor";
+      else if (requestedInvitees(s).some((i) => listenerKey(i.mail) === me)) role = "invitee";
+      // Invitees the admin added later are only in the subcollection. Capped:
+      // a Worker may make 50 requests per call.
+      else if (lookups++ < 30 && await fsDoc(env, `akhand_path/${encodeURIComponent(s.id)}/invitees/${encodeURIComponent(me)}`)) role = "invitee";
+      if (role) programs.push({ ...publicProgram(s.id, s), role });
+    }
+    return { programs };
+  }
+
+  const id = String(payload.session || "");
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(id)) fail("Unknown program", 404);
+  const s = await fsDoc(env, `akhand_path/${encodeURIComponent(id)}`);
+  if (!s) fail("Unknown program", 404);
+  // A request still awaiting approval, or refused, shows nothing but that.
+  if (payload.action === "akhand_program") return { program: isPublicProgram(s) ? publicProgram(id, s) : { id, status: s.status } };
+
+  if (!isPublicProgram(s)) return { person: null };
+  const roster = await programRoster(env, id, s);
+  const code = String(payload.code || ""), key = listenerKey(payload.email);
+  for (const p of roster) {
+    if (code ? (await personalCode(id, p.email)) === code : key && p.uid === key) return { person: p };
+  }
+  return { person: null };
 }
 
 /* Same code as personalCode() in 03-nitnem/03-06-akhand-path/personal-link.js:
@@ -1257,7 +1354,7 @@ Email: ${REM_ADMIN_EMAIL}`;
   if (session.email) await remSafe("sponsor email", () => mail(session.email, session.sponsor || "Sponsor", session.email), log);
   if (session.mobie) await remSafe("sponsor WhatsApp", () => wa(session.mobie, session.sponsor || "Sponsor", session.email), log);
   let invitees = [];
-  await remSafe("invitee list", async () => { invitees = await fsInvitees(session.id); }, log);
+  await remSafe("invitee list", async () => { invitees = await fsInvitees(env, session.id); }, log);
   for (const inv of invitees) {
     if (inv.mail) await remSafe(`invitee email (${inv.mail})`, () => mail(inv.mail, inv.gname || inv.name || "Sangat Ji", inv.mail), log);
     if (inv.phone && inv.wa_consent) await remSafe(`invitee WhatsApp (${inv.mail || inv.id})`, () => wa(inv.phone, inv.gname || inv.name || "Sangat Ji", inv.mail), log);
@@ -1272,7 +1369,7 @@ async function runAkhandPathReminders(env) {
   // once an hour, not on every 5-minute run: 288 writes a day was about a
   // third of the Workers KV free tier's 1,000 daily writes on its own.
   if (new Date(now).getUTCMinutes() < 5) await env.WA_STATUS.put("rem:lastrun", new Date(now).toISOString());
-  const sessions = await fsScheduledSessions();
+  const sessions = await fsScheduledSessions(env);
   for (const s of sessions) {
     const start = s.start_at instanceof Date ? s.start_at.getTime() : NaN;
     if (!isFinite(start)) continue;
@@ -1303,7 +1400,7 @@ async function runAkhandPathReminders(env) {
    phone numbers. */
 async function akhandPathReminderStatus(env) {
   const lastRun = env.WA_STATUS ? await env.WA_STATUS.get("rem:lastrun") : null;
-  const sessions = await fsScheduledSessions();
+  const sessions = await fsScheduledSessions(env);
   const out = [];
   for (const s of sessions) {
     const start = s.start_at instanceof Date ? s.start_at.getTime() : NaN;
@@ -1370,6 +1467,14 @@ export default {
     if (payload.action === "gurbani_guess") {
       try {
         return json(await guessGurbani(env, payload), 200);
+      } catch (err) {
+        return json({ error: String(err.message || err) }, err.status || 502);
+      }
+    }
+
+    if (AKHAND_ACTIONS.includes(payload.action)) {
+      try {
+        return json(await akhandLookup(env, payload, request), 200);
       } catch (err) {
         return json({ error: String(err.message || err) }, err.status || 502);
       }
