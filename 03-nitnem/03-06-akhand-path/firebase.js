@@ -652,6 +652,13 @@ export async function provisionInvitees(sessionId, session, invitees) {
 
 /** Returns the next sequential integer ID for a new program doc. */
 export async function nextAkhandPathId() {
+  // Programs are private to visitors, so the request form asks the Worker.
+  if (!isAdminEmail(auth.currentUser?.email)) {
+    const res = await workerFetch({ action: "akhand_next_id" });
+    const { id } = await res.json();
+    if (!res.ok || !id) throw new Error("The request number could not be created. Please try again in a minute.");
+    return id;
+  }
   const q = query(collection(db, SESSIONS_COLLECTION), orderBy("akhand_path_id", "desc"), limit(1));
   const snap = await getDocs(q);
   if (snap.empty) return 1;
@@ -677,54 +684,4 @@ export async function markEndedIfComplete(sessionId, session, phase) {
   } catch (err) {
     console.error("Could not auto-mark session as ended:", err);
   }
-}
-
-/* Finds every program a given email is connected to — either as the sponsor
-   (session.email) or as an invitee (a doc in that session's invitees
-   subcollection, matched on its `mail` field since sponsor/invitee email
-   casing isn't consistently normalized before being stored). Used by the
-   "My Akhand Path" page so a logged-in sponsor/invitee only ever sees the
-   program(s) they actually belong to — never the full public list, and
-   never programs scheduled in parallel by someone else.
-   Fetches the whole sessions collection and the whole "invitees" collection
-   group and filters client-side, rather than a Firestore `where` query —
-   deliberately, since a collection-group query with a filter needs a
-   composite index Firestore won't create until you click a link in a
-   console error the first time it runs, and both collections are small. */
-export async function findMyPrograms(email) {
-  const normalized = (email || "").trim().toLowerCase();
-  if (!normalized) return [];
-
-  const results = new Map();
-
-  const sponsorSnap = await getDocs(collection(db, SESSIONS_COLLECTION));
-
-  // Admins aren't necessarily a sponsor/invitee on every program, but should
-  // still see all of them here (matching the admin session picker on
-  // index.html), not just the ones they happen to be personally tied to.
-  if (isAdminEmail(normalized)) {
-    sponsorSnap.forEach((d) => {
-      results.set(d.id, { id: d.id, data: d.data(), role: "admin" });
-    });
-    return Array.from(results.values());
-  }
-
-  sponsorSnap.forEach((d) => {
-    if ((d.data().email || "").trim().toLowerCase() === normalized) {
-      results.set(d.id, { id: d.id, data: d.data(), role: "sponsor" });
-    }
-  });
-
-  const inviteeSnap = await getDocs(collectionGroup(db, "invitees"));
-  for (const d of inviteeSnap.docs) {
-    if ((d.data().mail || "").trim().toLowerCase() !== normalized) continue;
-    const sessionId = d.ref.parent.parent.id;
-    if (results.has(sessionId)) continue; // already matched as sponsor
-    const sessionSnap = await getDoc(doc(db, SESSIONS_COLLECTION, sessionId));
-    if (sessionSnap.exists()) {
-      results.set(sessionId, { id: sessionId, data: sessionSnap.data(), role: "invitee" });
-    }
-  }
-
-  return Array.from(results.values());
 }

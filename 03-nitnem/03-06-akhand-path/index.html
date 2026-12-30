@@ -225,12 +225,12 @@
   <script type="module">
     import {
       auth, db, onAuthStateChanged, signOut,
-      doc, getDoc, onSnapshot, collection, query, where, orderBy, limit, getDocs,
-      emailKey, markEndedIfComplete, driveImageUrl, isAdminEmail, parseInviteeList, SESSIONS_COLLECTION
+      doc, onSnapshot, collection, query, orderBy, limit, getDocs,
+      emailKey, markEndedIfComplete, driveImageUrl, isAdminEmail, workerFetch, SESSIONS_COLLECTION
     } from "./firebase.js";
     import { AkhandPathSync, computePosition, formatDurationHM } from "./sync.js";
     import { currentRoster } from "./roster.js";
-    import { listenerKey, personFromCode, savedListener, saveListener } from "./personal-link.js";
+    import { listenerKey, savedListener, saveListener } from "./personal-link.js";
     import { createAttendanceTracker, watchAttendance, renderAttendanceTable, mergeAttendanceRoster, formatSeconds } from "./attendance.js";
 
     /* Hardcoded here rather than stored per-program in Firestore — every
@@ -404,48 +404,52 @@
     // Admin emails are maintained in one place — firebase.js's ADMIN_EMAILS —
     // so adding/removing an admin doesn't require editing every page.
     function isAdminSession(user = currentUser) {
-      // Check 1: the shared password gate (03-06a-password-akhand-path.html)
-      const hasLocalAdmin = localStorage.getItem("akhandPathAdminAuthed") === "1";
-      // Check 2: signed in as one of the recognized admin emails
-      const isEmailAdmin = isAdminEmail(user?.email);
-      return hasLocalAdmin || isEmailAdmin;
+      // Firestore only shows program records to these accounts, so being
+      // signed in as one of them is what counts.
+      return isAdminEmail(user?.email);
     }
 
-    // invitee_emails_raw may contain names and emails separated by semicolons.
-    // Only values containing "@" are treated as email addresses.
-    // Was splitting the whole raw text on ";" alone, ignoring the newlines
-    // between invitee lines — so with 2+ invitees, every one except the last
-    // ended up with the next line's "Name; Greeting Name" text stuck onto
-    // the end of its email (e.g. "x@y.com\nNext Name"), which then never
-    // exact-matched the real address in isUserInvited() below. Using the
-    // same parseInviteeList() the rest of the app already relies on for this
-    // exact format (splits on newlines first, then ";" per line) fixes it.
-    function getInviteeEmails(sessionData) {
-      return parseInviteeList(sessionData?.invitee_emails_raw)
-        .map((inv) => (inv.mail || "").trim().toLowerCase())
-        .filter(Boolean);
+    // Program, sponsor and invitee records are private. Everyone but the admin
+    // gets what this page needs from the Worker (akhandLookup() in
+    // cloudflare-worker/src/index.js), which never returns contact details.
+    async function askWorker(action, fields) {
+      const res = await workerFetch({ action, ...fields });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw Object.assign(new Error(body.error || `HTTP ${res.status}`), { status: res.status });
+      return body;
     }
 
-function isUserInvited(sessionData, user) {
-  if (!user?.email) return false;
-  
-  const userEmail = user.email.trim().toLowerCase();
-  
-  // 1. Check if the user is the primary Sponsor
-  const sponsorEmail = String(sessionData?.email || "").trim().toLowerCase();
-  if (sponsorEmail && sponsorEmail === userEmail) {
-    return true;
-  }
+    // start_at arrives as milliseconds; the page expects a Firestore Timestamp.
+    function programFromWorker(p) {
+      const ms = p.start_at;
+      return { ...p, start_at: ms ? { toMillis: () => ms, toDate: () => new Date(ms) } : null };
+    }
 
-  // 2. Fallback check for alternate creation/sponsor email field if present
-  const createdByEmail = String(sessionData?.created_by || "").trim().toLowerCase();
-  if (createdByEmail && createdByEmail === userEmail) {
-    return true;
-  }
-
-  // 3. Check if the user is in the Invitee list
-  return getInviteeEmails(sessionData).includes(userEmail);
-}
+    /* Keeps onData up to date with the open program: live for the admin,
+       checked once a minute for everyone else. Returns a function to stop. */
+    let stopProgramWatch = () => {};
+    function watchProgram(admin, onData, onMissing, onError) {
+      if (admin) {
+        return onSnapshot(doc(db, SESSIONS_COLLECTION, sessionId), (snap) => snap.exists() ? onData(snap.data()) : onMissing(), onError);
+      }
+      let loaded = false, stopped = false, timer = null;
+      (async function check() {
+        let next = 60000;
+        try {
+          const { program } = await askWorker("akhand_program", { session: sessionId });
+          if (stopped) return;
+          loaded = true;
+          onData(programFromWorker(program));
+        } catch (err) {
+          if (stopped) return;
+          // Once playing, a missed check changes nothing.
+          if (!loaded) { err.status === 404 ? onMissing() : onError(err); next = 10000; }
+          if (err.status === 404) return;
+        }
+        timer = setTimeout(check, next);
+      })();
+      return () => { stopped = true; clearTimeout(timer); };
+    }
 
     async function populateSessionPicker() {
       if (!sessionPicker) return;
@@ -522,8 +526,8 @@ function isUserInvited(sessionData, user) {
 
     /*
      * Every program a regular user is either the sponsor of or an invitee on
-     * (per isUserInvited, matched against the URL parameter is deliberately
-     * ignored for non-admins). Shared by both the single-program auto-view
+     * (worked out by the Worker; the URL parameter is deliberately ignored
+     * for non-admins). Shared by both the single-program auto-view
      * path and the multi-program picker below, so both use exactly the same
      * eligibility rule.
      */
@@ -531,17 +535,8 @@ function isUserInvited(sessionData, user) {
       if (!user?.email) return [];
 
       try {
-        const q = query(
-          collection(db, SESSIONS_COLLECTION),
-          orderBy("start_at", "desc"),
-          limit(100)
-        );
-        const snap = await getDocs(q);
-
-        return snap.docs.filter(d => {
-          const data = d.data();
-          return isPubliclyVisible(data) && isUserInvited(data, user);
-        });
+        const { programs } = await askWorker("akhand_my_programs");
+        return programs.map((p) => ({ id: p.id, role: p.role, data: () => programFromWorker(p) }));
       } catch (err) {
         console.error("Could not resolve the user's Akhand Path sessions:", err);
         return [];
@@ -574,14 +569,6 @@ function isUserInvited(sessionData, user) {
       return String(str == null ? "" : str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function roleForUser(data, user) {
-      const email = (user?.email || "").trim().toLowerCase();
-      const sponsorEmail = String(data?.email || "").trim().toLowerCase();
-      const createdByEmail = String(data?.created_by || "").trim().toLowerCase();
-      if (email && (sponsorEmail === email || createdByEmail === email)) return "sponsor";
-      return "invitee";
-    }
-
     function renderMyProgramsPicker(matchingDocs) {
       const wrap = document.getElementById("myProgramsList");
       wrap.innerHTML = "";
@@ -610,7 +597,7 @@ function isUserInvited(sessionData, user) {
           <div class="program-info">
             <div class="card-title">${escapeHtml(s.name || "Untitled")} — ${escapeHtml(s.purpose || "")}</div>
             <p class="muted">Start: ${startLabel}</p>
-            <div class="program-role">${roleForUser(s, currentUser) === "sponsor" ? "You are the sponsor" : "You are an invitee"}</div>
+            <div class="program-role">${d.role === "sponsor" ? "You are the sponsor" : "You are an invitee"}</div>
             <span class="pill ${pillClass}" style="margin-top:8px;">${pillText}</span>
           </div>
         `;
@@ -978,7 +965,7 @@ function isUserInvited(sessionData, user) {
     /* ---------------- ATTENDANCE WITHOUT A LOGIN ---------------- */
     // A sponsor/invitee who isn't logged in is counted once they open their
     // personal link (&me=, see personal-link.js) or type the email their
-    // invitation was sent to. Anyone else with the link can give a name and
+    // invitation was sent to; the Worker checks both. Anyone else with the link can give a name and
     // email and is listed after the invited people.
     const GUEST_NAME_KEY = "akhandPathListenerName";
     function guestName(name) {
@@ -989,16 +976,9 @@ function isUserInvited(sessionData, user) {
       return name || "";
     }
     let guestListener = null;   // {uid, name, email}
-    let guestRoster = null;
 
-    async function loadGuestRoster() {
-      if (guestRoster) return guestRoster;
-      const [snap, inv] = await Promise.all([
-        getDoc(doc(db, SESSIONS_COLLECTION, sessionId)),
-        getDocs(collection(db, SESSIONS_COLLECTION, sessionId, "invitees"))
-      ]);
-      guestRoster = currentRoster(snap.exists() ? snap.data() : null, inv.docs.map((d) => d.data()));
-      return guestRoster;
+    async function findListener(by) {
+      return (await askWorker("akhand_listener", { session: sessionId, ...by })).person;
     }
 
     function startTracker(person) {
@@ -1013,6 +993,7 @@ function isUserInvited(sessionData, user) {
           document.visibilityState === "visible"
       });
       attendanceTracker.start();
+      watchMine(person.uid);
     }
 
     function loginHref() {
@@ -1032,6 +1013,7 @@ function isUserInvited(sessionData, user) {
           saveListener("");
           guestListener = null;
           if (attendanceTracker) { attendanceTracker.stop(); attendanceTracker = null; }
+          watchMine(null);
           renderGuest();
         });
         return;
@@ -1059,8 +1041,7 @@ function isUserInvited(sessionData, user) {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed)) { msg.textContent = "Please type your full email address."; return; }
         msg.textContent = "Checking...";
         try {
-          guestRoster = null;   // an invitee may have just been added
-          const person = (await loadGuestRoster()).find((p) => p.uid === listenerKey(typed));
+          const person = await findListener({ email: typed });
           if (currentUser) return;
           if (person) { guestName(""); setGuest(person); return; }
           const name = nameBox.value.trim();
@@ -1084,7 +1065,6 @@ function isUserInvited(sessionData, user) {
       saveListener(person.email);
       renderGuest();
       startTracker(person);
-      renderMergedAttendance();
     }
 
     // Uses the personal link's code first, then whoever this device last chose.
@@ -1099,9 +1079,8 @@ function isUserInvited(sessionData, user) {
       const saved = savedListener();
       if (!code && !saved) return;
       try {
-        const roster = await loadGuestRoster();
-        const person = (await personFromCode(sessionId, code, roster)) ||
-          (saved && roster.find((p) => p.uid === listenerKey(saved))) ||
+        const person = (code && await findListener({ code })) ||
+          (saved && await findListener({ email: saved })) ||
           (saved && guestName() ? { uid: listenerKey(saved), name: guestName(), email: saved } : null);
         if (person && !currentUser && !guestListener) setGuest(person);
       } catch (err) {
@@ -1174,22 +1153,32 @@ function isUserInvited(sessionData, user) {
       const merged = mergeAttendanceRoster(latestAttendanceRows, roster);
       const myKey = currentUser ? emailKey(currentUser.email) : (guestListener ? guestListener.uid : null);
       renderAttendanceTable(attendanceTableBody, merged, { highlightUid: myKey });
-      if (myKey) {
+      if (myKey && isAdminSession()) {
         const mine = merged.find((r) => r.uid === myKey);
         myAttendanceTime.textContent = formatSeconds(mine ? mine.total_seconds_listened : 0);
       }
+    }
+
+    // The full list is admin only; anyone else follows just their own total.
+    let unsubMine = null;
+    function watchMine(uid) {
+      if (unsubMine) { unsubMine(); unsubMine = null; }
+      myAttendanceTime.textContent = "0:00";
+      if (!uid || !sessionId || isAdminSession()) return;
+      unsubMine = onSnapshot(doc(db, SESSIONS_COLLECTION, sessionId, "attendance", uid),
+        (snap) => { myAttendanceTime.textContent = formatSeconds(snap.exists() ? snap.data().total_seconds_listened : 0); },
+        (err) => console.warn("Own listening time not loaded:", err));
     }
 
     function startAttendanceWatch() {
       if (unsubAttendance) unsubAttendance();
       if (unsubInvitees) { unsubInvitees(); unsubInvitees = null; }
       currentInvitees = [];
-      if (isAdminSession()) {
-        unsubInvitees = onSnapshot(collection(db, SESSIONS_COLLECTION, sessionId, "invitees"), (snap) => {
-          currentInvitees = snap.docs.map((d) => d.data());
-          renderMergedAttendance();
-        }, (err) => console.warn("Invitee list not loaded for the attendance report:", err));
-      }
+      if (!isAdminSession()) return;
+      unsubInvitees = onSnapshot(collection(db, SESSIONS_COLLECTION, sessionId, "invitees"), (snap) => {
+        currentInvitees = snap.docs.map((d) => d.data());
+        renderMergedAttendance();
+      }, (err) => console.warn("Invitee list not loaded for the attendance report:", err));
       unsubAttendance = watchAttendance(sessionId, (rows) => {
         latestAttendanceRows = rows;
         renderMergedAttendance();
@@ -1205,6 +1194,7 @@ function isUserInvited(sessionData, user) {
        */
       onAuthStateChanged(auth, async (user) => {
         currentUser = user;
+        stopProgramWatch();
 
         const admin = isAdminSession();
         const myProgramsPicker = document.getElementById("myProgramsPicker");
@@ -1274,19 +1264,18 @@ function isUserInvited(sessionData, user) {
           return;
         }
 
-        onSnapshot(
-          doc(db, SESSIONS_COLLECTION, sessionId),
-          (snap) => {
-            if (!snap.exists()) {
-              statusBar.className = "status-bar scheduled";
-              statusBar.textContent =
-                "This Akhand Path session could not be found.";
-              dedicationBanner.hidden = true;
-              videoContainerEl.hidden = true;
-              return;
-            }
+        const showMissing = () => {
+          statusBar.className = "status-bar scheduled";
+          statusBar.textContent =
+            "This Akhand Path session could not be found.";
+          dedicationBanner.hidden = true;
+          videoContainerEl.hidden = true;
+        };
 
-            latestSession = snap.data();
+        stopProgramWatch = watchProgram(
+          admin,
+          (data) => {
+            latestSession = data;
 
             if (!isPubliclyVisible(latestSession)) {
               dedicationBanner.hidden = true;
@@ -1323,6 +1312,7 @@ function isUserInvited(sessionData, user) {
               }
             }
           },
+          showMissing,
           (err) => {
             console.error("Could not read Akhand Path session:", err);
             statusBar.className = "status-bar scheduled";
