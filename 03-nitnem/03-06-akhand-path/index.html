@@ -978,7 +978,16 @@ function isUserInvited(sessionData, user) {
     /* ---------------- ATTENDANCE WITHOUT A LOGIN ---------------- */
     // A sponsor/invitee who isn't logged in is counted once they open their
     // personal link (&me=, see personal-link.js) or type the email their
-    // invitation was sent to. Both must match this program's roster.
+    // invitation was sent to. Anyone else with the link can give a name and
+    // email and is listed after the invited people.
+    const GUEST_NAME_KEY = "akhandPathListenerName";
+    function guestName(name) {
+      try {
+        if (name === undefined) return localStorage.getItem(GUEST_NAME_KEY) || "";
+        name ? localStorage.setItem(GUEST_NAME_KEY, name) : localStorage.removeItem(GUEST_NAME_KEY);
+      } catch (_) { /* private mode */ }
+      return name || "";
+    }
     let guestListener = null;   // {uid, name, email}
     let guestRoster = null;
 
@@ -1012,6 +1021,9 @@ function isUserInvited(sessionData, user) {
 
     function renderGuest() {
       myAttendanceCard.hidden = !guestListener;
+      // Above the video until we know who is listening, so it isn't missed.
+      const card = document.getElementById("authCard");
+      if (guestListener || !sessionId) videoContainerEl.after(card); else videoContainerEl.before(card);
       if (guestListener) {
         authStatus.textContent =
           `Listening as ${guestListener.name}. Your listening time is being recorded below. Keep this page open on your screen.`;
@@ -1030,10 +1042,11 @@ function isUserInvited(sessionData, user) {
         return;
       }
       authStatus.innerHTML =
-        `<strong>Your listening time is not being recorded yet.</strong> If you were invited, type the email your invitation was sent to. No password needed. Anyone else can simply keep listening.`;
+        `<strong>Your listening time is not being recorded yet.</strong> Type your email to be counted. No password needed. If you were invited, use the email your invitation was sent to.`;
       authActions.innerHTML = `
         <form id="guestForm" novalidate>
           <input id="guestEmail" type="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" style="width:100%;box-sizing:border-box;margin-bottom:10px;">
+          <input id="guestName" type="text" maxlength="80" placeholder="Your name" aria-label="Your name" autocomplete="name" hidden style="width:100%;box-sizing:border-box;margin-bottom:10px;">
           <button class="btn-action" type="submit">Record my attendance</button>
           <p class="muted" id="guestMsg" role="status" style="min-height:18px;margin-top:8px;"></p>
         </form>
@@ -1042,14 +1055,23 @@ function isUserInvited(sessionData, user) {
         e.preventDefault();
         const msg = document.getElementById("guestMsg");
         const typed = document.getElementById("guestEmail").value.trim();
-        if (!typed) { msg.textContent = "Please type your email address."; return; }
+        const nameBox = document.getElementById("guestName");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed)) { msg.textContent = "Please type your full email address."; return; }
         msg.textContent = "Checking...";
         try {
           guestRoster = null;   // an invitee may have just been added
           const person = (await loadGuestRoster()).find((p) => p.uid === listenerKey(typed));
           if (currentUser) return;
-          if (!person) { msg.textContent = "That email is not on this program's invitation list. Please check the spelling, or ask the sponsor which email was used."; return; }
-          setGuest(person);
+          if (person) { guestName(""); setGuest(person); return; }
+          const name = nameBox.value.trim();
+          if (nameBox.hidden || !name) {
+            nameBox.hidden = false;
+            nameBox.focus();
+            msg.textContent = "That email is not on the invitation list. Correct it if it is misspelt, or type your name and press the button again.";
+            return;
+          }
+          guestName(name);
+          setGuest({ uid: listenerKey(typed), name, email: typed.toLowerCase() });
         } catch (err) {
           console.error("Could not check the invitation list:", err);
           msg.textContent = "Could not check the invitation list. Please try again.";
@@ -1079,7 +1101,8 @@ function isUserInvited(sessionData, user) {
       try {
         const roster = await loadGuestRoster();
         const person = (await personFromCode(sessionId, code, roster)) ||
-          (saved && roster.find((p) => p.uid === listenerKey(saved)));
+          (saved && roster.find((p) => p.uid === listenerKey(saved))) ||
+          (saved && guestName() ? { uid: listenerKey(saved), name: guestName(), email: saved } : null);
         if (person && !currentUser && !guestListener) setGuest(person);
       } catch (err) {
         console.warn("Could not restore the listener on this device:", err);
