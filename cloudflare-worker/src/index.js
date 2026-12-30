@@ -209,15 +209,59 @@ function base64urlFromString(str) {
 // "JWT bearer" flow for server-to-server auth with no interactive login.
 async function getGoogleAccessToken(env) {
   const now = Math.floor(Date.now() / 1000);
-  const header = { alg: "RS256", typ: "JWT" };
-  const claimSet = {
+  const jwt = await signServiceAccountJwt(env, {
     iss: env.GOOGLE_SA_EMAIL,
     scope: "https://www.googleapis.com/auth/identitytoolkit",
     aud: "https://oauth2.googleapis.com/token",
     iat: now,
     exp: now + 3600
-  };
+  });
 
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: jwt
+    })
+  });
+  const tokenJson = await tokenRes.json();
+  if (!tokenRes.ok) throw new Error("Could not get Google access token: " + JSON.stringify(tokenJson));
+  return tokenJson.access_token;
+}
+
+/* The Worker's own Firebase sign-in, for reading Akhand Path records the
+   Firestore rules keep private (isWorker() there checks this uid). The service
+   account signs a custom token, which needs no extra Google Cloud role, and
+   Firebase swaps it for an ID token that lasts an hour. */
+const WORKER_UID = "akhand-path-worker";
+let workerSignIn = { token: null, expiresAt: 0 };
+async function firestoreHeaders(env) {
+  if (!workerSignIn.token || Date.now() > workerSignIn.expiresAt) {
+    if (!env.GOOGLE_SA_EMAIL || !env.GOOGLE_SA_PRIVATE_KEY) throw new Error("GOOGLE_SA_EMAIL / GOOGLE_SA_PRIVATE_KEY are not set");
+    const now = Math.floor(Date.now() / 1000);
+    const custom = await signServiceAccountJwt(env, {
+      iss: env.GOOGLE_SA_EMAIL,
+      sub: env.GOOGLE_SA_EMAIL,
+      aud: "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit",
+      iat: now,
+      exp: now + 3600,
+      uid: WORKER_UID
+    });
+    const res = await fetch(`${IDENTITY_TOOLKIT_BASE}/accounts:signInWithCustomToken?key=${FIREBASE_WEB_API_KEY}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: custom, returnSecureToken: true })
+    });
+    const j = await res.json();
+    if (!res.ok) throw new Error(`Worker sign-in failed: ${(j.error && j.error.message) || res.status}`);
+    workerSignIn = { token: j.idToken, expiresAt: Date.now() + 50 * 60 * 1000 };
+  }
+  return { Authorization: `Bearer ${workerSignIn.token}` };
+}
+
+async function signServiceAccountJwt(env, claimSet) {
+  const header = { alg: "RS256", typ: "JWT" };
   const signingInput = `${base64urlFromString(JSON.stringify(header))}.${base64urlFromString(JSON.stringify(claimSet))}`;
 
   const pemContents = env.GOOGLE_SA_PRIVATE_KEY
@@ -241,19 +285,7 @@ async function getGoogleAccessToken(env) {
     new TextEncoder().encode(signingInput)
   );
 
-  const jwt = `${signingInput}.${base64url(signature)}`;
-
-  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: jwt
-    })
-  });
-  const tokenJson = await tokenRes.json();
-  if (!tokenRes.ok) throw new Error("Could not get Google access token: " + JSON.stringify(tokenJson));
-  return tokenJson.access_token;
+  return `${signingInput}.${base64url(signature)}`;
 }
 
 async function resetFirebasePassword(env, email, newPassword) {
@@ -1285,7 +1317,9 @@ async function akhandPathReminderStatus(env) {
     }
     out.push(row);
   }
-  return { now: new Date().toISOString(), cron_last_run: lastRun, sessions: out };
+  let privateRead = "ok";
+  try { await firestoreHeaders(env); } catch (err) { privateRead = String(err.message || err).slice(0, 200); }
+  return { now: new Date().toISOString(), cron_last_run: lastRun, private_read: privateRead, sessions: out };
 }
 
 export default {
