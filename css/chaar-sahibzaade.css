@@ -1,0 +1,20 @@
+/* Chaar Sahibzaade: shared by 01-03-chaar-sahibjade and safar-e-shahadat/01-07-01-02-four-sahibzade */
+.cs-page{--navy:#0d1b3e;--gold:#F7941D;--cream:#f5f0e8}
+.cs-toc{background:#fff;border-left:5px solid var(--gold);border-radius:6px;padding:14px 18px;margin:18px 0 26px}
+.cs-toc b{color:var(--navy)} .cs-toc ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.cs-toc a{display:inline-block;background:var(--cream);border:1px solid rgba(13,27,62,.18);border-radius:16px;padding:6px 13px;font-size:13px;color:var(--navy);text-decoration:none} .cs-toc a:hover{background:var(--gold)}
+.cs-sec{scroll-margin-top:60px;margin:30px 0 0;padding:0;border:0} .cs-sec h2{font-size:23px;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:14px}
+.cs-page>p,.cs-sec p{margin-bottom:12px;font-size:15px}
+.cs-tw{overflow-x:auto} .cs-tw table{width:100%;border-collapse:collapse;background:#fff;font-size:14px} .cs-tw th{background:var(--navy);color:#fff;text-align:left} .cs-tw th,.cs-tw td{padding:9px 11px;border-bottom:1px solid rgba(13,27,62,.14);color:#333} .cs-tw th{color:#fff} .cs-tw td:first-child{font-weight:700;color:var(--navy)}
+.cs-fig{margin:0 0 14px;text-align:center} .cs-fig img{max-width:100%;max-height:440px;border:3px solid var(--gold);border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.18)} .cs-fig figcaption{font-size:13px;color:#555;margin-top:6px;font-style:italic}
+.cs-leg{background:#fff;border-left:4px solid var(--gold);padding:10px 14px;border-radius:4px;font-weight:700;color:var(--navy)!important}
+.cs-ev{list-style:none;padding:0;margin:0 0 18px;border-left:3px solid var(--gold)} .cs-ev li{padding:0 0 16px 18px;font-size:15px;position:relative} .cs-ev li::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--navy);border:2px solid var(--gold);box-sizing:border-box} .cs-ev b{color:var(--navy)} .cs-day{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border-radius:4px;padding:1px 9px;margin-right:8px;font-size:13px}
+.cs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px} .cs-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.1);text-decoration:none;display:block;color:#333} .cs-card img{width:100%;height:190px;object-fit:cover;display:block} .cs-card span{display:block;padding:12px 14px;font-size:14px;line-height:1.6} .cs-card b{display:block;color:var(--navy);font-size:16px} .cs-card i{color:#a85500;font-style:normal;font-weight:700}
+.cs-q{background:var(--navy);color:#fff;border-radius:8px;padding:22px 24px;margin:28px 0;text-align:center;font-family:'Playfair Display',serif;font-size:18px;line-height:1.7}
+.cs-more{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px} .cs-more a{display:inline-block;padding:8px 14px;border-radius:5px;background:var(--navy);color:#fff;text-decoration:none;font-size:14px} .cs-more a:hover{background:#1a2a5e}
+@media(max-width:600px){.cs-grid{grid-template-columns:1fr}.cs-sec h2{font-size:20px}.cs-tw table{font-size:13px}.cs-tw th,.cs-tw td{padding:8px 7px}}
+.cs-sec ul:not([class]){padding-left:22px;margin:0 0 12px}.cs-sec li{font-size:15px;line-height:1.75}
+.cs-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cs-gal a{font-size:13px;line-height:1.45;color:#333;text-decoration:none}.cs-gal img{width:100%;height:230px;object-fit:cover;object-position:top;border-radius:8px;display:block;margin-bottom:6px;border:2px solid var(--gold)}
+.cs-src p,.cs-src li{font-size:14px}.cs-src a{color:#a85500}
+.sf-main.cs-page{max-width:900px}.sf-main.cs-page h2{margin-top:0}.sf-main.cs-page .cs-sec{scroll-margin-top:90px}.sf-main.cs-page p,.sf-main.cs-page li{font-size:17px}.sf-main.cs-page>p{max-width:none}.sf-main.cs-page .cs-card span,.sf-main.cs-page .cs-tw table{font-size:15px}.sf-main.cs-page .cs-src p,.sf-main.cs-page .cs-src li{font-size:15px}
+@media(max-width:600px){.cs-gal{grid-template-columns:repeat(2,1fr)}.cs-gal img{height:190px}}
