@@ -1,92 +1,64 @@
 /* Auto-generated daily by .github/workflows/update-hukamnama.yml. Do not edit by hand. */
 window.HUKAMNAMA = {
-  "date": "2026-12-31",
-  "dateDisplay": "31 December 2026",
-  "ang": 661,
-  "raagGurmukhi": "ਰਾਗੁ ਧਨਾਸਰੀ",
-  "raagEnglish": "Raag Dhanaasree",
-  "writerEnglish": "Guru Nanak Dev Ji",
-  "titleGurmukhi": "ਧਨਾਸਰੀ ਮਹਲਾ ੧ ॥",
-  "titleEnglish": "Dhanaasaree, First Mehla:",
-  "verseGurmukhi": "ਜੀਉ ਤਪਤੁ ਹੈ ਬਾਰੋ ਬਾਰ ॥",
-  "verseTranslation": "My soul burns, over and over again.",
+  "date": "2027-01-01",
+  "dateDisplay": "1 January 2027",
+  "ang": 696,
+  "raagGurmukhi": "ਰਾਗੁ ਜੈਤਸਰੀ",
+  "raagEnglish": "Raag Jaithsree",
+  "writerEnglish": "Guru Raam Daas Ji",
+  "titleGurmukhi": "ਜੈਤਸਰੀ ਮਹਲਾ ੪ ਘਰੁ ੧ ਚਉਪਦੇ",
+  "titleEnglish": "Jaitsree, Fourth Mehla, First House, Chau-Padhay:",
+  "verseGurmukhi": "ਮੇਰੈ ਹੀਅਰੈ ਰਤਨੁ ਨਾਮੁ ਹਰਿ ਬਸਿਆ ਗੁਰਿ ਹਾਥੁ ਧਰਿਓ ਮੇਰੈ ਮਾਥਾ ॥",
+  "verseTranslation": "The Jewel of the Lord's Name abides within my heart; the Guru has placed His hand on my forehead.",
   "verses": [
     {
-      "gurmukhi": "ਧਨਾਸਰੀ ਮਹਲਾ ੧ ॥",
-      "translation": "Dhanaasaree, First Mehla:"
+      "gurmukhi": "ਜੈਤਸਰੀ ਮਹਲਾ ੪ ਘਰੁ ੧ ਚਉਪਦੇ",
+      "translation": "Jaitsree, Fourth Mehla, First House, Chau-Padhay:"
     },
     {
-      "gurmukhi": "ਜੀਉ ਤਪਤੁ ਹੈ ਬਾਰੋ ਬਾਰ ॥",
-      "translation": "My soul burns, over and over again."
+      "gurmukhi": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+      "translation": "One Universal Creator God. By The Grace Of The True Guru:"
     },
     {
-      "gurmukhi": "ਤਪਿ ਤਪਿ ਖਪੈ ਬਹੁਤੁ ਬੇਕਾਰ ॥",
-      "translation": "Burning and burning, it is ruined, and it falls into evil."
+      "gurmukhi": "ਮੇਰੈ ਹੀਅਰੈ ਰਤਨੁ ਨਾਮੁ ਹਰਿ ਬਸਿਆ ਗੁਰਿ ਹਾਥੁ ਧਰਿਓ ਮੇਰੈ ਮਾਥਾ ॥",
+      "translation": "The Jewel of the Lord's Name abides within my heart; the Guru has placed His hand on my forehead."
     },
     {
-      "gurmukhi": "ਜੈ ਤਨਿ ਬਾਣੀ ਵਿਸਰਿ ਜਾਇ ॥",
-      "translation": "That body, which forgets the Word of the Guru's Bani,"
+      "gurmukhi": "ਜਨਮ ਜਨਮ ਕੇ ਕਿਲਬਿਖ ਦੁਖ ਉਤਰੇ ਗੁਰਿ ਨਾਮੁ ਦੀਓ ਰਿਨੁ ਲਾਥਾ ॥੧॥",
+      "translation": "The sins and pains of countless incarnations have been cast out. The Guru has blessed me with the Naam, the Name of the Lord, and my debt has been paid off. ||1||"
     },
     {
-      "gurmukhi": "ਜਿਉ ਪਕਾ ਰੋਗੀ ਵਿਲਲਾਇ ॥੧॥",
-      "translation": "cries out in pain, like a chronic patient. ||1||"
+      "gurmukhi": "ਮੇਰੇ ਮਨ ਭਜੁ ਰਾਮ ਨਾਮੁ ਸਭਿ ਅਰਥਾ ॥",
+      "translation": "O my mind, vibrate the Lord's Name, and all your affairs shall be resolved."
     },
     {
-      "gurmukhi": "ਬਹੁਤਾ ਬੋਲਣੁ ਝਖਣੁ ਹੋਇ ॥",
-      "translation": "To speak too much and babble is useless."
+      "gurmukhi": "ਗੁਰਿ ਪੂਰੈ ਹਰਿ ਨਾਮੁ ਦ੍ਰਿੜਾਇਆ ਬਿਨੁ ਨਾਵੈ ਜੀਵਨੁ ਬਿਰਥਾ ॥ ਰਹਾਉ ॥",
+      "translation": "The Perfect Guru has implanted the Lord's Name within me; without the Name, life is useless. ||Pause||"
     },
     {
-      "gurmukhi": "ਵਿਣੁ ਬੋਲੇ ਜਾਣੈ ਸਭੁ ਸੋਇ ॥੧॥ ਰਹਾਉ ॥",
-      "translation": "Even without our speaking, He knows everything. ||1||Pause||"
+      "gurmukhi": "ਬਿਨੁ ਗੁਰ ਮੂੜ ਭਏ ਹੈ ਮਨਮੁਖ ਤੇ ਮੋਹ ਮਾਇਆ ਨਿਤ ਫਾਥਾ ॥",
+      "translation": "Without the Guru, the self-willed manmukhs are foolish and ignorant; they are forever entangled in emotional attachment to Maya."
     },
     {
-      "gurmukhi": "ਜਿਨਿ ਕਨ ਕੀਤੇ ਅਖੀ ਨਾਕੁ ॥",
-      "translation": "He created our ears, eyes and nose."
+      "gurmukhi": "ਤਿਨ ਸਾਧੂ ਚਰਣ ਨ ਸੇਵੇ ਕਬਹੂ ਤਿਨ ਸਭੁ ਜਨਮੁ ਅਕਾਥਾ ॥੨॥",
+      "translation": "They never serve the feet of the Holy; their lives are totally useless. ||2||"
     },
     {
-      "gurmukhi": "ਜਿਨਿ ਜਿਹਵਾ ਦਿਤੀ ਬੋਲੇ ਤਾਤੁ ॥",
-      "translation": "He gave us our tongue to speak so fluently."
+      "gurmukhi": "ਜਿਨ ਸਾਧੂ ਚਰਣ ਸਾਧ ਪਗ ਸੇਵੇ ਤਿਨ ਸਫਲਿਓ ਜਨਮੁ ਸਨਾਥਾ ॥",
+      "translation": "Those who serve at the feet of the Holy, the feet of the Holy, their lives are made fruitful, and they belong to the Lord."
     },
     {
-      "gurmukhi": "ਜਿਨਿ ਮਨੁ ਰਾਖਿਆ ਅਗਨੀ ਪਾਇ ॥",
-      "translation": "He preserved the mind in the fire of the womb;"
+      "gurmukhi": "ਮੋ ਕਉ ਕੀਜੈ ਦਾਸੁ ਦਾਸ ਦਾਸਨ ਕੋ ਹਰਿ ਦਇਆ ਧਾਰਿ ਜਗੰਨਾਥਾ ॥੩॥",
+      "translation": "Make me the slave of the slave of the slaves of the Lord; bless me with Your Mercy, O Lord of the Universe. ||3||"
     },
     {
-      "gurmukhi": "ਵਾਜੈ ਪਵਣੁ ਆਖੈ ਸਭ ਜਾਇ ॥੨॥",
-      "translation": "at His Command, the wind blows everywhere. ||2||"
+      "gurmukhi": "ਹਮ ਅੰਧੁਲੇ ਗਿਆਨਹੀਨ ਅਗਿਆਨੀ ਕਿਉ ਚਾਲਹ ਮਾਰਗਿ ਪੰਥਾ ॥",
+      "translation": "I am blind, ignorant and totally without wisdom; how can I walk on the Path?"
     },
     {
-      "gurmukhi": "ਜੇਤਾ ਮੋਹੁ ਪਰੀਤਿ ਸੁਆਦ ॥",
-      "translation": "These worldly attachments, loves and pleasurable tastes,"
-    },
-    {
-      "gurmukhi": "ਸਭਾ ਕਾਲਖ ਦਾਗਾ ਦਾਗ ॥",
-      "translation": "all are just black stains."
-    },
-    {
-      "gurmukhi": "ਦਾਗ ਦੋਸ ਮੁਹਿ ਚਲਿਆ ਲਾਇ ॥",
-      "translation": "One who departs, with these black stains of sin on his face"
-    },
-    {
-      "gurmukhi": "ਦਰਗਹ ਬੈਸਣ ਨਾਹੀ ਜਾਇ ॥੩॥",
-      "translation": "shall find no place to sit in the Court of the Lord. ||3||"
-    },
-    {
-      "gurmukhi": "ਕਰਮਿ ਮਿਲੈ ਆਖਣੁ ਤੇਰਾ ਨਾਉ ॥",
-      "translation": "By Your Grace, we chant Your Name."
-    },
-    {
-      "gurmukhi": "ਜਿਤੁ ਲਗਿ ਤਰਣਾ ਹੋਰੁ ਨਹੀ ਥਾਉ ॥",
-      "translation": "Becoming attached to it, one is saved; there is no other way."
-    },
-    {
-      "gurmukhi": "ਜੇ ਕੋ ਡੂਬੈ ਫਿਰਿ ਹੋਵੈ ਸਾਰ ॥",
-      "translation": "Even if one is drowning, still, he may be saved."
-    },
-    {
-      "gurmukhi": "ਨਾਨਕ ਸਾਚਾ ਸਰਬ ਦਾਤਾਰ ॥੪॥੩॥੫॥",
-      "translation": "O Nanak, the True Lord is the Giver of all. ||4||3||5||"
+      "gurmukhi": "ਹਮ ਅੰਧੁਲੇ ਕਉ ਗੁਰ ਅੰਚਲੁ ਦੀਜੈ ਜਨ ਨਾਨਕ ਚਲਹ ਮਿਲੰਥਾ ॥੪॥੧॥",
+      "translation": "I am blind - O Guru, please let me grasp the hem of Your robe, so that servant Nanak may walk in harmony with You. ||4||1||"
     }
   ],
-  "updated": "2026-12-31T08:11:41.557Z"
+  "updated": "2027-01-01T08:40:22.515Z"
 };
