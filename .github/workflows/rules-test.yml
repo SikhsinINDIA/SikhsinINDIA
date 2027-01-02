@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '21'}
+        with: {distribution: temurin, java-version: '25'}
       - working-directory: rt
         run: |
           npm init -y >/dev/null; npm i firebase-tools @firebase/rules-unit-testing firebase >/dev/null
