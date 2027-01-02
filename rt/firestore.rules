@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['tpsarora@gmail.com', 'sikhsinindia@gmail.com'];
+    }
+    function isWorker() {
+      return request.auth != null && request.auth.uid == 'akhand-path-worker';
+    }
+    function changedOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+    function ownRecord() {
+      return request.auth != null && resource.data.uid == request.auth.uid;
+    }
+    function listeningProgress() {
+      return changedOnly(['last_track', 'last_time', 'last_video_id', 'last_updated']);
+    }
+    match /sehaj_path/{id} {
+      allow read, create, update: if isWorker();
+      allow get: if ownRecord();
+      allow update: if ownRecord() && listeningProgress();
+    }
+    match /sukhmani_sahib/{id} {
+      allow read, create, update: if isWorker();
+      allow get: if ownRecord();
+      allow update: if ownRecord() && listeningProgress();
+    }
+    match /path_login_names/{name} { allow read, create: if isWorker(); }
+  }
+}
