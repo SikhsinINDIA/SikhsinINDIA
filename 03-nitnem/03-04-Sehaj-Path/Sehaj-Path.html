@@ -357,7 +357,8 @@
   </style>
 
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="/js/path-members.js?v=1"></script>
   <script src="/pw-toggle.js" defer></script>
   <!-- seo:jsonld -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sikhsinindia.com/#organization","name":"Sikhs in India","alternateName":"SikhsInIndia.com","url":"https://sikhsinindia.com/","logo":{"@type":"ImageObject","@id":"https://sikhsinindia.com/#logo","url":"https://sikhsinindia.com/sikhsinindia.png","contentUrl":"https://sikhsinindia.com/sikhsinindia.png","width":1244,"height":1122,"caption":"Sikhs in India"},"image":{"@id":"https://sikhsinindia.com/#logo"},"email":"sikhsinindia@gmail.com","description":"Sikhs in India preserves and shares Sikh heritage: the Gurus, Gurbani, Gurudwaras across India, festivals, Nitnem and community services.","sameAs":["https://www.youtube.com/@SikhsInIndia","https://www.instagram.com/sikhs_in_india","https://www.facebook.com/profile.php?id=61594681240659","https://www.linkedin.com/groups/18803017/"]},{"@type":"WebSite","@id":"https://sikhsinindia.com/#website","name":"Sikhs in India","url":"https://sikhsinindia.com/","inLanguage":["en","hi","pa"],"publisher":{"@id":"https://sikhsinindia.com/#organization"}},{"@type":"WebPage","@id":"https://sikhsinindia.com/03-nitnem/03-04-Sehaj-Path/Sehaj-Path.html#webpage","url":"https://sikhsinindia.com/03-nitnem/03-04-Sehaj-Path/Sehaj-Path.html","name":"Sehaj Path - Overview","inLanguage":"en","isPartOf":{"@id":"https://sikhsinindia.com/#website"},"publisher":{"@id":"https://sikhsinindia.com/#organization"},"description":"An overview of Sehaj Path, the complete and unhurried reading of Sri Guru Granth Sahib Ji undertaken at the reader's own pace.","primaryImageOfPage":{"@type":"ImageObject","url":"https://sikhsinindia.com/sikhsinindia.jpg"},"breadcrumb":{"@id":"https://sikhsinindia.com/03-nitnem/03-04-Sehaj-Path/Sehaj-Path.html#breadcrumb"}},{"@id":"https://sikhsinindia.com/03-nitnem/03-04-Sehaj-Path/Sehaj-Path.html#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sikhsinindia.com/"},{"@type":"ListItem","position":2,"name":"Sehaj Path - Overview","item":"https://sikhsinindia.com/03-nitnem/03-04-Sehaj-Path/Sehaj-Path.html"}]}]}</script>
@@ -388,22 +389,29 @@
     </div>
 
     <!-- Wrapped in a form with autocomplete="off" -->
-    <form id="loginForm" autocomplete="off" onsubmit="event.preventDefault(); login();">
+    <form id="loginForm" autocomplete="on" novalidate>
       <div class="wrapper">
         <h2>Welcome Back</h2>
-        
+        <div id="pmContinue" class="pm-msg"></div>
+
         <div class="input-group">
-          <label for="identifier">Email or Mobile Number</label>
-          <input id="identifier" type="text" placeholder="e.g. name@example.com or 9876543210" autocomplete="off" value="" />
+          <label for="identifier">Login Name, Email or Mobile Number</label>
+          <input id="identifier" type="text" placeholder="Any one of the three" autocomplete="username" autocapitalize="none" spellcheck="false" />
+          <p class="pm-hint"><b>Mobile number:</b> you can type it with or without the country code. Both <b>+91 9876543210</b> and <b>9876543210</b> work.</p>
         </div>
 
         <div class="input-group">
           <label for="password">Password</label>
-          <input id="password" type="password" placeholder="Enter your password" autocomplete="new-password" value="" />
+          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" />
+          <p class="pm-hint">The same password works for your login name, email and mobile number, and for both Sehaj Path and Sukhmani Sahib.</p>
         </div>
 
+        <div id="pmMsg" class="pm-msg" role="alert"></div>
         <button type="submit" class="btn-action">Secure Login</button>
 
+        <div class="nav-link-wrap">
+          <a class="nav-link" id="pmForgot" href="/03-nitnem/path-password.html">Forgot password?</a>
+        </div>
         <div class="nav-link-wrap">
           <a class="nav-link" href="signup.html">New user? Create an Account</a>
         </div>
@@ -469,15 +477,6 @@
   </div>
 
   <script>
-    // Clear all fields automatically when the page loads or re-appears from history
-    window.addEventListener("pageshow", function () {
-      const loginForm = document.getElementById("loginForm");
-      if (loginForm) loginForm.reset();
-      
-      document.getElementById("identifier").value = "";
-      document.getElementById("password").value = "";
-    });
-
     const firebaseConfig = {
       apiKey: "AIzaSyDq35pvLrPM_HwfJq6TEBbKVJqBapaweEU",
       authDomain: "sikhsinindia-67a6b.firebaseapp.com",
@@ -489,50 +488,7 @@
     };
 
     firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-
-    async function login() {
-      const identifierInput = document.getElementById("identifier").value.trim();
-      const passInput = document.getElementById("password").value;
-
-      if (!identifierInput || !passInput) {
-        alert("Please enter both your Email/Mobile Number and Password.");
-        return;
-      }
-
-      const isEmail = identifierInput.includes("@");
-      let query;
-
-      if (isEmail) {
-        query = db.collection("sehaj_path")
-          .where("email_login", "==", identifierInput.toLowerCase())
-          .where("password", "==", passInput);
-      } else {
-        const phoneNum = Number(identifierInput.replace(/[^\d]/g, ''));
-        query = db.collection("sehaj_path")
-          .where("mobile", "==", phoneNum)
-          .where("password", "==", passInput);
-      }
-
-      try {
-        const querySnapshot = await query.get();
-
-        if (!querySnapshot.empty) {
-          const userDoc = querySnapshot.docs[0];
-          const userData = userDoc.data();
-
-          localStorage.setItem("loggedInDocId", userDoc.id);
-          localStorage.setItem("loggedInUserEmail", userData.email_login || "");
-          localStorage.setItem("userMobile", userData.mobile || "");
-
-          window.location.href = "03-04-sehaj-path.html";
-        } else {
-          alert("Invalid Email/Mobile or Password.");
-        }
-      } catch (error) {
-        alert("Authentication Failed: " + error.message);
-      }
-    }
+    PathMembers.loginPage({ path: 'sehaj', next: '03-04-sehaj-path.html' });
   </script>
 <!-- seo:world --><style>@media (max-width:600px){.siw-world{top:auto!important;bottom:14px!important;right:10px!important;width:44px;height:44px;padding:0!important;font-size:0!important;display:inline-flex!important;align-items:center;justify-content:center}.siw-world::before{content:"\1F30D";font-size:22px;line-height:1}body{padding-bottom:64px}}</style><a class="siw-world" href="https://sikhsinworld.com/" title="Sikhs in World: Sikh communities in every country" style="position:fixed;right:10px;top:52px;z-index:9990;background:#F7941D;color:#0d1b3e;border:2px solid #ffffff;border-radius:999px;padding:8px 14px;font:bold 14px/1.2 Arial,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);">&#127757; Sikhs in World</a><!-- /seo:world -->
 <!-- seo:push --><script type="module" src="/js/push.js?v=3"></script><!-- /seo:push -->

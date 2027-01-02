@@ -339,7 +339,8 @@
   </style>
 
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="/js/path-members.js?v=1"></script>
   <script src="/pw-toggle.js" defer></script>
   <!-- seo:icons -->
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -359,26 +360,42 @@
         <a href="/" title="SikhsInIndia.com home page" aria-label="SikhsInIndia.com home page"><img class="logo-img" src="../../pictures/00-index/sikhsinindia.png" alt="Sikhs In India Logo"></a>
       </div>
       <div class="hero">
-        <div class="hero-title">Sukhmani<span>Sahib</span></div>
+        <div class="hero-title">Sukhmani <span>Sahib</span></div>
         <div class="hero-sub1">Embrace the Wisdom of Sukhmani Sahib Ji - at Your Own Pace</div>
-        <div class="hero-sub" style="color: #F7941D;>The Sukhmani Sahib Path will resume from where you left off during your last login</div>
+        <div class="hero-sub" style="color: #F7941D;">The Sukhmani Sahib Path will resume from where you left off during your last login</div>
       
       </div>
     </div>
-<!-- hello -->
-    <div class="wrapper">
-      <h2>Create Account for Path Sukhmani Sahib Ji</h2>
-      
-      <input id="email" type="email" placeholder="Email Address" required>
-      <input id="phone" type="tel" placeholder="Mobile Number" required>
-      <input id="password" type="password" placeholder="Create Password" required>
 
-      <button onclick="signup()" class="btn-action">Register Profile</button>
+    <form class="wrapper" id="signupForm" autocomplete="on" novalidate>
+      <h2>Create Your Account</h2>
+      <p class="pm-hint" style="text-align:center;font-size:14px">One account for both Sehaj Path and Sukhmani Sahib.</p>
+
+      <div class="pm-field"><label for="loginName">Choose a Login Name</label>
+        <input id="loginName" type="text" maxlength="20" placeholder="Example: gurpreet.singh" autocomplete="username" autocapitalize="none" spellcheck="false">
+        <p class="pm-hint">4 to 20 letters or numbers, starting with a letter. No spaces.</p></div>
+
+      <div class="pm-field"><label for="email">Email Address</label>
+        <input id="email" type="email" placeholder="name@example.com" autocomplete="email">
+        <p class="pm-hint">If you forget your password, the link to set a new one comes here.</p></div>
+
+      <div class="pm-field"><label for="phone">Mobile Number</label>
+        <div class="pm-phone"><select id="country" aria-label="Country code" autocomplete="tel-country-code"></select><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national"></div>
+        <p class="pm-hint" id="phoneHint"></p></div>
+
+      <div class="pm-field"><label for="password">Create a Password</label>
+        <input id="password" type="password" placeholder="At least 8 characters" autocomplete="new-password"></div>
+      <div class="pm-field"><label for="password2">Type the Password Again</label>
+        <input id="password2" type="password" placeholder="Same password again" autocomplete="new-password">
+        <p class="pm-hint">You can log in with your login name, email or mobile number. The password is the same for all three.</p></div>
+
+      <div id="pmMsg" class="pm-msg" role="alert"></div>
+      <button type="submit" class="btn-action">Create My Account</button>
 
       <div class="nav-link-wrap">
-        <a class="nav-link" href="03-05-sukhmani-sahib.html">Already have an account? Login here</a>
+        <a class="nav-link" href="sukhmani-sahib.html">Already have an account? Login here</a>
       </div>
-    </div>
+    </form>
 
     
 <div class="back-top" style="display:flex;justify-content:center;margin:22px auto 6px;padding:0 12px"><a href="../03-nitnem-path.html" class="btn-back">
@@ -429,53 +446,7 @@
     };
 
     firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-
-    async function signup() {
-      const email = document.getElementById("email").value.trim().toLowerCase();
-      const phone = document.getElementById("phone").value.trim();
-      const password = document.getElementById("password").value;
-
-      if (!email || !phone || !password) {
-        alert("Please fill out all registration fields (Email, Mobile, and Password).");
-        return;
-      }
-
-      try {
-        const existingDoc = await db.collection("sukhmani_sahib")
-          .where("email_login", "==", email)
-          .get();
-
-        if (!existingDoc.empty) {
-          alert("An account with this email address already exists.");
-          return;
-        }
-
-        const now = new Date();
-        const formattedDate = now.getFullYear() + "-" +
-          String(now.getMonth() + 1).padStart(2, '0') + "-" +
-          String(now.getDate()).padStart(2, '0') + " " +
-          String(now.getHours()).padStart(2, '0') + ":" +
-          String(now.getMinutes()).padStart(2, '0') + ":" +
-          String(now.getSeconds()).padStart(2, '0');
-
-        await db.collection("sukhmani_sahib").add({
-          date_time: formattedDate,
-          email_login: email,
-          mobile: phone,
-          password: password,
-          last_track: 1,
-          last_time: 0,
-          last_video_id: "PlRXmCN9xUM",
-          last_updated: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        alert("Registration successful! Start your Sukhmani Sahib journey now.");
-        window.location.href = "03-05-sukhmani-sahib.html";
-      } catch (error) {
-        alert("Registration Failed: " + error.message);
-      }
-    }
+    PathMembers.signupPage({ path: 'sukhmani', next: '03-05-sukhmani-sahib.html' });
   </script>
 
 

@@ -111,6 +111,8 @@
  * itself.
  */
 
+import { makePathMembers, PATH_ACTIONS } from "./path-members.js";
+
 const IDENTITY_TOOLKIT_BASE = "https://identitytoolkit.googleapis.com/v1";
 const FIREBASE_PROJECT_ID = "sikhsinindia-67a6b";
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
@@ -1419,6 +1421,13 @@ async function akhandPathReminderStatus(env) {
   return { now: new Date().toISOString(), cron_last_run: lastRun, private_read: privateRead, sessions: out };
 }
 
+// Sehaj Path / Sukhmani Sahib member accounts — see path-members.js.
+const pathMembers = makePathMembers({
+  webKey: FIREBASE_WEB_API_KEY, projectId: FIREBASE_PROJECT_ID, identityBase: IDENTITY_TOOLKIT_BASE,
+  fsBase: FS_BASE, fsFields, fsDoc, firestoreHeaders, getGoogleAccessToken, signServiceAccountJwt,
+  verifyFirebaseIdToken, sendEmail, escapeHtml: ackEscapeHtml
+});
+
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runAkhandPathReminders(env).then((log) => { if (log.length) console.log(log.join("\n")); }).catch((err) => console.error("Akhand Path reminders failed:", err)));
@@ -1469,6 +1478,16 @@ export default {
         return json(await guessGurbani(env, payload), 200);
       } catch (err) {
         return json({ error: String(err.message || err) }, err.status || 502);
+      }
+    }
+
+    // Self-paced Path members: each action does its own checks.
+    if (PATH_ACTIONS.includes(payload.action)) {
+      try {
+        return json(await pathMembers.handle(env, payload, request), 200);
+      } catch (err) {
+        if (!err.status) console.error(payload.action, err);
+        return json({ error: err.status ? err.message : "Something went wrong. Please try again in a minute." }, err.status || 502);
       }
     }
 
@@ -1535,6 +1554,14 @@ export default {
     if (payload.action === "email_log") {
       try {
         return json({ rows: await listEmailLog(env, payload) }, 200);
+      } catch (err) {
+        return json({ error: String(err.message || err) }, 502);
+      }
+    }
+
+    if (payload.action === "path_migrate") {
+      try {
+        return json(await pathMembers.migrate(env, { batch: 6 }), 200);
       } catch (err) {
         return json({ error: String(err.message || err) }, 502);
       }

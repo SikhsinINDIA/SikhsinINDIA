@@ -47,6 +47,13 @@ ADMIN_NOTIFY_WHATSAPP = "+971521821108"
 binding = "WA_STATUS"
 id = "18ccfcd5226744e6a90d6a0df77e9980"
 
+# Slows password guessing on the self-paced Path login (src/path-members.js):
+# 10 tries a minute per visitor and per login.
+[[ratelimits]]
+name = "PATH_LIMIT"
+namespace_id = "2701"
+simple = { limit = 10, period = 60 }
+
 # Cron trigger: every 5 minutes the Worker's scheduled() handler sends the
 # Akhand Path start / Madh / Samapti reminders (see runAkhandPathReminders).
 [triggers]

@@ -47,6 +47,8 @@
   <!-- Firebase App & Firestore SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="/js/path-members.js?v=1"></script>
 
   <style>
     * {
@@ -848,7 +850,7 @@
     let ytPlayer = null;
     let ytReady = false;
     let pendingTrack = null;
-    let loggedInDocId = localStorage.getItem('loggedInDocId') || null;
+    let loggedInDocId = null; // set by initAuthTracker once the member is signed in
 
     async function saveProgressToFirestore(trackNum, currentTime, videoId) {
       if (!loggedInDocId) return;
@@ -1017,10 +1019,13 @@
     }
 
     async function initAuthTracker() {
-      const savedEmail = localStorage.getItem('loggedInUserEmail');
-      let userEmailVal = savedEmail || "Guest Session";
-
-      if (emailDisplay) emailDisplay.innerText = userEmailVal;
+      const signedIn = PathMembers.openPath({
+        path: 'sukhmani', login: 'sukhmani-sahib.html', beforeLogout: function () {
+          if (currentTrackNum && ytPlayer && ytReady && typeof ytPlayer.getCurrentTime === 'function' && ytPlayer.getCurrentTime() > 0) {
+            return saveProgressToFirestore(currentTrackNum, ytPlayer.getCurrentTime(), currentVideoId);
+          }
+        }
+      });
 
       const savedTrack = localStorage.getItem('sukhmani_sahib_track') || 1;
       const savedTime = localStorage.getItem('sukhmani_sahib_time') || 0;
@@ -1030,6 +1035,7 @@
       updateSukhmaniSahibProgress(currentTrackNum, savedTime);
       if (trackNumDisplay) trackNumDisplay.innerText = "Video Track " + currentTrackNum;
 
+      loggedInDocId = await signedIn;
       if (loggedInDocId) {
         try {
           const docSnap = await db.collection("sukhmani_sahib").doc(loggedInDocId).get();
@@ -1244,6 +1250,18 @@
         }
       });
     }
+
+    // The place is also saved every 30 seconds while playing, and when the
+    // member switches app or locks the phone.
+    function savePlace() {
+      if (currentTrackNum && ytPlayer && ytReady && typeof ytPlayer.getCurrentTime === 'function' && ytPlayer.getCurrentTime() > 0) {
+        saveProgressToFirestore(currentTrackNum, ytPlayer.getCurrentTime(), currentVideoId);
+      }
+    }
+    setInterval(() => {
+      if (ytPlayer && ytReady && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) savePlace();
+    }, 30000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePlace(); });
 
     window.addEventListener('beforeunload', () => {
       const ytContainer = document.getElementById('yt-player-container');
